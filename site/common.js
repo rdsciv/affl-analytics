@@ -75,7 +75,7 @@ window.AFFL = (function () {
   const years = () => {
     const listed = (MANIFEST && Array.isArray(MANIFEST.years)) ? MANIFEST.years : [];
     if (listed.length) return listed.map((y) => y.year).filter((y) => y != null).sort((a, b) => b - a);
-    return Object.keys((DATA && DATA.seasons) || {}).map(Number).filter((y) => y >= 2014 && y <= 2025).sort((a, b) => b - a);
+    return Object.keys((DATA && DATA.seasons) || {}).map(Number).filter((y) => y >= 2014 && y <= DATA.latest).sort((a, b) => b - a);
   };
   const yearInfo = (y) => ((MANIFEST && MANIFEST.years) || []).find((m) => m.year === y) || {};
 
@@ -223,7 +223,7 @@ window.AFFL = (function () {
     const q = new URLSearchParams(location.search).get("year");
     if (q == null || q === "" || String(q).toLowerCase() === "all" || String(q).toLowerCase() === "cum") return null;
     const n = Number(q);
-    if (!Number.isFinite(n) || n < 2014 || n > 2025) return null;
+    if (!Number.isFinite(n) || !years().includes(n)) return null;
     return n;
   }
 
@@ -242,7 +242,7 @@ window.AFFL = (function () {
     const raw = yearList == null ? years() : yearList;
     const list = (raw || []).filter((y) => {
       const n = Number(y);
-      return Number.isFinite(n) && n >= 2014 && n <= 2025;
+      return Number.isFinite(n) && years().includes(n);
     }).slice().sort((a, b) => b - a);
     const allOn = year == null || year === "" || year === "all";
     const val = allOn ? "all" : String(year);
@@ -496,7 +496,7 @@ window.AFFL = (function () {
       return { year: null, all: true };
     }
     const n = Number(y);
-    if (!Number.isFinite(n) || n < 2014 || n > 2025) return { year: null, all: true };
+    if (!Number.isFinite(n) || !years().includes(n)) return { year: null, all: true };
     return { year: n, all: false };
   }
 

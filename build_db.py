@@ -460,9 +460,9 @@ def load_matchups(con):
         total += import_matchups_season(con, year)
     return total
 
-def load_drafts(con):
+def load_drafts(con, years=None):
     rows = []
-    for year in range(2014, 2026):
+    for year in (years if years is not None else range(2014, 2026)):
         d = load(f'{DATA}/draft_{year}.json')
         if not d:
             continue
@@ -476,11 +476,11 @@ def load_drafts(con):
         VALUES (?,?,?,?,?,?,?,?)""", rows)
     return len(rows)
 
-def load_transactions(con):
+def load_transactions(con, years=None):
     """Only waiver/free-agent moves, attributed by the transaction ITEM (the team
     that actually gained or lost the player) rather than the executing team."""
     rows = []
-    for year in range(2014, 2026):
+    for year in (years if years is not None else range(2014, 2026)):
         d = load(f'{DATA}/tx_{year}.json')
         if not d:
             continue
@@ -500,7 +500,7 @@ def load_transactions(con):
         VALUES (?,?,?,?,?,?,?,?)""", rows)
     return len(rows)
 
-def load_trades(con):
+def load_trades(con, years=None):
     """TRADE_ACCEPT joined to TRADE_PROPOSAL via rel (from/to on the item,
     never executing team). One-sided ESPN rows are filled from the proposal or
     the paired item. 2014–17 have no tx log and are skipped. Empty ACCEPTs and
@@ -531,7 +531,7 @@ def load_trades(con):
                 (tid, pid, frm, to))
             n_it += 1
 
-    for year in range(2018, 2026):
+    for year in (years if years is not None else range(2018, 2026)):
         d = load(f'{DATA}/tx_{year}.json')
         if not d:
             continue
@@ -551,7 +551,7 @@ def load_trades(con):
             seen_sets.add(key)
             add_trade(year, wk, t.get('date'), items)
 
-    for year in range(2018, 2026):
+    for year in (years if years is not None else range(2018, 2026)):
         bundle = load(os.path.join(SITE, 'years', f'{year}.json'))
         if not bundle:
             continue

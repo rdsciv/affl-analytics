@@ -3363,7 +3363,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -3416,7 +3416,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -3469,7 +3469,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -3522,7 +3522,7 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
+          "abbrev": "🍆",
           "name": "San Diego Shadowcocks",
           "owner": "m05",
           "owners": [
@@ -3575,7 +3575,7 @@
         },
         {
           "id": 5,
-          "abbrev": "\ud83d\udc3e",
+          "abbrev": "🐾",
           "name": "Muck City Mad Dawgs",
           "owner": "m12",
           "owners": [
@@ -3628,7 +3628,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -3681,7 +3681,7 @@
         },
         {
           "id": 7,
-          "abbrev": "\ud83d\udd90\ufe0f",
+          "abbrev": "🖐️",
           "name": "Tittsburgh Feelers",
           "owner": "m18",
           "owners": [
@@ -3734,7 +3734,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -3787,7 +3787,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83c\udf2e",
+          "abbrev": "🌮",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -3840,7 +3840,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83d\udc79",
+          "abbrev": "👹",
           "name": "Chula Vista Chupacabras",
           "owner": "m01",
           "owners": [
@@ -3893,7 +3893,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -3946,7 +3946,7 @@
         },
         {
           "id": 12,
-          "abbrev": "\ud83d\udc0d",
+          "abbrev": "🐍",
           "name": "Winston-Salem Wake Snakes",
           "owner": "m10",
           "owners": [
@@ -4090,7 +4090,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -4143,7 +4143,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -4196,7 +4196,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -4249,7 +4249,7 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
+          "abbrev": "🍆",
           "name": "San Diego Shadowcocks",
           "owner": "m05",
           "owners": [
@@ -4302,7 +4302,7 @@
         },
         {
           "id": 5,
-          "abbrev": "\ud83d\udc3e",
+          "abbrev": "🐾",
           "name": "Muck City Mad Dawgs",
           "owner": "m12",
           "owners": [
@@ -4355,7 +4355,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -4408,7 +4408,7 @@
         },
         {
           "id": 7,
-          "abbrev": "\ud83d\udd90\ufe0f",
+          "abbrev": "🖐️",
           "name": "Tittsburgh Feelers",
           "owner": "m18",
           "owners": [
@@ -4461,7 +4461,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -4514,7 +4514,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83d\udc15",
+          "abbrev": "🐕",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -4567,7 +4567,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83d\udc79",
+          "abbrev": "👹",
           "name": "Chula Vista Chupacabras",
           "owner": "m01",
           "owners": [
@@ -4620,7 +4620,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -4673,7 +4673,7 @@
         },
         {
           "id": 12,
-          "abbrev": "\ud83d\udc0d",
+          "abbrev": "🐍",
           "name": "Winston-Salem Wake Snakes",
           "owner": "m10",
           "owners": [
@@ -4819,7 +4819,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -4874,7 +4874,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -4929,7 +4929,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -4985,7 +4985,7 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
+          "abbrev": "🍆",
           "name": "San Diego Shadowcocks",
           "owner": "m05",
           "owners": [
@@ -5040,7 +5040,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -5095,7 +5095,7 @@
         },
         {
           "id": 7,
-          "abbrev": "\ud83d\udd90\ufe0f",
+          "abbrev": "🖐️",
           "name": "Tittsburgh Feelers",
           "owner": "m18",
           "owners": [
@@ -5150,7 +5150,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -5205,7 +5205,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83d\udc15",
+          "abbrev": "🐕",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -5260,7 +5260,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83d\udc79",
+          "abbrev": "👹",
           "name": "Chula Vista Chupacabras",
           "owner": "m01",
           "owners": [
@@ -5315,7 +5315,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -5370,7 +5370,7 @@
         },
         {
           "id": 13,
-          "abbrev": "\ud83e\udd8d",
+          "abbrev": "🦍",
           "name": "Pasco Pounders",
           "owner": "m19",
           "owners": [
@@ -5425,7 +5425,7 @@
         },
         {
           "id": 14,
-          "abbrev": "\ud83e\udd8e",
+          "abbrev": "🦎",
           "name": "Poulsbo Polliwogs",
           "owner": "m14",
           "owners": [
@@ -5575,7 +5575,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -5630,7 +5630,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -5685,7 +5685,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -5741,8 +5741,8 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
-          "name": "San Diego Shadowc\u00f6cks",
+          "abbrev": "🍆",
+          "name": "San Diego Shadowcöcks",
           "owner": "m05",
           "owners": [
             "m05"
@@ -5796,7 +5796,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -5851,7 +5851,7 @@
         },
         {
           "id": 7,
-          "abbrev": "\ud83d\udd90\ufe0f",
+          "abbrev": "🖐️",
           "name": "Tittsburgh Feelers",
           "owner": "m18",
           "owners": [
@@ -5906,7 +5906,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -5961,7 +5961,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83d\udc15",
+          "abbrev": "🐕",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -6016,7 +6016,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83d\udc79",
+          "abbrev": "👹",
           "name": "Chula Vista Chupacabras",
           "owner": "m01",
           "owners": [
@@ -6071,7 +6071,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -6126,7 +6126,7 @@
         },
         {
           "id": 13,
-          "abbrev": "\ud83e\udd8d",
+          "abbrev": "🦍",
           "name": "Pasco Pounders",
           "owner": "m19",
           "owners": [
@@ -6181,7 +6181,7 @@
         },
         {
           "id": 14,
-          "abbrev": "\ud83e\udd8e",
+          "abbrev": "🦎",
           "name": "Poulsbo Polliwogs",
           "owner": "m14",
           "owners": [
@@ -6331,7 +6331,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -6386,7 +6386,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -6441,7 +6441,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -6497,8 +6497,8 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
-          "name": "San Diego Shadowc\u00f6cks",
+          "abbrev": "🍆",
+          "name": "San Diego Shadowcöcks",
           "owner": "m05",
           "owners": [
             "m05"
@@ -6552,7 +6552,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -6607,7 +6607,7 @@
         },
         {
           "id": 7,
-          "abbrev": "\ud83d\udd90\ufe0f",
+          "abbrev": "🖐️",
           "name": "Tittsburgh Feelers",
           "owner": "m18",
           "owners": [
@@ -6662,7 +6662,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -6717,7 +6717,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83d\udc15",
+          "abbrev": "🐕",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -6772,7 +6772,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83d\udc79",
+          "abbrev": "👹",
           "name": "Chula Vista Chupacabras",
           "owner": "m01",
           "owners": [
@@ -6827,7 +6827,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -6882,7 +6882,7 @@
         },
         {
           "id": 13,
-          "abbrev": "\ud83e\udd8d",
+          "abbrev": "🦍",
           "name": "Pasco Pounders",
           "owner": "m19",
           "owners": [
@@ -6937,7 +6937,7 @@
         },
         {
           "id": 14,
-          "abbrev": "\ud83e\udd8e",
+          "abbrev": "🦎",
           "name": "Poulsbo Polliwogs",
           "owner": "m14",
           "owners": [
@@ -7087,7 +7087,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -7142,7 +7142,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -7197,7 +7197,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -7253,8 +7253,8 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
-          "name": "San Diego Shadowc\u00f6cks",
+          "abbrev": "🍆",
+          "name": "San Diego Shadowcöcks",
           "owner": "m05",
           "owners": [
             "m05"
@@ -7308,7 +7308,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -7363,7 +7363,7 @@
         },
         {
           "id": 7,
-          "abbrev": "\ud83d\udd90\ufe0f",
+          "abbrev": "🖐️",
           "name": "Tittsburgh Feelers",
           "owner": "m18",
           "owners": [
@@ -7418,7 +7418,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -7473,7 +7473,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83d\udc15",
+          "abbrev": "🐕",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -7528,7 +7528,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83c\udf2c",
+          "abbrev": "🌬",
           "name": "Patagonia Pipers",
           "owner": "m21",
           "owners": [
@@ -7583,7 +7583,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -7638,7 +7638,7 @@
         },
         {
           "id": 13,
-          "abbrev": "\ud83e\udd8d",
+          "abbrev": "🦍",
           "name": "Pasco Pounders",
           "owner": "m19",
           "owners": [
@@ -7693,7 +7693,7 @@
         },
         {
           "id": 14,
-          "abbrev": "\ud83e\udd8e",
+          "abbrev": "🦎",
           "name": "Poulsbo Polliwogs",
           "owner": "m14",
           "owners": [
@@ -7843,7 +7843,7 @@
       "teams": [
         {
           "id": 1,
-          "abbrev": "\ud83d\udc3d",
+          "abbrev": "🐽",
           "name": "Squaw Valley Skinners",
           "owner": "m11",
           "owners": [
@@ -7898,7 +7898,7 @@
         },
         {
           "id": 2,
-          "abbrev": "\ud83d\udc08",
+          "abbrev": "🐈",
           "name": "Fairview Fat Cats",
           "owner": "m06",
           "owners": [
@@ -7953,7 +7953,7 @@
         },
         {
           "id": 3,
-          "abbrev": "\ud83c\udf08",
+          "abbrev": "🌈",
           "name": "Goleta Gringos",
           "owner": "m08",
           "owners": [
@@ -8009,8 +8009,8 @@
         },
         {
           "id": 4,
-          "abbrev": "\ud83c\udf46",
-          "name": "San Diego Shadowc\u00f6cks",
+          "abbrev": "🍆",
+          "name": "San Diego Shadowcöcks",
           "owner": "m05",
           "owners": [
             "m05"
@@ -8064,7 +8064,7 @@
         },
         {
           "id": 6,
-          "abbrev": "\ud83d\udc18",
+          "abbrev": "🐘",
           "name": "DC Mighty Cucks",
           "owner": "m02",
           "owners": [
@@ -8174,7 +8174,7 @@
         },
         {
           "id": 8,
-          "abbrev": "\u2655",
+          "abbrev": "♕",
           "name": "Westeros Warlords",
           "owner": "m15",
           "owners": [
@@ -8229,7 +8229,7 @@
         },
         {
           "id": 9,
-          "abbrev": "\ud83d\udc15",
+          "abbrev": "🐕",
           "name": "Tijuana Sanchitos",
           "owner": "m17",
           "owners": [
@@ -8284,7 +8284,7 @@
         },
         {
           "id": 10,
-          "abbrev": "\ud83c\udf2c",
+          "abbrev": "🌬",
           "name": "Patagonia Pipers",
           "owner": "m21",
           "owners": [
@@ -8339,7 +8339,7 @@
         },
         {
           "id": 11,
-          "abbrev": "\ud83c\udfba\ud83d\udc3a",
+          "abbrev": "🎺🐺",
           "name": "Honolulu Horndogs",
           "owner": "m13",
           "owners": [
@@ -8394,7 +8394,7 @@
         },
         {
           "id": 13,
-          "abbrev": "\ud83e\udd8d",
+          "abbrev": "🦍",
           "name": "Pasco Pounders",
           "owner": "m19",
           "owners": [
@@ -8576,6 +8576,569 @@
         54.44,
         58.6
       ]
+    },
+    "2026": {
+      "year": 2026,
+      "regWeeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "playoffTeams": 6,
+      "teams": [
+        {
+          "id": 1,
+          "abbrev": "🐽",
+          "name": "Squaw Valley Skinners",
+          "owner": "m11",
+          "owners": [
+            "m11"
+          ],
+          "logo": "logos/f646d3458763.jpg",
+          "wins": 3,
+          "losses": 4,
+          "ties": 0,
+          "pf": 681.68,
+          "pa": 669.48,
+          "playoffSeed": 9,
+          "finalRank": null,
+          "allplayW": 44,
+          "allplayL": 33,
+          "expWins": 4.0,
+          "regWins": 3,
+          "luck": -1.0,
+          "avgPts": 97.38,
+          "weekly": [
+            87.16,
+            113.12,
+            103.66,
+            88.32,
+            123.5,
+            78.8,
+            87.12
+          ],
+          "cumWins": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": 2,
+          "abbrev": "🐈",
+          "name": "Fairview Fat Cats",
+          "owner": "m06",
+          "owners": [
+            "m06"
+          ],
+          "logo": "logos/06042c09ba0f.png",
+          "wins": 5,
+          "losses": 2,
+          "ties": 0,
+          "pf": 657.36,
+          "pa": 634.24,
+          "playoffSeed": 3,
+          "finalRank": null,
+          "allplayW": 44,
+          "allplayL": 33,
+          "expWins": 4.0,
+          "regWins": 5,
+          "luck": 1.0,
+          "avgPts": 93.91,
+          "weekly": [
+            67.2,
+            113.56,
+            94.5,
+            94.3,
+            100.64,
+            107.42,
+            79.74
+          ],
+          "cumWins": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": 3,
+          "abbrev": "🌈",
+          "name": "Goleta Gringos",
+          "owner": "m08",
+          "owners": [
+            "m08",
+            "m08"
+          ],
+          "logo": "logos/bca2e02e50d7.png",
+          "wins": 3,
+          "losses": 4,
+          "ties": 0,
+          "pf": 547.72,
+          "pa": 707.58,
+          "playoffSeed": 10,
+          "finalRank": null,
+          "allplayW": 19,
+          "allplayL": 58,
+          "expWins": 1.73,
+          "regWins": 3,
+          "luck": 1.27,
+          "avgPts": 78.25,
+          "weekly": [
+            100.02,
+            87.42,
+            69.46,
+            73.64,
+            69.04,
+            77.02,
+            71.12
+          ],
+          "cumWins": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": 4,
+          "abbrev": "🍆",
+          "name": "San Diego Shadowcöcks",
+          "owner": "m05",
+          "owners": [
+            "m05"
+          ],
+          "logo": "logos/4fd947dd128a.jpg",
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "pf": 634.98,
+          "pa": 563.24,
+          "playoffSeed": 7,
+          "finalRank": null,
+          "allplayW": 36,
+          "allplayL": 41,
+          "expWins": 3.27,
+          "regWins": 4,
+          "luck": 0.73,
+          "avgPts": 90.71,
+          "weekly": [
+            114.26,
+            95.8,
+            68.04,
+            135.58,
+            67.58,
+            66.22,
+            87.5
+          ],
+          "cumWins": [
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 6,
+          "abbrev": "🐘",
+          "name": "DC Mighty Cucks",
+          "owner": "m02",
+          "owners": [
+            "m02"
+          ],
+          "logo": "logos/cucks.png",
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "pf": 752.5,
+          "pa": 615.12,
+          "playoffSeed": 4,
+          "finalRank": null,
+          "allplayW": 48,
+          "allplayL": 29,
+          "expWins": 4.36,
+          "regWins": 4,
+          "luck": -0.36,
+          "avgPts": 107.5,
+          "weekly": [
+            93.14,
+            102.04,
+            132.72,
+            74.04,
+            169.94,
+            97.7,
+            82.92
+          ],
+          "cumWins": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "id": 7,
+          "abbrev": "GTF",
+          "name": "Grand Teeton Feelers",
+          "owner": "m18",
+          "owners": [
+            "m18"
+          ],
+          "logo": "logos/d9388077ba8f.jpg",
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "pf": 708.76,
+          "pa": 681.42,
+          "playoffSeed": 2,
+          "finalRank": null,
+          "allplayW": 51,
+          "allplayL": 26,
+          "expWins": 4.64,
+          "regWins": 4,
+          "luck": -0.64,
+          "avgPts": 101.25,
+          "weekly": [
+            127.6,
+            69.6,
+            91.96,
+            114.78,
+            86.72,
+            107.18,
+            110.92
+          ],
+          "cumWins": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 8,
+          "abbrev": "♕",
+          "name": "Westeros Warlords",
+          "owner": "m15",
+          "owners": [
+            "m15"
+          ],
+          "logo": "logos/5ed986bfece0.png",
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "pf": 632.84,
+          "pa": 538.56,
+          "playoffSeed": 8,
+          "finalRank": null,
+          "allplayW": 37,
+          "allplayL": 40,
+          "expWins": 3.36,
+          "regWins": 4,
+          "luck": 0.64,
+          "avgPts": 90.41,
+          "weekly": [
+            116.66,
+            67.78,
+            74.74,
+            124.8,
+            103.22,
+            88.28,
+            57.36
+          ],
+          "cumWins": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "id": 9,
+          "abbrev": "🐕",
+          "name": "Tijuana Sanchitos",
+          "owner": "m17",
+          "owners": [
+            "m17"
+          ],
+          "logo": "logos/tijuana.svg",
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "pf": 644.24,
+          "pa": 619.9,
+          "playoffSeed": 6,
+          "finalRank": null,
+          "allplayW": 34,
+          "allplayL": 43,
+          "expWins": 3.09,
+          "regWins": 4,
+          "luck": 0.91,
+          "avgPts": 92.03,
+          "weekly": [
+            96.62,
+            64.56,
+            91.34,
+            135.06,
+            107.3,
+            85.84,
+            63.52
+          ],
+          "cumWins": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "id": 10,
+          "abbrev": "🌬",
+          "name": "Patagonia Pipers",
+          "owner": "m21",
+          "owners": [
+            "m21"
+          ],
+          "logo": "logos/2e427c7e3ab0.png",
+          "wins": 6,
+          "losses": 1,
+          "ties": 0,
+          "pf": 619.1,
+          "pa": 574.98,
+          "playoffSeed": 1,
+          "finalRank": null,
+          "allplayW": 41,
+          "allplayL": 36,
+          "expWins": 3.73,
+          "regWins": 6,
+          "luck": 2.27,
+          "avgPts": 88.44,
+          "weekly": [
+            106.06,
+            80.28,
+            108.28,
+            87.52,
+            104.6,
+            41.08,
+            91.28
+          ],
+          "cumWins": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            5,
+            6
+          ]
+        },
+        {
+          "id": 11,
+          "abbrev": "🎺🐺",
+          "name": "Honolulu Horndogs",
+          "owner": "m13",
+          "owners": [
+            "m13"
+          ],
+          "logo": "logos/3f384b75a09a.png",
+          "wins": 1,
+          "losses": 6,
+          "ties": 0,
+          "pf": 543.98,
+          "pa": 726.08,
+          "playoffSeed": 11,
+          "finalRank": null,
+          "allplayW": 26,
+          "allplayL": 51,
+          "expWins": 2.36,
+          "regWins": 1,
+          "luck": -1.36,
+          "avgPts": 77.71,
+          "weekly": [
+            104.2,
+            88.28,
+            96.58,
+            49.92,
+            72.26,
+            61.06,
+            71.68
+          ],
+          "cumWins": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": 13,
+          "abbrev": "COG ",
+          "name": "Central Oregon Gabagooners",
+          "owner": "m22",
+          "owners": [
+            "m22"
+          ],
+          "logo": "",
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "pf": 683.62,
+          "pa": 697.6,
+          "playoffSeed": 5,
+          "finalRank": null,
+          "allplayW": 51,
+          "allplayL": 26,
+          "expWins": 4.64,
+          "regWins": 4,
+          "luck": -0.64,
+          "avgPts": 97.66,
+          "weekly": [
+            96.3,
+            108.76,
+            106.04,
+            91.38,
+            107.42,
+            80.14,
+            93.58
+          ],
+          "cumWins": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 14,
+          "abbrev": "CVC",
+          "name": "Chula Vista Chupacabras 2.0",
+          "owner": "m07",
+          "owners": [
+            "m07"
+          ],
+          "logo": "logos/1f345cc38124.jpg",
+          "wins": 0,
+          "losses": 7,
+          "ties": 0,
+          "pf": 594.04,
+          "pa": 672.62,
+          "playoffSeed": 12,
+          "finalRank": null,
+          "allplayW": 31,
+          "allplayL": 46,
+          "expWins": 2.82,
+          "regWins": 0,
+          "luck": -2.82,
+          "avgPts": 84.86,
+          "weekly": [
+            98.06,
+            65.62,
+            80.28,
+            78.34,
+            89.02,
+            79.2,
+            103.52
+          ],
+          "cumWins": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "champion": null,
+      "runnerUp": null,
+      "bestWeek": {
+        "pts": 169.94,
+        "teamId": 6,
+        "week": 5
+      },
+      "worstWeek": {
+        "pts": 41.08,
+        "teamId": 10,
+        "week": 6
+      },
+      "closest": {
+        "margin": 0.24,
+        "winnerId": 2,
+        "loserId": 7,
+        "week": 6
+      },
+      "blowout": {
+        "margin": 85.66,
+        "winnerId": 4,
+        "loserId": 11,
+        "week": 4
+      },
+      "totalPts": 7700.8,
+      "wkAvg": [
+        100.61,
+        88.07,
+        93.13,
+        95.64,
+        100.1,
+        80.83,
+        83.36
+      ],
+      "wkMax": [
+        127.6,
+        113.56,
+        132.72,
+        135.58,
+        169.94,
+        107.42,
+        110.92
+      ],
+      "wkMin": [
+        67.2,
+        64.56,
+        68.04,
+        49.92,
+        67.58,
+        41.08,
+        57.36
+      ],
+      "status": "in_progress",
+      "completedThroughWeek": 7,
+      "updatedAt": "2026-10-29T22:40:19.096571+00:00"
     }
   },
   "franchises": [
@@ -8704,7 +9267,7 @@
         "2025": 1543.02
       },
       "winPct": 0.5417,
-      "currentName": "San Diego Shadowc\u00f6cks",
+      "currentName": "San Diego Shadowcöcks",
       "active": true
     },
     {
@@ -10080,18 +10643,18 @@
     }
   ],
   "activeOwners": [
-    "m11",
-    "m06",
-    "m08",
-    "m05",
     "m02",
-    "m18",
+    "m05",
+    "m06",
+    "m07",
+    "m08",
+    "m11",
+    "m13",
     "m15",
     "m17",
+    "m18",
     "m21",
-    "m13",
-    "m22",
-    "m07"
+    "m22"
   ],
   "timeline": [
     {
@@ -10184,12 +10747,12 @@
     },
     {
       "year": 2025,
-      "team": "San Diego Shadowc\u00f6cks",
+      "team": "San Diego Shadowcöcks",
       "owner": "John Newton",
       "record": "11-3",
       "pf": 1543.02,
       "logo": "logos/4fd947dd128a.jpg"
     }
   ],
-  "latest": 2025
+  "latest": 2026
 }
