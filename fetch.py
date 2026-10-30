@@ -169,7 +169,7 @@ def fetch_tx_week(year, wk):
         for it in t.get('items') or []:
             items.append({'pid': it.get('playerId'), 'act': it.get('type'),
                           'from': it.get('fromTeamId'), 'to': it.get('toTeamId')})
-        out.append({'id': t.get('id'), 'type': typ, 'tid': t.get('teamId'),
+        out.append({'id': t.get('id'), 'type': typ, 'status': t.get('status'), 'tid': t.get('teamId'),
                     'wk': t.get('scoringPeriodId'), 'bid': t.get('bidAmount') or 0,
                     'date': t.get('proposedDate'),
                     # ESPN puts the traded players on the PROPOSAL and emits

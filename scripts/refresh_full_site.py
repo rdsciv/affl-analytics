@@ -169,6 +169,13 @@ def advanced_warehouse(year):
             entry = row.get('entry_year') or row.get('rookie_year')
             record['draftYear'] = int(float(entry)) if entry else None
     bio_path.write_text(json.dumps(bio, ensure_ascii=False) + '\n')
+    manifest_path = ROOT / 'site/index_years.json'
+    manifest = json.loads(manifest_path.read_text())
+    for entry in manifest['years']:
+        if entry['year'] == year:
+            entry['tx'] = len(bundle['moves'])
+            entry['kb'] = round(bundle_path.stat().st_size / 1024, 1)
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     con.close()
     print(f'Advanced metrics: {len(grouped)} NFL player seasons; {len(aggregates)} play-by-play player weeks')
 

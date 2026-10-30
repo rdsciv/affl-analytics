@@ -101,6 +101,12 @@ def main():
         fetch.fetch_box_year(year)
         fetch.MAX_WEEK = current
         fetch.fetch_tx_year(year)
+        transaction_path = data / f'tx_{year}.json'
+        transactions = json.loads(transaction_path.read_text())
+        transactions['tx'] = [t for t in transactions['tx']
+                              if t['type'] not in ('WAIVER', 'FREEAGENT')
+                              or t.get('status') == 'EXECUTED']
+        write(transaction_path, transactions)
         pool_url = f'{fetch.BASE}/seasons/{year}/players?view=players_wl'
         request = urllib.request.Request(pool_url, headers={'Cookie': fetch.COOKIE, 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(request, timeout=60) as response:

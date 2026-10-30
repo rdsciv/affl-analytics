@@ -20,6 +20,10 @@ assert not season['champion'] and all(t['finalRank'] is None for t in season['te
 for key in ('power', 'luckFG', 'luckWeighted', 'scoreWeek', 'draftValue', 'roto', 'custody', 'receivingUsage', 'awards', 'playerWeekNfl', 'playerSeasonXfp', 'skillRadar', 'afflFantasy'):
     assert bundle.get(key), f'Missing current-season metric: {key}'
 assert len(bundle['skillRadar']['teams']) == 12
+transactions = json.loads((ROOT / 'data/tx_2026.json').read_text())['tx']
+executed = [t for t in transactions if t['type'] in ('WAIVER','FREEAGENT')]
+assert all(t.get('status') == 'EXECUTED' for t in executed)
+assert len(bundle['moves']) == len(executed)
 holdout = load('draft_holdout.json')['bySeason']['2026']
 assert holdout['nNominated'] == 192 and holdout['spend'] == 2396
 assert len(holdout['mekko']) == 8 and holdout['status'] == 'in_progress'

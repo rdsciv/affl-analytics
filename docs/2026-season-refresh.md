@@ -11,6 +11,8 @@ This refresh includes the ESPN season, current NFL weekly statistics and player 
 
 The 2026 season-to-date Wrapped is available, with champion and final-finish fields unset. Completed historical recaps remain available.
 
+Only ESPN `EXECUTED` waiver/free-agent events count as acquisitions. Failed, canceled and pending claims remain in the waiver-activity source and never receive acquired-player production credit.
+
 Verified source boundaries on October 29, 2026: ESPN completed results and NFL statistics through Week 7; Week 8 ESPN projections and transaction status are available. All 84 completed team-week starter totals reconcile to ESPN. All nonzero skill-player starts join to NFL weekly statistics.
 
 Spotrac returned no usable 2026 cap rows across its 32 team pages. Current-year cap values remain unavailable. The explicitly labeled 2025-only imported scheme/compare panels retain their source year; they are not relabeled as 2026 evidence.
