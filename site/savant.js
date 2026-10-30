@@ -785,8 +785,8 @@
     $("plot-count").textContent = `${rows.length} players`;
     if (isAll()) {
       $("plot-sub").textContent = state.view === "affl"
-        ? "All · career 2014–2025 · only players an AFFL manager actually started · non-PPR"
-        : "All · career 2014–2025 · every NFL skill player · AFFL scoring, non-PPR";
+        ? "All · career 2014–2026 · only players an AFFL manager actually started · non-PPR"
+        : "All · career 2014–2026 · every NFL skill player · AFFL scoring, non-PPR";
     } else {
       $("plot-sub").textContent = state.view === "affl"
         ? `${state.season} · only players an AFFL manager actually started · non-PPR`

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cache NCAAF career lines for 2025 AFFL rookies / first-year players.
+"""Cache NCAAF career lines for the latest verified AFFL rookie class.
 
 Writes site/college_stats.json. ESPN is hit here only — never from the browser.
 collegeAthlete.id == NFL player id. No invented college mapping.
@@ -7,6 +7,7 @@ collegeAthlete.id == NFL player id. No invented college mapping.
 from __future__ import annotations
 
 import json
+from sidecar_years import latest_year
 import os
 import time
 import urllib.error
@@ -15,7 +16,6 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(ROOT, "site")
-YEAR_PATH = os.path.join(SITE, "years", "2025.json")
 BIO_PATH = os.path.join(SITE, "player_bio.json")
 OUT = os.path.join(SITE, "college_stats.json")
 
@@ -248,6 +248,7 @@ def nfl_season_count(bio):
 
 
 def pick_rookies(year_bundle, bio):
+    year = int(year_bundle["year"])
     players = year_bundle.get("players") or []
     by_pid = {str(p.get("pid")): p for p in players if p.get("pid") is not None}
     cands = []
@@ -258,8 +259,8 @@ def pick_rookies(year_bundle, bio):
             continue
         dy = rec.get("draftYear")
         affl_years = sorted(int(y) for y in (rec.get("ageByYear") or rec.get("nflByYear") or {}) if str(y).isdigit())
-        first_affl = (not affl_years) or (min(affl_years) >= 2025 and len(affl_years) <= 2)
-        rookie = dy == 2025
+        first_affl = (not affl_years) or (min(affl_years) >= year and len(affl_years) <= 2)
+        rookie = dy == year
         if not (rookie or (first_affl and nfl_n <= 1)):
             continue
         if not rookie and nfl_n > 1:
@@ -280,7 +281,7 @@ def pick_rookies(year_bundle, bio):
     # Jeanty first if present, then skill by draft capital
     out = []
     seen = set()
-    if JEANTY in by_pid:
+    if year == 2025 and JEANTY in by_pid:
         hit = next((c for c in cands if c["pid"] == JEANTY), None)
         if hit:
             out.append(hit)
@@ -316,12 +317,14 @@ def pick_rookies(year_bundle, bio):
 
 
 def main():
+    year = latest_year(SITE)
+    YEAR_PATH = os.path.join(SITE, "years", f"{year}.json")
     year_bundle = json.load(open(YEAR_PATH))
     bio = json.load(open(BIO_PATH))
     rookies = pick_rookies(year_bundle, bio)
     if not rookies:
-        raise SystemExit("no 2025 AFFL rookies / first-year players found")
-    cache = {}
+        raise SystemExit(f"no {year} AFFL rookies / first-year players found")
+    cache = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for i, c in enumerate(rookies):
         pid = str(c["pid"])
         years, line, college, source = fetch_one(pid, c["pos"], c["college"])

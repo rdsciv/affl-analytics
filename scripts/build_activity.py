@@ -62,6 +62,7 @@ import os
 import sys
 from collections import defaultdict
 from pathlib import Path
+from sidecar_years import available_years
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent if HERE.name == "scripts" else HERE
@@ -70,8 +71,6 @@ RAW = Path(os.environ.get("AFFL_TX_RAW", "/workspace/affl-viz/espn51418/raw"))
 DATA_JSON = Path(os.environ.get("AFFL_DATA_JSON", str(ROOT / "site" / "data.json")))
 OUT = Path(os.environ.get("AFFL_ACTIVITY_OUT", str(ROOT / "site" / "activity.json")))
 
-YEARS = list(range(2014, 2026))
-AVAILABLE_YEARS = list(range(2018, 2026))
 UNAVAILABLE_YEARS = list(range(2014, 2018))
 MERGE = {"m01": "m07", "m03": "m08", "m20": "m10"}
 SENTINEL = -2147483648
@@ -354,17 +353,24 @@ def main() -> int:
         return 2
     omap = load_owner_map(DATA_JSON)
 
-    years_out = {}
+    years_out = json.loads(OUT.read_text()).get("years", {}) if OUT.exists() else {}
     cumulative: dict[str, dict] = {}
-    for year in YEARS:
+    years = available_years(DATA_JSON.parent)
+    for year in years:
         txs, saw_rows = load_year_txs(RAW, year)
-        if year in UNAVAILABLE_YEARS or not saw_rows:
+        if year in UNAVAILABLE_YEARS:
             years_out[str(year)] = {"available": False}
+            continue
+        if not saw_rows:
+            years_out.setdefault(str(year), {"available": False})
             continue
         managers = tally_year(year, txs, omap)
         years_out[str(year)] = {"available": True, "managers": managers}
-        if year in AVAILABLE_YEARS:
-            add_into(cumulative, managers)
+    for key, value in years_out.items():
+        if int(key) >= 2018 and value.get("available"):
+            add_into(cumulative, value["managers"])
+    scored_years = sorted(int(k) for k, v in years_out.items()
+                          if int(k) >= 2018 and v.get("available"))
 
     payload = {
         "grain": (
@@ -376,10 +382,11 @@ def main() -> int:
             "owner via data.json seasons + canon MERGE; "
             "never the warehouse transaction fact table; never teamId<=0"
         ),
-        "availableYears": AVAILABLE_YEARS,
+        "availableYears": scored_years,
         "unavailableYears": UNAVAILABLE_YEARS,
         "years": years_out,
-        "cumulative": {"available": True, "from": 2018, "to": 2025, "managers": cumulative},
+        "cumulative": {"available": bool(scored_years), "from": min(scored_years, default=None),
+                       "to": max(scored_years, default=None), "managers": cumulative},
     }
     def grain_ok(cum: dict) -> bool:
         m18 = cum.get("m18") or {}
@@ -413,7 +420,11 @@ def main() -> int:
             return False
         return True
 
-    if not grain_ok(cumulative):
+    historical = {}
+    for key, value in years_out.items():
+        if 2018 <= int(key) <= 2025 and value.get("available"):
+            add_into(historical, value["managers"])
+    if not grain_ok(historical):
         return 2
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, sort_keys=False) + "\n")

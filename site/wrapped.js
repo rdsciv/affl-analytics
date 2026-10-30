@@ -50,6 +50,7 @@
   function metricYears() {
     return A.years().filter((y) => {
       const s = seasonOf(y);
+      if (s.status === "in_progress") return (s.completedThroughWeek || 0) > 0;
       const teams = s.teams || [];
       if (s.champion != null) return true;
       if (teams.some((t) => t.finalRank === 1)) return true;
@@ -386,10 +387,14 @@
     const cards = buildCards();
     host.innerHTML = cards.length ? cards.join("") : `<div class="notice">No released Wrapped metrics for ${year}.</div>`;
     const sub = $("page-sub");
-    if (sub) sub.textContent = `${year} season · that year's events only · current franchise names`;
+    if (sub) sub.textContent = seasonOf(year).status === "in_progress"
+      ? `${year} season to date · through Week ${seasonOf(year).completedThroughWeek} · results can change`
+      : `${year} season · that year's events only · current franchise names`;
     const lede = $("wrap-lede");
     if (lede) {
-      lede.textContent = year < 2018
+      lede.textContent = seasonOf(year).status === "in_progress"
+        ? `${year} live recap through Week ${seasonOf(year).completedThroughWeek}. Draft, lineup, luck, adds, and trade results are season to date. Champions and final finishes are not yet decided.`
+        : year < 2018
         ? `${year} recap from numbers this site already computes. ESPN has no trade log before 2018 — no invented deals. Adds ranked by PAR, not raw points.`
         : `${year} recap from numbers this site already computes. Season events only. Adds ranked by PAR (points minus replacement). Trades graded on starter points after the deal week.`;
     }
@@ -406,6 +411,12 @@
   }
 
   async function pick(y) {
+    const available = metricYears();
+    if (!available.includes(y)) y = available[0];
+    if (y == null) {
+      $("wrap-lede").textContent = "Season in progress. Wrapped is available after the season finishes.";
+      return;
+    }
     year = y;
     setYearURL(y);
     try { YD = await A.loadYear(y); }

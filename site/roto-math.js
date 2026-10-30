@@ -18,7 +18,10 @@
 
   const COUNTING_KEYS = ["py", "ptd", "ry", "rtd", "recy", "retd", "rec"];
   const RATE_KEYS = ["compPct", "ypc", "ypr"];
-  const SCORED_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+  function scoredYears() {
+    const A = global.AFFL;
+    return A && A.years ? A.years().filter((y) => y >= 2014) : [];
+  }
   const UNAVAILABLE_YEARS = []; /* CHI-162: 2014–17 now scored via starter×nflverse */
   const PHASE_LABEL = { reg: "Regular", post: "Postseason", combined: "Combined" };
 
@@ -53,14 +56,17 @@
 
   function scheduleG(year) {
     const y = +year;
-    if (y >= 2021 && y <= 2025) return 14;
+    const A = global.AFFL;
+    const season = A && A.data && (A.data.seasons || {})[y];
+    if (season && season.regWeeks) return Array.isArray(season.regWeeks) ? season.regWeeks.length : Number(season.regWeeks);
+    if (y >= 2021 && isScoredYear(y)) return 14;
     if (y >= 2014 && y <= 2020) return 13;
     return 0;
   }
 
   function isScoredYear(year) {
     const y = +year;
-    return y >= 2014 && y <= 2025;
+    return scoredYears().includes(y);
   }
 
   function isUnavailableYear(year) {
@@ -174,16 +180,20 @@
     includeConsolation = !!includeConsolation;
     const totals = accumulateRaw(box, phase, includeConsolation);
     const year = (season && season.year) || (box && box.year);
-    const teamMeta = new Map(((season && season.teams) || []).map((t) => [t.teamId, t]));
+    const liveSeason = global.AFFL && global.AFFL.data && global.AFFL.data.seasons[year];
+    const teamMeta = new Map(((season && season.teams) || []).map((t) => [String(t.teamId), t]));
     const sched = phase === "reg" ? scheduleG(year) : 0;
     const derived = [...totals.entries()].map(([teamId, raw]) => {
-      const t = teamMeta.get(teamId);
+      const t = teamMeta.get(String(teamId));
+      const A = global.AFFL;
+      // Join team-season identity, never group historical GUIDs with new owner keys.
+      const owner = A && A.ownerId ? A.ownerId(year, teamId) : (t && t.ownerId);
       return {
         id: teamId,
         teamId,
-        ownerId: (t && t.ownerId) || "",
+        ownerId: (A && A.canon ? A.canon(owner) : owner) || "",
         teamName: (t && t.teamName) || "Team " + teamId,
-        games: phase === "reg" && sched ? sched : raw.games,
+        games: phase === "reg" && sched && (!liveSeason || liveSeason.status !== "in_progress") ? sched : raw.games,
         values: valuesFromRaw(raw),
         raw,
         nSeasons: 1,
@@ -206,7 +216,7 @@
     grain = grain === "totals" ? "totals" : "averages";
     opts = opts || {};
     const ownerOf = opts.ownerOf;
-    const skip = opts.skipOwners || { m22: true };
+    const skip = opts.skipOwners || {};
     const buckets = new Map();
     const scoredYears = [];
     const missingYears = [];
@@ -227,15 +237,15 @@
         if (!oid || skip[oid]) continue;
         let b = buckets.get(oid);
         if (!b) {
-          b = { ownerId: oid, years: [], n13: 0, n14: 0, raw: emptyTotals(), boxGames: 0 };
+          b = { ownerId: oid, years: [], scheduledGames: 0, raw: emptyTotals(), boxGames: 0 };
           buckets.set(oid, b);
         }
         addRaw(b.raw, raw);
         b.boxGames += raw.games || 0;
         if (b.years.indexOf(year) < 0) {
           b.years.push(year);
-          if (year >= 2014 && year <= 2020) b.n13 += 1;
-          if (year >= 2021 && year <= 2025) b.n14 += 1;
+          const season = global.AFFL && global.AFFL.data && global.AFFL.data.seasons[year];
+          b.scheduledGames += season && season.status === "in_progress" ? raw.games : sched;
         }
       }
     }
@@ -272,7 +282,7 @@
       };
       let games;
       if (phase === "reg") {
-        const gSum = 13 * b.n13 + 14 * b.n14;
+        const gSum = b.scheduledGames;
         games = grain === "totals" ? gSum : (n ? gSum / n : 0);
       } else {
         games = grain === "totals" ? b.boxGames : (n ? b.boxGames / n : 0);
@@ -388,7 +398,7 @@
   }
 
   const api = {
-    CATS, COUNTING_KEYS, RATE_KEYS, SCORED_YEARS, UNAVAILABLE_YEARS, PHASE_LABEL,
+    CATS, COUNTING_KEYS, RATE_KEYS, get SCORED_YEARS() { return scoredYears(); }, UNAVAILABLE_YEARS, PHASE_LABEL,
     tierInPhase, emptyTotals, addRaw, scheduleG, isScoredYear, isUnavailableYear,
     valuesFromRaw, accumulateRaw, computeCategoryStats, buildAllRoto, buildRotoCareer,
     leagueAverageNorm, formatCatValue, formatGames, rankCellBg, ordinal, yearlyRatesMean,

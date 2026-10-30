@@ -28,12 +28,12 @@ from __future__ import annotations
 
 import json
 import os
+from sidecar_years import available_years
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 SITE = os.path.join(ROOT, "site")
-YEARS = list(range(2014, 2026))
 
 
 def load_json(path):
@@ -46,6 +46,10 @@ def extract_year(year):
     if not os.path.exists(path):
         raise SystemExit(f"missing {path}")
     league = load_json(path)
+    if league.get("seasonId") != year or not league.get("teams"):
+        raise SystemExit(f"Invalid league evidence for {year}")
+    if any("transactionCounter" not in t for t in league["teams"]):
+        raise SystemExit(f"Missing transaction counters for {year}")
     out = {}
     for t in league.get("teams") or []:
         tid = t.get("id")
@@ -68,10 +72,14 @@ def extract_year(year):
 
 
 def extract():
-    bag = {}
-    for year in YEARS:
-        bag[str(year)] = extract_year(year)
     dest = os.path.join(SITE, "moves.json")
+    bag = load_json(dest) if os.path.exists(dest) else {}
+    for year in available_years(SITE):
+        if not os.path.exists(os.path.join(DATA, f"league_{year}.json")):
+            if str(year) in bag:
+                continue
+            raise SystemExit(f"Missing league source for {year}")
+        bag[str(year)] = extract_year(year)
     with open(dest, "w") as f:
         json.dump(bag, f, indent=2)
         f.write("\n")

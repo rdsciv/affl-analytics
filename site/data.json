@@ -9138,19 +9138,19 @@
       ],
       "status": "in_progress",
       "completedThroughWeek": 7,
-      "updatedAt": "2026-10-29T22:40:19.096571+00:00"
+      "updatedAt": "2026-10-30T00:12:00.522231+00:00"
     }
   },
   "franchises": [
     {
       "owner": "m11",
       "ownerName": "Chris Zweifel",
-      "seasons": 12,
-      "wins": 72,
-      "losses": 89,
+      "seasons": 13,
+      "wins": 75,
+      "losses": 93,
       "ties": 0,
-      "pf": 14500.1,
-      "pa": 14798.5,
+      "pf": 15181.7,
+      "pa": 15467.9,
       "titles": 3,
       "runnerUps": 1,
       "playoffs": 4,
@@ -9167,7 +9167,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9182,21 +9183,22 @@
         "2022": 1236.52,
         "2023": 1302.44,
         "2024": 1217.16,
-        "2025": 1200.78
+        "2025": 1200.78,
+        "2026": 681.68
       },
-      "winPct": 0.4472,
+      "winPct": 0.4464,
       "currentName": "Squaw Valley Skinners",
       "active": true
     },
     {
       "owner": "m15",
       "ownerName": "Levi Sanchez",
-      "seasons": 12,
-      "wins": 91,
-      "losses": 70,
+      "seasons": 13,
+      "wins": 95,
+      "losses": 73,
       "ties": 0,
-      "pf": 15030.6,
-      "pa": 14648.8,
+      "pf": 15663.4,
+      "pa": 15187.4,
       "titles": 1,
       "runnerUps": 0,
       "playoffs": 7,
@@ -9213,7 +9215,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9228,57 +9231,22 @@
         "2022": 1249.1,
         "2023": 1405.8,
         "2024": 1296.26,
-        "2025": 1329.84
+        "2025": 1329.84,
+        "2026": 632.84
       },
-      "winPct": 0.5652,
+      "winPct": 0.5655,
       "currentName": "Westeros Warlords",
-      "active": true
-    },
-    {
-      "owner": "m05",
-      "ownerName": "John Newton",
-      "seasons": 7,
-      "wins": 52,
-      "losses": 44,
-      "ties": 0,
-      "pf": 9191.7,
-      "pa": 8775.2,
-      "titles": 1,
-      "runnerUps": 1,
-      "playoffs": 3,
-      "lastSacko": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "bestFinish": 1,
-      "pfBySeason": {
-        "2019": 1134.88,
-        "2020": 1192.16,
-        "2021": 1247.46,
-        "2022": 1357.34,
-        "2023": 1399.72,
-        "2024": 1317.08,
-        "2025": 1543.02
-      },
-      "winPct": 0.5417,
-      "currentName": "San Diego Shadowcöcks",
       "active": true
     },
     {
       "owner": "m06",
       "ownerName": "Alex Renney",
-      "seasons": 11,
-      "wins": 80,
-      "losses": 68,
+      "seasons": 12,
+      "wins": 85,
+      "losses": 70,
       "ties": 0,
-      "pf": 13827.5,
-      "pa": 13586.7,
+      "pf": 14484.9,
+      "pa": 14221.0,
       "titles": 1,
       "runnerUps": 2,
       "playoffs": 7,
@@ -9294,7 +9262,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9308,21 +9277,60 @@
         "2022": 1354.08,
         "2023": 1172.1,
         "2024": 1434.76,
-        "2025": 1310.58
+        "2025": 1310.58,
+        "2026": 657.36
       },
-      "winPct": 0.5405,
+      "winPct": 0.5484,
       "currentName": "Fairview Fat Cats",
+      "active": true
+    },
+    {
+      "owner": "m05",
+      "ownerName": "John Newton",
+      "seasons": 8,
+      "wins": 56,
+      "losses": 47,
+      "ties": 0,
+      "pf": 9826.6,
+      "pa": 9338.5,
+      "titles": 1,
+      "runnerUps": 1,
+      "playoffs": 3,
+      "lastSacko": null,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "bestFinish": 1,
+      "pfBySeason": {
+        "2019": 1134.88,
+        "2020": 1192.16,
+        "2021": 1247.46,
+        "2022": 1357.34,
+        "2023": 1399.72,
+        "2024": 1317.08,
+        "2025": 1543.02,
+        "2026": 634.98
+      },
+      "winPct": 0.5437,
+      "currentName": "San Diego Shadowcöcks",
       "active": true
     },
     {
       "owner": "m18",
       "ownerName": "Ryan Childress",
-      "seasons": 12,
-      "wins": 86,
-      "losses": 75,
+      "seasons": 13,
+      "wins": 90,
+      "losses": 78,
       "ties": 0,
-      "pf": 15594.6,
-      "pa": 14807.2,
+      "pf": 16303.4,
+      "pa": 15488.6,
       "titles": 1,
       "runnerUps": 2,
       "playoffs": 8,
@@ -9339,7 +9347,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9354,9 +9363,10 @@
         "2022": 1430.12,
         "2023": 1294.06,
         "2024": 1230.62,
-        "2025": 1407.48
+        "2025": 1407.48,
+        "2026": 708.76
       },
-      "winPct": 0.5342,
+      "winPct": 0.5357,
       "currentName": "Grand Teeton Feelers",
       "active": true
     },
@@ -9393,17 +9403,18 @@
         "2020": 970.06
       },
       "winPct": 0.5275,
-      "currentName": "Muck City Mad Dawgs"
+      "currentName": "Muck City Mad Dawgs",
+      "active": false
     },
     {
       "owner": "m08",
       "ownerName": "Kevin Sliger",
-      "seasons": 12,
-      "wins": 83,
-      "losses": 78,
+      "seasons": 13,
+      "wins": 86,
+      "losses": 82,
       "ties": 0,
-      "pf": 14822.0,
-      "pa": 14693.7,
+      "pf": 15369.8,
+      "pa": 15401.2,
       "titles": 1,
       "runnerUps": 3,
       "playoffs": 6,
@@ -9420,7 +9431,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9435,21 +9447,22 @@
         "2022": 1242.46,
         "2023": 1280.68,
         "2024": 1362.48,
-        "2025": 1370.88
+        "2025": 1370.88,
+        "2026": 547.72
       },
-      "winPct": 0.5155,
+      "winPct": 0.5119,
       "currentName": "Goleta Gringos",
       "active": true
     },
     {
       "owner": "m13",
       "ownerName": "Alex Clausen",
-      "seasons": 11,
-      "wins": 72,
-      "losses": 76,
+      "seasons": 12,
+      "wins": 73,
+      "losses": 82,
       "ties": 0,
-      "pf": 13325.5,
-      "pa": 13911.5,
+      "pf": 13869.4,
+      "pa": 14637.6,
       "titles": 1,
       "runnerUps": 1,
       "playoffs": 4,
@@ -9465,7 +9478,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9479,59 +9493,22 @@
         "2022": 1266.58,
         "2023": 1294.66,
         "2024": 1270.06,
-        "2025": 1333.36
+        "2025": 1333.36,
+        "2026": 543.98
       },
-      "winPct": 0.4865,
+      "winPct": 0.471,
       "currentName": "Honolulu Horndogs",
-      "active": true
-    },
-    {
-      "owner": "m07",
-      "ownerName": "Jason Kafka",
-      "seasons": 8,
-      "wins": 48,
-      "losses": 59,
-      "ties": 0,
-      "pf": 9492.3,
-      "pa": 10162.7,
-      "titles": 1,
-      "runnerUps": 2,
-      "playoffs": 3,
-      "lastSacko": 2016,
-      "years": [
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023
-      ],
-      "bestFinish": 1,
-      "pfBySeason": {
-        "2016": 1108.0,
-        "2017": 1204.0,
-        "2018": 1045.0,
-        "2019": 1121.4,
-        "2020": 1282.5,
-        "2021": 1348.88,
-        "2022": 1240.06,
-        "2023": 1142.46
-      },
-      "winPct": 0.4486,
-      "currentName": "Chula Vista Chupacabras",
       "active": true
     },
     {
       "owner": "m17",
       "ownerName": "Zack Blotz",
-      "seasons": 12,
-      "wins": 70,
-      "losses": 91,
+      "seasons": 13,
+      "wins": 74,
+      "losses": 94,
       "ties": 0,
-      "pf": 14412.3,
-      "pa": 14948.0,
+      "pf": 15056.5,
+      "pa": 15567.9,
       "titles": 1,
       "runnerUps": 0,
       "playoffs": 3,
@@ -9548,7 +9525,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 1,
       "pfBySeason": {
@@ -9563,10 +9541,51 @@
         "2022": 1255.02,
         "2023": 1274.86,
         "2024": 1479.3,
-        "2025": 1227.72
+        "2025": 1227.72,
+        "2026": 644.24
       },
-      "winPct": 0.4348,
+      "winPct": 0.4405,
       "currentName": "Tijuana Sanchitos",
+      "active": true
+    },
+    {
+      "owner": "m07",
+      "ownerName": "Jason Kafka",
+      "seasons": 9,
+      "wins": 48,
+      "losses": 66,
+      "ties": 0,
+      "pf": 10086.3,
+      "pa": 10835.3,
+      "titles": 1,
+      "runnerUps": 2,
+      "playoffs": 3,
+      "lastSacko": 2023,
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2026
+      ],
+      "bestFinish": 1,
+      "pfBySeason": {
+        "2016": 1108.0,
+        "2017": 1204.0,
+        "2018": 1045.0,
+        "2019": 1121.4,
+        "2020": 1282.5,
+        "2021": 1348.88,
+        "2022": 1240.06,
+        "2023": 1142.46,
+        "2026": 594.04
+      },
+      "winPct": 0.4211,
+      "currentName": "Chula Vista Chupacabras 2.0",
       "active": true
     },
     {
@@ -9590,32 +9609,59 @@
         "2014": 1094.0
       },
       "winPct": 0.6923,
-      "currentName": "Pawtucket Patriots"
+      "currentName": "Pawtucket Patriots",
+      "active": false
     },
     {
       "owner": "m21",
       "ownerName": "Patrick O'Neill",
-      "seasons": 2,
-      "wins": 16,
-      "losses": 12,
+      "seasons": 3,
+      "wins": 22,
+      "losses": 13,
       "ties": 0,
-      "pf": 2807.7,
-      "pa": 2651.7,
+      "pf": 3426.8,
+      "pa": 3226.7,
       "titles": 0,
       "runnerUps": 0,
       "playoffs": 2,
       "lastSacko": null,
       "years": [
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 4,
       "pfBySeason": {
         "2024": 1374.0,
-        "2025": 1433.7
+        "2025": 1433.7,
+        "2026": 619.1
+      },
+      "winPct": 0.6286,
+      "currentName": "Patagonia Pipers",
+      "active": true
+    },
+    {
+      "owner": "m22",
+      "ownerName": "Andy Pietromonaco",
+      "seasons": 1,
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "pf": 683.6,
+      "pa": 697.6,
+      "titles": 0,
+      "runnerUps": 0,
+      "playoffs": 0,
+      "lastSacko": null,
+      "years": [
+        2026
+      ],
+      "bestFinish": 99,
+      "pfBySeason": {
+        "2026": 683.62
       },
       "winPct": 0.5714,
-      "currentName": "Patagonia Pipers",
+      "currentName": "Central Oregon Gabagooners",
       "active": true
     },
     {
@@ -9645,17 +9691,18 @@
         "2020": 1425.26
       },
       "winPct": 0.5385,
-      "currentName": "Winston-Salem Wake Snakes"
+      "currentName": "Winston-Salem Wake Snakes",
+      "active": false
     },
     {
       "owner": "m02",
       "ownerName": "Austin Williams",
-      "seasons": 12,
-      "wins": 86,
-      "losses": 75,
+      "seasons": 13,
+      "wins": 90,
+      "losses": 78,
       "ties": 0,
-      "pf": 15161.7,
-      "pa": 14679.8,
+      "pf": 15914.2,
+      "pa": 15295.0,
       "titles": 0,
       "runnerUps": 0,
       "playoffs": 5,
@@ -9672,7 +9719,8 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "bestFinish": 3,
       "pfBySeason": {
@@ -9687,9 +9735,10 @@
         "2022": 1430.86,
         "2023": 1267.5,
         "2024": 1210.1,
-        "2025": 1282.2
+        "2025": 1282.2,
+        "2026": 752.5
       },
-      "winPct": 0.5342,
+      "winPct": 0.5357,
       "currentName": "DC Mighty Cucks",
       "active": true
     },
@@ -9723,7 +9772,7 @@
       },
       "winPct": 0.4571,
       "currentName": "Pasco Pounders",
-      "active": null
+      "active": false
     },
     {
       "owner": "m14",
@@ -9755,7 +9804,7 @@
       },
       "winPct": 0.4286,
       "currentName": "Poulsbo Pollywogs",
-      "active": null
+      "active": false
     },
     {
       "owner": "m04",
@@ -9784,7 +9833,8 @@
         "2018": 924.0
       },
       "winPct": 0.3846,
-      "currentName": "Charleston Chewbacca"
+      "currentName": "Charleston Chewbacca",
+      "active": false
     },
     {
       "owner": "m16",
@@ -9807,27 +9857,8 @@
         "2014": 1147.0
       },
       "winPct": 0.3077,
-      "currentName": "L.O.B. Thunder"
-    },
-    {
-      "owner": "m22",
-      "ownerName": "Andy Pietromonaco",
-      "seasons": 0,
-      "wins": 0,
-      "losses": 0,
-      "ties": 0,
-      "pf": 0,
-      "pa": 0,
-      "titles": 0,
-      "runnerUps": 0,
-      "playoffs": 0,
-      "lastSacko": null,
-      "years": [],
-      "bestFinish": null,
-      "pfBySeason": {},
-      "winPct": 0,
-      "currentName": "Central Oregon Gabagooners",
-      "active": true
+      "currentName": "L.O.B. Thunder",
+      "active": false
     }
   ],
   "h2h": [
@@ -9847,7 +9878,7 @@
       "a": "m13",
       "b": "m18",
       "aW": 9,
-      "bW": 14
+      "bW": 15
     },
     {
       "a": "m12",
@@ -9876,7 +9907,7 @@
     {
       "a": "m08",
       "b": "m15",
-      "aW": 7,
+      "aW": 8,
       "bW": 14
     },
     {
@@ -9889,7 +9920,7 @@
       "a": "m13",
       "b": "m17",
       "aW": 10,
-      "bW": 9
+      "bW": 10
     },
     {
       "a": "m15",
@@ -9912,7 +9943,7 @@
     {
       "a": "m02",
       "b": "m11",
-      "aW": 10,
+      "aW": 11,
       "bW": 7
     },
     {
@@ -9930,7 +9961,7 @@
     {
       "a": "m13",
       "b": "m15",
-      "aW": 11,
+      "aW": 12,
       "bW": 9
     },
     {
@@ -9961,7 +9992,7 @@
       "a": "m08",
       "b": "m17",
       "aW": 11,
-      "bW": 9
+      "bW": 10
     },
     {
       "a": "m09",
@@ -9973,7 +10004,7 @@
       "a": "m15",
       "b": "m18",
       "aW": 9,
-      "bW": 11
+      "bW": 12
     },
     {
       "a": "m08",
@@ -9996,13 +10027,13 @@
     {
       "a": "m02",
       "b": "m17",
-      "aW": 11,
+      "aW": 12,
       "bW": 6
     },
     {
       "a": "m11",
       "b": "m13",
-      "aW": 9,
+      "aW": 10,
       "bW": 8
     },
     {
@@ -10051,7 +10082,7 @@
       "a": "m11",
       "b": "m15",
       "aW": 8,
-      "bW": 12
+      "bW": 13
     },
     {
       "a": "m09",
@@ -10068,14 +10099,14 @@
     {
       "a": "m02",
       "b": "m08",
-      "aW": 5,
+      "aW": 6,
       "bW": 15
     },
     {
       "a": "m11",
       "b": "m18",
       "aW": 11,
-      "bW": 6
+      "bW": 7
     },
     {
       "a": "m09",
@@ -10105,7 +10136,7 @@
       "a": "m02",
       "b": "m06",
       "aW": 14,
-      "bW": 9
+      "bW": 10
     },
     {
       "a": "m04",
@@ -10116,7 +10147,7 @@
     {
       "a": "m06",
       "b": "m18",
-      "aW": 9,
+      "aW": 10,
       "bW": 6
     },
     {
@@ -10158,7 +10189,7 @@
     {
       "a": "m06",
       "b": "m08",
-      "aW": 10,
+      "aW": 11,
       "bW": 8
     },
     {
@@ -10176,14 +10207,14 @@
     {
       "a": "m06",
       "b": "m13",
-      "aW": 5,
+      "aW": 6,
       "bW": 5
     },
     {
       "a": "m06",
       "b": "m17",
       "aW": 12,
-      "bW": 4
+      "bW": 5
     },
     {
       "a": "m04",
@@ -10200,50 +10231,50 @@
     {
       "a": "m07",
       "b": "m18",
-      "aW": 0,
-      "bW": 2
+      "aW": 4,
+      "bW": 10
     },
     {
       "a": "m07",
       "b": "m17",
-      "aW": 1,
-      "bW": 1
+      "aW": 4,
+      "bW": 11
     },
     {
       "a": "m07",
       "b": "m08",
-      "aW": 1,
-      "bW": 1
+      "aW": 8,
+      "bW": 7
     },
     {
       "a": "m07",
       "b": "m15",
-      "aW": 1,
-      "bW": 2
+      "aW": 7,
+      "bW": 7
     },
     {
       "a": "m02",
       "b": "m07",
-      "aW": 1,
-      "bW": 0
+      "aW": 7,
+      "bW": 5
     },
     {
       "a": "m07",
       "b": "m11",
-      "aW": 0,
-      "bW": 1
+      "aW": 6,
+      "bW": 4
     },
     {
       "a": "m06",
       "b": "m07",
-      "aW": 0,
-      "bW": 1
+      "aW": 7,
+      "bW": 6
     },
     {
       "a": "m04",
       "b": "m07",
-      "aW": 1,
-      "bW": 0
+      "aW": 3,
+      "bW": 1
     },
     {
       "a": "m06",
@@ -10254,14 +10285,8 @@
     {
       "a": "m07",
       "b": "m12",
-      "aW": 0,
-      "bW": 2
-    },
-    {
-      "a": "m01",
-      "b": "m15",
-      "aW": 6,
-      "bW": 5
+      "aW": 3,
+      "bW": 3
     },
     {
       "a": "m04",
@@ -10270,22 +10295,10 @@
       "bW": 3
     },
     {
-      "a": "m01",
-      "b": "m08",
-      "aW": 7,
-      "bW": 5
-    },
-    {
       "a": "m10",
       "b": "m11",
       "aW": 3,
       "bW": 3
-    },
-    {
-      "a": "m01",
-      "b": "m18",
-      "aW": 4,
-      "bW": 7
     },
     {
       "a": "m06",
@@ -10294,7 +10307,7 @@
       "bW": 5
     },
     {
-      "a": "m01",
+      "a": "m07",
       "b": "m13",
       "aW": 3,
       "bW": 6
@@ -10304,12 +10317,6 @@
       "b": "m10",
       "aW": 2,
       "bW": 2
-    },
-    {
-      "a": "m01",
-      "b": "m17",
-      "aW": 3,
-      "bW": 9
     },
     {
       "a": "m10",
@@ -10324,33 +10331,15 @@
       "bW": 2
     },
     {
-      "a": "m01",
-      "b": "m11",
-      "aW": 6,
-      "bW": 3
-    },
-    {
       "a": "m10",
       "b": "m17",
       "aW": 3,
       "bW": 2
     },
     {
-      "a": "m01",
-      "b": "m02",
-      "aW": 5,
-      "bW": 5
-    },
-    {
-      "a": "m01",
+      "a": "m07",
       "b": "m10",
       "aW": 4,
-      "bW": 2
-    },
-    {
-      "a": "m01",
-      "b": "m04",
-      "aW": 1,
       "bW": 2
     },
     {
@@ -10366,22 +10355,10 @@
       "bW": 4
     },
     {
-      "a": "m01",
-      "b": "m06",
-      "aW": 5,
-      "bW": 6
-    },
-    {
       "a": "m10",
       "b": "m18",
       "aW": 1,
       "bW": 5
-    },
-    {
-      "a": "m01",
-      "b": "m12",
-      "aW": 3,
-      "bW": 1
     },
     {
       "a": "m05",
@@ -10398,7 +10375,7 @@
     {
       "a": "m05",
       "b": "m17",
-      "aW": 4,
+      "aW": 5,
       "bW": 7
     },
     {
@@ -10416,38 +10393,38 @@
     {
       "a": "m05",
       "b": "m13",
-      "aW": 7,
+      "aW": 8,
       "bW": 5
     },
     {
       "a": "m05",
       "b": "m08",
       "aW": 5,
-      "bW": 5
+      "bW": 6
     },
     {
       "a": "m05",
       "b": "m11",
       "aW": 7,
-      "bW": 5
+      "bW": 6
     },
     {
       "a": "m05",
       "b": "m18",
-      "aW": 5,
+      "aW": 6,
       "bW": 5
     },
     {
       "a": "m05",
       "b": "m15",
       "aW": 7,
-      "bW": 4
+      "bW": 5
     },
     {
-      "a": "m01",
-      "b": "m05",
-      "aW": 3,
-      "bW": 4
+      "a": "m05",
+      "b": "m07",
+      "aW": 4,
+      "bW": 3
     },
     {
       "a": "m05",
@@ -10492,7 +10469,7 @@
       "bW": 2
     },
     {
-      "a": "m01",
+      "a": "m07",
       "b": "m14",
       "aW": 3,
       "bW": 3
@@ -10528,7 +10505,7 @@
       "bW": 5
     },
     {
-      "a": "m01",
+      "a": "m07",
       "b": "m19",
       "aW": 0,
       "bW": 3
@@ -10579,19 +10556,19 @@
       "a": "m02",
       "b": "m21",
       "aW": 1,
-      "bW": 2
+      "bW": 3
     },
     {
       "a": "m17",
       "b": "m21",
       "aW": 2,
-      "bW": 2
+      "bW": 3
     },
     {
       "a": "m06",
       "b": "m21",
       "aW": 3,
-      "bW": 1
+      "bW": 2
     },
     {
       "a": "m14",
@@ -10603,19 +10580,19 @@
       "a": "m08",
       "b": "m21",
       "aW": 3,
-      "bW": 2
+      "bW": 3
     },
     {
       "a": "m15",
       "b": "m21",
-      "aW": 1,
+      "aW": 2,
       "bW": 2
     },
     {
       "a": "m11",
       "b": "m21",
       "aW": 1,
-      "bW": 1
+      "bW": 2
     },
     {
       "a": "m19",
@@ -10639,6 +10616,54 @@
       "a": "m05",
       "b": "m21",
       "aW": 1,
+      "bW": 1
+    },
+    {
+      "a": "m05",
+      "b": "m22",
+      "aW": 1,
+      "bW": 0
+    },
+    {
+      "a": "m11",
+      "b": "m22",
+      "aW": 1,
+      "bW": 0
+    },
+    {
+      "a": "m13",
+      "b": "m22",
+      "aW": 0,
+      "bW": 1
+    },
+    {
+      "a": "m15",
+      "b": "m22",
+      "aW": 1,
+      "bW": 0
+    },
+    {
+      "a": "m07",
+      "b": "m21",
+      "aW": 0,
+      "bW": 1
+    },
+    {
+      "a": "m18",
+      "b": "m22",
+      "aW": 0,
+      "bW": 1
+    },
+    {
+      "a": "m07",
+      "b": "m22",
+      "aW": 0,
+      "bW": 1
+    },
+    {
+      "a": "m02",
+      "b": "m22",
+      "aW": 0,
       "bW": 1
     }
   ],

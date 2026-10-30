@@ -1,5 +1,22 @@
 # 2026 season refresh
 
+## Full website refresh
+
+```bash
+python3 scripts/refresh_full_site.py 2026
+python3 evals/test_full_2026_site.py
+```
+
+This refresh includes the ESPN season, current NFL weekly statistics and player identities, play-by-play aggregates, expected points and touchdowns, draft PAR, custody PAR, Roto and skill radar, NFL/NGS player logs, Savant, projections, waiver outcomes, transaction activity, career starts and franchise totals, Elo, milestones, positional weekly trends, and the independent Roto category pillars. Current injuries, depth charts, player overviews and rookie college context are refreshed from their configured sources.
+
+The 2026 season-to-date Wrapped is available, with champion and final-finish fields unset. Completed historical recaps remain available.
+
+Verified source boundaries on October 29, 2026: ESPN completed results and NFL statistics through Week 7; Week 8 ESPN projections and transaction status are available. All 84 completed team-week starter totals reconcile to ESPN. All nonzero skill-player starts join to NFL weekly statistics.
+
+Spotrac returned no usable 2026 cap rows across its 32 team pages. Current-year cap values remain unavailable. The explicitly labeled 2025-only imported scheme/compare panels retain their source year; they are not relabeled as 2026 evidence.
+
+## Core season refresh
+
 The ESPN draft is verified complete. The current-season export is generated with:
 
 ```bash
@@ -11,4 +28,4 @@ The updater reads private credentials from the existing ignored configuration. I
 
 The warehouse is backed up before a targeted current-season import. Historical matchup, team, auction, roster and transaction rows are compared before commit. Existing historical season exports are preserved. Public output contains no ESPN account GUIDs or authentication cookies.
 
-The current-season return values are season-to-date. Historical career sidecars and NFL advanced-stat feeds keep their existing coverage; this refresh does not claim to refresh those feeds.
+The core-only command does not rebuild the independent advanced and career projections. Use the full website command for a complete refresh.

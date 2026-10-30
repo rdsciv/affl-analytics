@@ -22,6 +22,7 @@ data/pbp/
 
 # raw ESPN weekly dumps for historical proj backfill (large)
 data/box_raw/
+data/tx_raw/
 
 # nflverse nextgen_stats downloads (scripts/extract_nfl_career.py)
 data/ngs/

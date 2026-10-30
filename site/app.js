@@ -2,7 +2,7 @@
 (async function () {
   const DATA = await (await fetch('data.json?v=' + Date.now(), {cache: 'no-store'})).json();
   if (window.AFFL && window.AFFL.boot) {
-    window.AFFL.boot().catch(() => {});
+    await window.AFFL.boot();
   }
   const $ = (s) => document.querySelector(s);
 
@@ -206,7 +206,7 @@
   /* ================= KPI row ================= */
   function renderKPIs() {
     const s = S();
-    const champ = teamById(s.champion);
+    const champ = s.status === 'in_progress' ? null : teamById(s.champion);
     const ptsLeader = [...s.teams].sort((a, b) => b.pf - a.pf)[0];
     const { power } = warehouseMaps();
     const powerTop = (NG.power || [])[0];
@@ -327,7 +327,7 @@
   /* ================= side card ================= */
   function renderSide() {
     const s = S();
-    const champ = teamById(s.champion);
+    const champ = s.status === 'in_progress' ? null : teamById(s.champion);
     const { power, luck } = warehouseMaps();
     const p = champ ? power[champ.id] : null;
     const lk = champ ? luck[champ.id] : null;
@@ -368,9 +368,6 @@
 
     $('#side-total').textContent = fmt(s.totalPts) + ' pts';
     document.querySelector('.side-total span').textContent = 'reg-season total';
-    $('#hs-total').textContent = fmt(s.totalPts);
-    const games = s.teams.reduce((a, t) => a + t.wins + t.losses + t.ties, 0) / 2;
-    $('#hs-games').textContent = fmt(games);
     $('#hdr-sub').textContent = `${s.teams.length}-team league · ${curYear} season · est. 2014`;
   }
 
@@ -515,7 +512,8 @@
 
   /* ================= all-time (static) ================= */
   function renderTimeline() {
-    $('#timeline').innerHTML = DATA.timeline.map((t) => {
+    $('#timeline').innerHTML = DATA.timeline.filter((t) =>
+      (DATA.seasons[String(t.year)] || {}).status !== 'in_progress').map((t) => {
       const season = DATA.seasons[String(t.year)] || {};
       const champ = (season.teams || []).find((x) => x.id === season.champion);
       const oid = champ && champ.owner;
@@ -542,10 +540,10 @@
   function careerAllPlayByOwner() {
     const by = {};
     years.forEach((y) => {
-      if (y < 2014 || y > 2025) return;
+      if (y < 2014 || y > DATA.latest) return;
       ((DATA.seasons[String(y)] || {}).teams || []).forEach((tm) => {
         const oid = canon(tm.owner);
-        if (!oid || oid === "m22") return;
+        if (!oid) return;
         if (!by[oid]) by[oid] = { allW: 0, allL: 0 };
         by[oid].allW += tm.allplayW || 0;
         by[oid].allL += tm.allplayL || 0;
@@ -627,7 +625,7 @@
     }
     const rows = (DATA.franchises || []).filter((f) => {
       const oid = String(canon(f.owner) || f.owner || "");
-      if (!oid || oid === "m22") return false;
+      if (!oid) return false;
       if ((f.seasons || 0) <= 0) return false;
       const hist = HISTORIC_IDS.indexOf(oid) >= 0;
       if (hist && !show) return false;
@@ -712,7 +710,7 @@
     const owners = (DATA.activeOwners || [])
       .filter((o) => {
         const oid = String(canon(o) || o);
-        if (!oid || oid === "m22") return false;
+        if (!oid) return false;
         const f = (DATA.franchises || []).find((x) => String(canon(x.owner)) === oid);
         return !!(f && (f.seasons || 0) > 0);
       })
@@ -1053,6 +1051,11 @@
     const grid = document.getElementById("trophy-grid");
     const sub = document.getElementById("trophy-sub");
     if (!grid) return;
+    if (S().status === 'in_progress') {
+      grid.innerHTML = '<div class="notice">Season in progress. Final trophies are not awarded yet.</div>';
+      if (sub) sub.textContent = curYear + ' · season in progress';
+      return;
+    }
     const t = (NG && NG.trophies) || null;
     const hasH2H = t && t.h2hChampionTid != null && t.h2hChampionTid !== "";
     const hasMed = t && t.medianChampionTid != null && t.medianChampionTid !== "";

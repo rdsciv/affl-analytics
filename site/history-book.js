@@ -2,7 +2,7 @@
    history.json + split parts (MCP payload limit). Missing 2014–17 benches/tx stay missing. */
 (function () {
   const FIRST = 2014;
-  const LAST = 2025;
+  let LAST = 2025;
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 
@@ -36,6 +36,7 @@
     ]);
     H = Object.assign({}, h, extraF, extraL);
     DATA = d;
+    LAST = DATA.latest;
     return { H, DATA };
   }
 
@@ -108,7 +109,7 @@
     if (foot) {
       foot.innerHTML = `
         <img class="foot-banner" src="logos/affl-chrome.jpg" alt="AFFL">
-        <div>AFFL History Book · ESPN league 51418 · non-PPR · seasons 2014–2025 · no 2026 season until the draft</div>`;
+        <div>AFFL History Book · ESPN league 51418 · non-PPR · seasons 2014–${LAST} · current season to date</div>`;
     }
     document.title = title || `AFFL ${accent}`;
   }
@@ -150,6 +151,7 @@
   }
 
   function honorLine(label, h, cls) {
+    if (!h) return `<div class="honor"><span class="honor-k">${label}</span><span class="honor-v">Not yet decided</span></div>`;
     return `<div class="honor ${cls || ''}">
       <span class="honor-k">${label}</span>
       <span class="honor-v">${mark(h.logo, h.currentName)} ${franLink(h.owner, h.currentName)}</span>
@@ -159,7 +161,9 @@
 
   function renderYearWall() {
     const wall = $('#year-wall');
-    wall.innerHTML = H.years.map((y) => `
+    wall.innerHTML = H.years.map((y) => y.status === 'in_progress'
+      ? `<a class="year-card" href="year.html?y=${y.year}"><div class="yc-year">${y.year}</div><div class="yc-n">Season to date</div><div class="yc-s">Through Week ${y.completedThroughWeek} · final honors not yet decided</div></a>`
+      : `
       <a class="year-card" href="year.html?y=${y.year}" data-year="${y.year}">
         <div class="yc-year">${y.year}</div>
         <div class="yc-row champ">${mark(y.champion.logo, y.champion.currentName)}
@@ -234,7 +238,7 @@
       const rec = t.ties ? `${t.wins}-${t.losses}-${t.ties}` : `${t.wins}-${t.losses}`;
       const pill = t.finalRank === 1 ? ' gold' : t.finalRank === 2 ? ' slv' : t.finalRank === 3 ? ' brz' : '';
       return `<tr data-rank="${t.finalRank}" data-name="${name}" data-pf="${t.pf}" data-wins="${t.wins}">
-        <td><span class="rank-pill${pill}">${t.finalRank}</span></td>
+        <td><span class="rank-pill${pill}">${t.finalRank == null ? 'In progress' : t.finalRank}</span></td>
         <td><div class="team-cell">${mark(t.logo, name)} <span>${franLink(owner, name)}<span class="own"> ${ownerName}</span></span></div></td>
         <td>${rec}</td>
         <td>${fmt(t.pf, 1)}</td>
@@ -369,7 +373,7 @@
       </a>`).join('');
 
     $('#trophy-case').innerHTML = H.franchises.filter((f) => f.championships).map((f) => {
-      const yrs = H.years.filter((y) => y.champion.owner === f.owner).map((y) => y.year);
+      const yrs = H.years.filter((y) => y.champion && y.champion.owner === f.owner).map((y) => y.year);
       return `<div class="trophy">
         ${mark(f.logo, f.currentName)}
         <div><div class="yc-n">${franLink(f.owner, f.currentName)}</div>
@@ -436,7 +440,7 @@
     });
     yearChips($('#year-chips'), y || null, (next) => { location.href = `awards.html?y=${next}`; });
 
-    const rows = (y ? H.years.filter((row) => row.year === y) : H.years);
+    const rows = (y ? H.years.filter((row) => row.year === y) : H.years).filter((row) => row.status !== 'in_progress');
     $('#awards-tbl tbody').innerHTML = rows.map((row) => `
       <tr>
         <td><a class="fran-link" href="year.html?y=${row.year}">${row.year}</a></td>
@@ -448,7 +452,7 @@
       </tr>`).join('');
 
     $('#trophy-case').innerHTML = H.franchises.filter((f) => f.championships).map((f) => {
-      const yrs = H.years.filter((row) => row.champion.owner === f.owner).map((row) => row.year);
+      const yrs = H.years.filter((row) => row.champion && row.champion.owner === f.owner).map((row) => row.year);
       return `<div class="trophy">
         ${mark(f.logo, f.currentName)}
         <div><div class="yc-n">${franLink(f.owner, f.currentName)}</div>
@@ -499,7 +503,7 @@
     await boot();
     if (window.AFFL && AFFL.boot) await AFFL.boot();
     if (page === 'archive') {
-      chrome({ page: 'archive.html', title: 'AFFL History', accent: 'History', sub: 'The archive · 2014–2025 · current franchise names' });
+      chrome({ page: 'archive.html', title: 'AFFL History', accent: 'History', sub: `The archive · 2014–${LAST} · current franchise names` });
       yearChips($('#year-chips'), null, (y) => { location.href = `year.html?y=${y}`; });
       renderYearWall();
     } else if (page === 'year') renderYearPage();

@@ -8,7 +8,7 @@ just the weeks they were AFFL-rostered.
 AFFL scoring is ESPN standard. We store nflverse `fantasy_points`
 (verified: Jalen Nailor 2025 sums to 71.7, matching warehouse AFFL FP).
 
-NGS is downloaded from nflverse nextgen_stats (2016–2025). Week 0 is
+NGS is downloaded from nflverse nextgen_stats (available seasons). Week 0 is
 the season total — stored, not a game. Missing NGS (below attempt
 minimums) is omitted so the UI can render an em dash, never a fake 0.
 
@@ -26,6 +26,8 @@ import os
 import sqlite3
 import sys
 import urllib.request
+import argparse
+from sidecar_years import merge_history
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -295,13 +297,13 @@ def extract_weekly(gsis_to_espn, espn_meta, xtd, roster):
     return out, csv_years
 
 
-def ensure_ngs():
+def ensure_ngs(refresh=False):
     os.makedirs(NGS_DIR, exist_ok=True)
     paths = {}
     for kind in NGS_KINDS:
         dest = os.path.join(NGS_DIR, f"ngs_{kind}.csv.gz")
         paths[kind] = dest
-        if os.path.exists(dest) and os.path.getsize(dest) > 1000:
+        if not refresh and os.path.exists(dest) and os.path.getsize(dest) > 1000:
             print(f"NGS cache hit {dest} ({os.path.getsize(dest)} bytes)")
             continue
         url = NGS_URL.format(kind=kind)
@@ -375,6 +377,10 @@ def verify(nfl, ngs):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh-ngs", action="store_true",
+                        help="Redownload NGS feeds instead of reusing the cache")
+    args = parser.parse_args()
     pids, idx = affl_espn_pids()
     print(f"AFFL players (index ∪ year JSON): {len(pids)}")
     print(f"player_index.json: {len(idx)}")
@@ -398,7 +404,7 @@ def main():
     print(f"AFFL players with any NFL week: {n_players}")
     print(f"NFL player-weeks written: {n_pw}")
 
-    paths = ensure_ngs()
+    paths = ensure_ngs(refresh=args.refresh_ngs)
     ngs, cov = extract_ngs(gsis_to_espn, paths)
     ngs_players = len(ngs)
     ngs_weeks = 0
@@ -417,12 +423,6 @@ def main():
     for kind, c in cov.items():
         print(f"  {kind}: players={len(c['players'])} weeks={c['weeks']} week0={c['week0']}")
 
-    dump(OUT_NFL, nfl)
-    dump(OUT_NGS, ngs)
-    print(f"wrote {OUT_NFL} ({os.path.getsize(OUT_NFL)} bytes)")
-    print(f"wrote {OUT_NGS} ({os.path.getsize(OUT_NGS)} bytes)")
-    print("official NGS chart links: skipped (NGS player codes not in nflverse)")
-
     weeks, pts = verify(nfl, ngs)
     if weeks < 14:
         print(f"STOP: Nailor 2025 has {weeks} NFL weeks (need >= 14)")
@@ -430,6 +430,11 @@ def main():
     if abs(pts - 71.7) > 2:
         print(f"STOP: Nailor 2025 pts {pts} not ≈ 71.7")
         return 1
+    for path, fresh in ((OUT_NFL, nfl), (OUT_NGS, ngs)):
+        existing = json.load(open(path)) if os.path.exists(path) else {}
+        dump(path, merge_history(existing, fresh))
+        print(f"wrote {path} ({os.path.getsize(path)} bytes)")
+    print("official NGS chart links: skipped (NGS player codes not in nflverse)")
     return 0
 
 

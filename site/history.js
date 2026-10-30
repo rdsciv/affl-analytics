@@ -96,6 +96,7 @@
     const seasonBooks = [];
     years.forEach((y) => {
       const season = DATA.seasons[y] || {};
+      const finished = season.status !== "in_progress";
       const teams = season.teams || [];
       const n = teams.length;
       let topPf = -1;
@@ -137,14 +138,16 @@
         r.allL += t.allplayL || 0;
         r.expWins += t.expWins || 0;
         r.luck += t.luck || 0;
-        if (t.finalRank === 1) r.titles += 1;
-        if (t.finalRank === 2) r.runnerUps += 1;
-        if (t.finalRank === 3) r.thirds += 1;
-        if (t.finalRank && t.finalRank === n) r.sackos += 1;
-        if (t.playoffSeed && t.playoffSeed <= 6) r.playoffs += 1;
-        if (t.finalRank && t.finalRank < r.bestFinish) r.bestFinish = t.finalRank;
-        if (t.finalRank && t.finalRank > r.worstFinish) r.worstFinish = t.finalRank;
-        if (topPf > 0 && t.pf === topPf) r.scoreTitles += 1;
+        if (finished) {
+          if (t.finalRank === 1) r.titles += 1;
+          if (t.finalRank === 2) r.runnerUps += 1;
+          if (t.finalRank === 3) r.thirds += 1;
+          if (t.finalRank && t.finalRank === n) r.sackos += 1;
+          if (t.playoffSeed && t.playoffSeed <= 6) r.playoffs += 1;
+          if (t.finalRank && t.finalRank < r.bestFinish) r.bestFinish = t.finalRank;
+          if (t.finalRank && t.finalRank > r.worstFinish) r.worstFinish = t.finalRank;
+          if (topPf > 0 && t.pf === topPf) r.scoreTitles += 1;
+        }
         const st = streaksFromCum(t.cumWins);
         if (st.winStreak > r.winStreak) r.winStreak = st.winStreak;
         if (st.loseStreak > r.loseStreak) r.loseStreak = st.loseStreak;
@@ -155,9 +158,9 @@
           if (bag.moveToActive != null) r.activate += Number(bag.moveToActive);
         }
         r.finishes[y] = {
-          rank: t.finalRank || null,
-          po: !!(t.playoffSeed && t.playoffSeed <= 6),
-          sacko: t.finalRank === n,
+          rank: finished ? (t.finalRank || null) : null,
+          po: finished && !!(t.playoffSeed && t.playoffSeed <= 6),
+          sacko: finished && t.finalRank === n,
         };
         (t.weekly || []).forEach((w) => {
           if (w == null) return;
@@ -555,7 +558,8 @@
   }
 
   function renderTimeline() {
-    $("timeline").innerHTML = (DATA.timeline || []).map((t) => `
+    $("timeline").innerHTML = (DATA.timeline || []).filter((t) =>
+      (DATA.seasons[t.year] || {}).status !== "in_progress").map((t) => `
       <div class="tl-card">
         <div class="tl-year">${t.year}</div>
         <div class="tl-team">🏆 ${esc(t.team)}</div>
@@ -604,13 +608,13 @@
   }
 
   function latestFinished() {
-    const ys = (A.years() || []).filter((y) => y >= 2014 && y <= 2025).sort((a, b) => b - a);
-    return ys[0] || 2025;
+    const ys = (A.years() || []).filter((y) => y >= 2014 && (DATA.seasons[y] || {}).status !== "in_progress").sort((a, b) => b - a);
+    return ys[0] || null;
   }
   function parseSeasonParam(raw) {
     if (raw == null || raw === "" || String(raw).toLowerCase() === "all") return null;
     const y = +raw;
-    if (!y || y < 2014 || y > 2025) return null;
+    if (!y || y < 2014 || y > A.data.latest) return null;
     if ((A.years() || []).indexOf(y) < 0) return null;
     return y;
   }
@@ -643,7 +647,7 @@
         name: name,
         logo: logo,
         tid: t.id,
-        rank: t.finalRank || null,
+        rank: (DATA.seasons[y] || {}).status === "in_progress" ? null : (t.finalRank || null),
         wins: t.wins || 0,
         losses: t.losses || 0,
         ties: t.ties || 0,
@@ -668,7 +672,7 @@
       const by = {};
       Object.keys(DATA.seasons || {}).forEach((ys) => {
         const year = +ys;
-        if (year < 2014 || year > 2025) return;
+        if (year < 2014 || year > A.data.latest) return;
         ((DATA.seasons[ys] || {}).teams || []).forEach((t) => {
           const oid = canon(t.owner);
           if (!oid) return;
@@ -1176,12 +1180,12 @@
     return ages.reduce((a, b) => a + b, 0) / ages.length;
   }
 
-  /* Career book is 2014–2025. Gabagooners (m22) have not played. */
+  /* Career rows require a real season, not planning membership. */
   function inCareerBook(oid) {
     const id = canon(oid);
-    if (!id || id === "m22") return false;
+    if (!id) return false;
     const years = franchiseYears(id);
-    return years.some((y) => +y >= 2014 && +y <= 2025);
+    return years.some((y) => +y >= 2014 && A.years().includes(+y));
   }
 
   function franchiseYears(oid) {
@@ -2068,7 +2072,7 @@
     const y = seasonYear;
     const s = DATA.seasons[String(y)] || { teams: [], regWeeks: [] };
     const top4 = (s.teams || []).filter((t) => franchisePlayedSeason(canon(t.owner), y)).slice().sort((a, b) => (a.finalRank || 99) - (b.finalRank || 99)).slice(0, 4);
-    if (sub) sub.textContent = y + " · cumulative wins · top four finishers · current franchise names";
+    if (sub) sub.textContent = y + " · cumulative wins · " + (s.status === "in_progress" ? "season to date" : "top four finishers") + " · current franchise names";
     if (typeof Chart === "undefined") return;
     if (!top4.length) {
       if (raceChart) { raceChart.destroy(); raceChart = null; }
@@ -2372,7 +2376,7 @@
       return;
     }
     const missing = [];
-    for (let y = 2014; y <= 2025; y++) {
+    for (const y of A.years().filter((y) => y >= 2014)) {
       if (hof.years.indexOf(y) < 0) missing.push(y);
     }
     if (sub) {
@@ -2572,6 +2576,7 @@
     const by = {};
     ALL.forEach(({ year, data }) => {
       const t = data && data.trophies;
+      if ((DATA.seasons[year] || {}).status === "in_progress") return;
       if (!t) return;
       const owners = ownerByTid(year);
       const add = (tid, key) => {

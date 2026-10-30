@@ -114,7 +114,7 @@ def _classify_factory(con):
     return classify
 
 
-def load_player_week_par(con):
+def load_player_week_par(con, season=None):
     """Weekly custody PAR for seasons that have lineups (2018-2025).
 
     replacement(pos, season) is the Nth-best season total at the position
@@ -122,7 +122,10 @@ def load_player_week_par(con):
     number of distinct roster weeks that season, so a full-season hold of
     the replacement player nets ~0. Started and benched both count.
     """
-    con.execute("DELETE FROM fact_player_week_par")
+    if season is None:
+        con.execute("DELETE FROM fact_player_week_par")
+    else:
+        con.execute("DELETE FROM fact_player_week_par WHERE season=?", (season,))
     repl = {(s, pos): pts for s, pos, pts in con.execute(
         "SELECT season, position, replacement_points FROM v_replacement_level")}
     nweeks = dict(con.execute(
@@ -139,6 +142,8 @@ def load_player_week_par(con):
             "  ELSE NULL END "
             "FROM fact_roster_week r "
             "JOIN dim_player p ON p.player_id = r.player_id"):
+        if season is not None and s != season:
+            continue
         nw = nweeks.get(s) or 0
         rp = repl.get((s, pos)) if pos else None
         weekly = (rp / nw) if (rp is not None and nw) else None

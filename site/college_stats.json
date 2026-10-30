@@ -56,6 +56,41 @@
       2024
     ]
   },
+  "4685512": {
+    "college": "Notre Dame",
+    "line": "280-1692-21",
+    "name": "Jadarian Price",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4685512/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4686468": {
+    "college": "New Mexico State / Oklahoma / Kentucky",
+    "line": "375-1918-18",
+    "name": "Seth McGowan",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4686468/stats",
+    "years": [
+      2020,
+      2024,
+      2025
+    ]
+  },
+  "4686658": {
+    "college": "New Mexico State / Buffalo / Arkansas",
+    "line": "587-2914-26",
+    "name": "Mike Washington Jr.",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4686658/stats",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
   "4689114": {
     "college": "Ole Miss / USC",
     "line": "852-1307-11970-81",
@@ -66,6 +101,20 @@
       2022,
       2023,
       2024
+    ]
+  },
+  "4696044": {
+    "college": "Indiana / James Madison",
+    "line": "495-2596-17",
+    "name": "Kaelon Black",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4696044/stats",
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
     ]
   },
   "4701936": {
@@ -79,6 +128,18 @@
       2024
     ]
   },
+  "4702555": {
+    "college": "Washington / Arizona",
+    "line": "552-3054-34",
+    "name": "Jonah Coleman",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4702555/stats",
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
   "4723086": {
     "college": "Michigan",
     "line": "117-1466-11",
@@ -90,6 +151,28 @@
       2024
     ]
   },
+  "4832955": {
+    "college": "Nebraska",
+    "line": "458-2460-15",
+    "name": "Emmett Johnson",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4832955/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4870808": {
+    "college": "Notre Dame",
+    "line": "433-2882-36",
+    "name": "Jeremiyah Love",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4870808/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
   "4890973": {
     "college": "Boise State",
     "line": "750-4769-50",
@@ -99,6 +182,29 @@
       2022,
       2023,
       2024
+    ]
+  },
+  "5081432": {
+    "college": "Clemson",
+    "line": "207-2320-21",
+    "name": "Antonio Williams",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5081432/stats",
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "5083315": {
+    "college": "Oregon",
+    "line": "80-892-11",
+    "name": "Kenyon Sadiq",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5083315/stats",
+    "years": [
+      2023,
+      2024,
+      2025
     ]
   }
 }

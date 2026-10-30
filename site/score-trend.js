@@ -1,7 +1,5 @@
 /* AFFL History — Matchup Scores by Season (regular-season team games). */
 (function () {
-  const YEARS = [];
-  for (let y = 2014; y <= 2025; y++) YEARS.push(y);
 
   const PLAYOFF_TIER = /BRACKET|PLAYOFF|CONSOLATION/i;
 
@@ -93,8 +91,9 @@
       }));
     }
     const out = [];
-    for (let i = 0; i < YEARS.length; i++) {
-      const y = YEARS[i];
+    const years = window.AFFL.years().filter((y) => y >= 2014);
+    for (let i = 0; i < years.length; i++) {
+      const y = years[i];
       const d = await fetch("years/" + y + ".json?v=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
       out.push({ year: y, data: d });
     }
@@ -259,7 +258,7 @@
       if (Number.isFinite(y)) byYear[y] = b.data;
     });
     const rows = [];
-    YEARS.forEach((y) => {
+    Object.keys(byYear).map(Number).sort((a, b) => a - b).forEach((y) => {
       const yd = byYear[y];
       if (!yd) return;
       const row = seasonStats(y, yd);

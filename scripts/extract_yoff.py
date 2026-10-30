@@ -14,11 +14,11 @@ from __future__ import annotations
 import json
 import os
 from collections import defaultdict
+from sidecar_years import available_years
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(ROOT, "site")
-YEARS = list(range(2018, 2026))
 MERGE = {"m01": "m07", "m03": "m08", "m20": "m10"}
 BENCH = {"BN", "IR"}
 POS_KEYS = ("QB", "RB", "WR", "TE", "K", "DST")
@@ -126,7 +126,13 @@ def extract():
         "name": "", "pts": 0.0, "years": set()
     })))
 
-    for year in YEARS:
+    years = available_years(SITE, 2018)
+    # Aggregates cannot be merged safely: require every previously scored year.
+    historical = set(range(2018, 2026)) | {
+        int(y) for y in data.get("seasons", {}) if int(y) >= 2018}
+    if not historical.issubset(years):
+        raise SystemExit("Missing historical season bundles; refusing partial career overwrite")
+    for year in years:
         yd = load_json(os.path.join(SITE, "years", f"{year}.json"))
         reg_weeks = int(yd.get("regWeeks") or (13 if year <= 2020 else 14))
         owners = tid_owner_map(data, year)

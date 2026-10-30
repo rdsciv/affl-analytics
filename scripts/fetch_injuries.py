@@ -13,6 +13,7 @@ Status is ESPN's own string. Empty if missing. Never invent IR.
 from __future__ import annotations
 
 import json
+from sidecar_years import latest_year
 import os
 import re
 import time
@@ -24,7 +25,6 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(ROOT, "site")
-YEAR_PATH = os.path.join(SITE, "years", "2025.json")
 INJ_OUT = os.path.join(SITE, "injuries.json")
 DEPTH_OUT = os.path.join(SITE, "depthcharts.json")
 
@@ -44,7 +44,7 @@ TEAMS = {
 
 INJ_LIST = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/teams/{id}/injuries?limit=100"
 DEPTH_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{id}/depthcharts"
-ATHLETE = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/{id}"
+ATHLETE = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{year}/athletes/{id}"
 
 ATHLETE_RE = re.compile(r"/athletes/(\d+)", re.I)
 TEAM_RE = re.compile(r"/teams/(\d+)", re.I)
@@ -129,9 +129,8 @@ def comment_of(payload):
 
 def names_from_year():
     out = {}
-    if not os.path.exists(YEAR_PATH):
-        return out
-    year = json.load(open(YEAR_PATH))
+    path = os.path.join(SITE, "years", f"{latest_year(SITE)}.json")
+    year = json.load(open(path))
     for pid, meta in (year.get("pmeta") or {}).items():
         if meta and meta[0]:
             out[str(pid)] = meta[0]
@@ -293,9 +292,10 @@ def fill_names(rows, name_map):
     if not missing:
         return
     print("athlete names: %d missing" % len(missing))
+    year = latest_year(SITE)
 
     def one(aid):
-        data, code = get_json(ATHLETE.format(id=aid))
+        data, code = get_json(ATHLETE.format(year=year, id=aid))
         if code != 200 or not data:
             return aid, ""
         return aid, data.get("displayName") or data.get("fullName") or ""

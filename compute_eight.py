@@ -534,7 +534,7 @@ def write_miles(con):
 def _roster_draft_index():
     """espn_id -> best roster row (draft / college / birth)."""
     best = {}
-    for y in range(2014, 2026):
+    for y in range(2014, 2027):
         path = os.path.join(DATA, f"roster_{y}.csv")
         if not os.path.exists(path):
             continue

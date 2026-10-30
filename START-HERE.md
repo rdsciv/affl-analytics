@@ -2,6 +2,12 @@
 
 **Mandatory entrypoint. Read this file before touching code, data, UI, or tickets.**
 
+## October 29, 2026 update
+
+The real 2026 auction is complete: ESPN verifies 12 teams and 192 winning bids. The warehouse and website now include the in-progress season through Week 7, with current NFL weekly/PBP/NGS sources and career projections. Earlier August snapshots and pre-draft instructions below describe the state at that time. Do not create a stub or assign a 2026 champion/final finish.
+
+Use `python3 scripts/refresh_full_site.py 2026` followed by `python3 evals/test_full_2026_site.py` for the full website refresh. See `docs/2026-season-refresh.md` for coverage and source gaps. Continue to avoid the destructive full `build_db.py` rebuild; the current-season importer backs up the warehouse and updates only the active season. Preserve unrelated working changes.
+
 ## 1. Project coordinates
 
 - Local repository: `/Users/chilly/Projects/ccDesktopAFFL`

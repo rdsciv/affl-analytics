@@ -83,7 +83,9 @@
 
   function teamOf(owner, y) {
     const tid = A.teamIdFor(y, owner);
-    return tid != null ? A.teams(y)[tid] : null;
+    const t = tid != null ? A.teams(y)[tid] : null;
+    return t && (A.data.seasons[y] || {}).status === "in_progress"
+      ? Object.assign({}, t, { finalRank: null, playoffSeed: null }) : t;
   }
 
   function faceFor(owner) {
@@ -1027,7 +1029,7 @@
       const load = loads.find((l) => l.year === y);
       if (!load || !tid || !load.season) continue;
       const t = (load.season.teams || []).find((x) => A.sameId(x.teamId, tid));
-      if (t && t.ownerId) return t.ownerId;
+      if (t) return A.canon(A.ownerId(y, tid)) || null;
     }
     return null;
   }
@@ -1479,6 +1481,7 @@
   }
 
   function trophyWins(yd, tid) {
+    if (yd && (A.data.seasons[yd.year] || {}).status === "in_progress") return [];
     const t = (yd && yd.trophies) || {};
     const won = [];
     if (A.sameId(t.h2hChampionTid, tid)) won.push({ key: "Cup", rec: "H2H champion" });
@@ -2528,7 +2531,7 @@
     const yd = await A.loadYear(year);
     const T = A.teams(year);
     const tid = A.teamIdFor(year, squad);
-    const t = tid != null ? T[tid] : teamOf(squad, year);
+    const t = teamOf(squad, year);
     if (!t || tid == null) {
       showTeam(true);
       $("team-hero").innerHTML = A.notice("This franchise has no team in " + year + ".");

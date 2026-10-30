@@ -36,7 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, 'affl.db')
 YEARS = os.path.join(HERE, 'site', 'years')
 CHART_FIRST_YEAR = 2013
-CHART_LAST_YEAR = 2025
+CHART_LAST_YEAR = 2026
 
 def rows(con, sql, args=()):
     con.row_factory = sqlite3.Row

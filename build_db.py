@@ -570,9 +570,9 @@ def load_trades(con, years=None):
             add_trade(year, tr['wk'], tr.get('date'), items)
     return n_tr, n_it
 
-def load_nfl_weeks(con):
+def load_nfl_weeks(con, years=None):
     rows = []
-    for year in range(2014, 2026):
+    for year in (years if years is not None else range(2014, 2026)):
         p = f'{DATA}/stats_player_week_{year}.csv'
         if not os.path.exists(p):
             continue
@@ -741,7 +741,7 @@ def load_scoring(con):
     con.execute("UPDATE dim_season SET yardage_mode = 'FRACTIONAL' WHERE season >= 2019")
     return len(rows) + filled
 
-def load_player_season_points(con):
+def load_player_season_points(con, years=None):
     """Season fantasy totals per player: ESPN's own where lineups exist, computed
     from nflverse under dim_scoring where they don't (pre-2018).
 
@@ -800,6 +800,8 @@ def load_player_season_points(con):
     rows = [(s, p, t, 0) for (s, p), t in actual.items()]
     rows += [(s, p, round(t, 1), 1) for (s, p), t in computed.items()
              if (s, p) not in actual]
+    if years is not None:
+        rows = [row for row in rows if row[0] in years]
     con.executemany("""INSERT OR REPLACE INTO fact_player_season_points
         (season, player_id, total_points, is_computed) VALUES (?,?,?,?)""", rows)
     return sum(1 for r in rows if not r[3]), sum(1 for r in rows if r[3])

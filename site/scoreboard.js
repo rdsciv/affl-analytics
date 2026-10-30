@@ -17,7 +17,7 @@
   let squad = A.squadFromURL();
   let YD = null, T = {}, ALL = null;
   let PRE_STARTS = {}, PRE_ROSTERS = {}, PRE_CAND = {}, PINDEX = {};
-  let INJ = {}, DEPTH = {}, Y2025 = null;
+  let INJ = {}, DEPTH = {}, INJ_ROSTER = null;
   let dropNotice = ""; // CHI-165 persistent season/squad mismatch notice
   const urlDropSquad = (new URLSearchParams(location.search).get("squad") || "");
 
@@ -28,11 +28,12 @@
     fetch("player_index.json?v=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
     fetch("injuries.json?v=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
     fetch("depthcharts.json?v=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
-    A.loadYear(2025).catch(() => null),
-  ]).then(([s, r, c, i, inj, depth, y25]) => {
+  ]).then(([s, r, c, i, inj, depth]) => {
     PRE_STARTS = s || {}; PRE_ROSTERS = r || {}; PRE_CAND = c || {}; PINDEX = i || {};
-    INJ = inj || {}; DEPTH = depth || {}; Y2025 = y25;
+    INJ = inj || {}; DEPTH = depth || {};
   });
+  const injurySeason = Number(INJ.season || (INJ.meta && INJ.meta.season));
+  if (A.years().includes(injurySeason)) INJ_ROSTER = await A.loadYear(injurySeason).catch(() => null);
 
   /* 2014–2016 year-JSON keys are matchup periods, not NFL weeks:
      1–13 = that NFL week; 14 = NFL 14–15 (R1); 15 = NFL 16–17 (Final).
@@ -388,9 +389,14 @@
     const countEl = document.getElementById("nfl-injury-count");
     if (!card || !list) return;
     /* CHI-165 — injury cache is current season only. Never paint 2025 injuries on 2014. */
-    const ys = (A.years && A.years()) || [];
-    const injYear = ys.length ? Math.max.apply(null, ys.map(Number)) : 2025;
     const caption = card.querySelector(".nfl-inj-caption");
+    const injYear = injurySeason;
+    if (!injYear || !INJ_ROSTER) {
+      if (countEl) countEl.textContent = "unavailable";
+      if (caption) caption.textContent = "Injury cache season is unverified. No current-season injury claims.";
+      list.innerHTML = '<div class="nfl-inj-empty">Season-tagged injury data is not available.</div>';
+      return;
+    }
     const historic = (scope === "season" && year && +year !== +injYear) || scope === "cum";
     if (historic) {
       card.setAttribute("data-inj-scope", "historic");
@@ -407,18 +413,21 @@
     if (caption) caption.textContent = "NFL injury/depth from local cache — not AFFL roster status.";
     const teams = A.teams(injYear);
     const affl = {};
-    (Y2025 && Y2025.players || []).forEach((p) => {
+    (INJ_ROSTER && INJ_ROSTER.players || []).forEach((p) => {
       if (p && p.pid != null) affl[String(p.pid)] = p;
     });
     let rows = [];
-    Object.keys(INJ).forEach((aid) => {
-      const rec = INJ[aid] || {};
+    const injuries = INJ.players || INJ;
+    Object.keys(injuries).forEach((aid) => {
+      const rec = injuries[aid] || {};
       const p = affl[aid];
       if (!p) return;
       const t = teams[p.mainTeam] || {};
       const owner = t.owner;
       const franchise = (owner && A.franchiseName(owner)) || t.name || "";
-      const depth = (DEPTH[aid] && DEPTH[aid].depth) || "";
+      const depthSeason = Number(DEPTH.season || (DEPTH.meta && DEPTH.meta.season));
+      const depths = DEPTH.players || DEPTH;
+      const depth = depthSeason === injYear ? ((depths[aid] && depths[aid].depth) || "") : "";
       rows.push({
         pid: aid,
         name: rec.name || p.name || "",
@@ -473,7 +482,7 @@
     const fr = r.franchise ? `<span class="nfl-inj-fr">${A.esc(r.franchise)}</span>` : "";
     return `<div class="nfl-inj-row">
       <span class="nfl-inj-st ${cls}">${A.esc(st || "—")}</span>
-      ${A.playerLink(r.pid, r.name, { cls: "nfl-inj-name link", year: (A.years && A.years()[0]) || 2025, squad: squad })}
+      ${A.playerLink(r.pid, r.name, { cls: "nfl-inj-name link", year: injurySeason, squad: squad })}
       <span class="nfl-inj-meta">${A.esc(r.team || "")}${depth}${fr}</span>
     </div>`;
   }

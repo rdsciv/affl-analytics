@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull ESPN waiver / free-agent claims with status for 2018–2025.
+"""Pull ESPN waiver / free-agent claims for published verified seasons (2018+).
 
 Uses fetch.url_for / fetch.get and cookies from .env. Never prints cookies.
 
@@ -18,12 +18,12 @@ import sqlite3
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
+from sidecar_years import available_years
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(ROOT, "site")
 DATA = os.path.join(ROOT, "data")
-YEARS = list(range(2018, 2026))
 # 0 = preseason / offseason bucket; 18 covers 2021+ regular season.
 PERIODS = list(range(0, 19))
 KEEP = {"WAIVER", "FREEAGENT"}
@@ -114,9 +114,15 @@ def fetch_week(year, wk, names):
 
 def extract():
     names = load_player_names()
-    jobs = [(y, w) for y in YEARS for w in PERIODS]
-    bag = {str(y): {} for y in YEARS}
-    seen = {str(y): set() for y in YEARS}
+    years = available_years(SITE, 2018)
+    dest = os.path.join(SITE, "waivers.json")
+    bag = json.load(open(dest)) if os.path.exists(dest) else {}
+    # Historical claims are immutable evidence; fetch only new/live seasons.
+    seasons = json.load(open(os.path.join(SITE, "data.json")))["seasons"]
+    refresh = [y for y in years if str(y) not in bag
+               or seasons[str(y)].get("status") == "in_progress"]
+    jobs = [(y, w) for y in refresh for w in PERIODS]
+    seen = {str(y): set() for y in refresh}
     with ThreadPoolExecutor(max_workers=6) as ex:
         futs = [ex.submit(fetch_week, y, w, names) for y, w in jobs]
         for fut in futs:
@@ -127,11 +133,13 @@ def extract():
                 if tid in seen[yk]:
                     continue
                 seen[yk].add(tid)
+                for rows in (bag.get(yk) or {}).values():
+                    rows[:] = [old for old in rows if old.get("id") != tid]
                 week = rec.get("wk")
                 if week is None:
                     week = 0
                 wk = str(int(week))
-                bag[yk].setdefault(wk, []).append(rec)
+                bag.setdefault(yk, {}).setdefault(wk, []).append(rec)
     for yk, weeks in bag.items():
         for wk, rows in weeks.items():
             rows.sort(key=lambda t: (
@@ -139,7 +147,6 @@ def extract():
                 t.get("date") or 0,
                 t.get("id") or "",
             ))
-    dest = os.path.join(SITE, "waivers.json")
     with open(dest, "w") as f:
         json.dump(bag, f, separators=(",", ":"))
         f.write("\n")
@@ -148,7 +155,7 @@ def extract():
 
 def summarize(bag):
     print("year  weeks  claims  WAIVER  FA  EXECUTED  failed  canceled")
-    for y in YEARS:
+    for y in sorted(int(k) for k in bag):
         weeks = bag.get(str(y)) or {}
         rows = [r for rs in weeks.values() for r in rs]
         st = Counter(r.get("status") or "" for r in rows)

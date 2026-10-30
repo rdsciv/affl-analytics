@@ -50,7 +50,7 @@ class ChartPayloads(unittest.TestCase):
 
     def test_years_cover_savant_window(self):
         self.assertEqual(CHART_FIRST_YEAR, 2013)
-        self.assertEqual(CHART_LAST_YEAR, 2025)
+        self.assertEqual(CHART_LAST_YEAR, 2026)
 
     def test_season_grain_does_not_mix_weeks(self):
         p = player_season_xfp_payload(self.con, 2025)

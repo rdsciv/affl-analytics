@@ -387,6 +387,9 @@
     $("page-sub").textContent = scope === "cum"
       ? "All-League · Bush League · career starts · current franchise names"
       : "All-League · Bush League · " + year + " · current franchise names";
+    if (scope === "season" && (A.data.seasons[year] || {}).status === "in_progress") {
+      $("page-sub").textContent += " · season to date, not final awards";
+    }
 
     [["#all-tbl", "allLeague"], ["#bush-tbl", "bushLeague"]].forEach(([sel, kind]) => {
       const st = sort[kind];

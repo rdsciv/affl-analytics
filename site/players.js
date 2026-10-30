@@ -1072,7 +1072,7 @@
     const bio = A.playerBio(pid, bioY, A.today()) || {};
     if (bio.draftYear != null && Number(bio.draftYear) <= 2022) return false;
     const first = years.length <= 1;
-    const rookie = bio.draftYear != null && Number(bio.draftYear) >= 2025;
+    const rookie = bio.draftYear != null && Number(bio.draftYear) === Number(bioY);
     return first || rookie;
   }
 

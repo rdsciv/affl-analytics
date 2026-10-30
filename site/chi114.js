@@ -14,8 +14,8 @@
     red: "#ff2d1a", mut: "#7d8aa0", ink: "#eef4ff", grid: "#1b243366",
   };
 
-  const XFP_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
-  const WEEK_YEARS = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+  const XFP_YEARS = [];
+  const WEEK_YEARS = [2013];
   const SEASON_KEYS = ["fp", "xfp", "fpoe"];
   const XFP_PLOT_KEYS = ["fp", "xfp"];
   const FPOE_PLOT_KEYS = ["fpoe"];
@@ -115,6 +115,9 @@
   async function ensure() {
     if (ready) return ready;
     ready = (async function () {
+      await A.boot();
+      XFP_YEARS.splice(0, XFP_YEARS.length, ...A.years().filter((y) => y >= 2014));
+      WEEK_YEARS.splice(0, WEEK_YEARS.length, 2013, ...XFP_YEARS);
       const years = WEEK_YEARS.slice();
       const loads = years.map(function (y) {
         return A.loadYear(y).then(function (d) { return { y: y, d: d }; }).catch(function () {

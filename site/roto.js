@@ -1,4 +1,4 @@
-/* Roto page — CHI-149 All grain, CHI-150 click-to-sort, CHI-162 scored 2014–2025 (2014–17 starter×nflverse). */
+/* Roto page — CHI-149 All grain, CHI-150 click-to-sort, CHI-162 scored 2014–2026 (2014–17 starter×nflverse). */
 (async function () {
   const A = window.AFFL;
   await A.boot();
@@ -11,9 +11,9 @@
     combined: "Regular season + winners bracket. Consolation games are excluded. Playoff teams play more games than eliminated ones, so counting totals favor deeper runs.",
   };
   const phaseNoteAll = {
-    reg: "Career roto covers 2014–2025. 2018+ uses ESPN weekly category lines; 2014–17 joins AFFL weekly starters to nflverse week stats (NON_PPR, receptions = volume). Career G = franchise H2H tenure; Scored G = regular-season games in the scored window (Feelers 161, Cats 148 from 2015+, Thunder 13 in 2014 only). Counting stats default to per-season averages, or career sums on Totals. Rates are pooled (cmp/att, yards/carry, yards/reception). Ranks and TOTAL PTS use what’s on screen.",
+    reg: "Career roto covers 2014–2026. 2018+ uses ESPN weekly category lines; 2014–17 joins AFFL weekly starters to nflverse week stats (NON_PPR, receptions = volume). Career G = franchise H2H tenure; Scored G = regular-season games in the scored window (verified games played; 2026 is season to date). Counting stats default to per-season averages, or career sums on Totals. Rates are pooled (cmp/att, yards/carry, yards/reception). Ranks and TOTAL PTS use what’s on screen.",
     post: "Career postseason roto over scored seasons with winners-bracket games. Averages = per playoff game (counting cats ÷ G), not per year — multi-week paths stay comparable. Rates stay pooled. Teams play unequal paths — G is the sample.",
-    combined: "Career combined (regular + winners bracket) over scored seasons 2014–2025. Playoff teams add extra games; counting totals favor deeper runs.",
+    combined: "Career combined (regular + winners bracket) over scored seasons 2014–2026. Playoff teams add extra games; counting totals favor deeper runs.",
   };
 
   const league = await fetch(root + "league.json").then((r) => r.json());
@@ -96,7 +96,7 @@
     $("stand-h2").textContent = "Roto Standings";
     $("season-sub").textContent = y + " · categories unavailable";
     $("season-table").innerHTML =
-      `<div class="empty roto-unavailable">Roto categories are unavailable for ${y}. Scored window is 2014–2025 (2014–17 = AFFL starters × nflverse week, NON_PPR). This year is not scored as zeros.</div>`;
+      `<div class="empty roto-unavailable">Roto categories are unavailable for ${y}. Scored window is 2014–2026 (2014–17 = AFFL starters × nflverse week, NON_PPR). This year is not scored as zeros.</div>`;
     $("breakdown").innerHTML = "";
     $("radar-sub").textContent = "";
     $("radar-meta").innerHTML = "";
@@ -183,7 +183,7 @@
           <thead><tr>
             <th class="left ${thClass("team")}" data-k="team">Team</th>
             ${allMode ? `<th class="${thClass("careerG")}" data-k="careerG" title="Career H2H games = franchise wins + losses + ties (same source as Franchise Records). Fat Cats 148 from 2015–2025; Feelers 161.">Career G</th>` : ""}
-            <th class="${thClass("g")}" data-k="g" title="${allMode ? (grain === "averages" ? "Mean regular-season games per scored roto year (2014–2025). Not career H2H — see Career G." : "Sum of regular-season games in scored roto years (2014–2025). Cats 148 from 2015+; Feelers 161; Thunder 13 in 2014 only — see Career G for H2H tenure.") : "Eligible games in this phase"}">${allMode ? (grain === "averages" ? "G/yr" : "Scored G") : "G"}</th>
+            <th class="${thClass("g")}" data-k="g" title="${allMode ? (grain === "averages" ? "Mean regular-season games per scored roto year (2014–2026). Not career H2H — see Career G." : "Sum of regular-season games in scored roto years (2014–2026). Cats 148 from 2015+; Feelers 161; Thunder 13 in 2014 only — see Career G for H2H tenure.") : "Eligible games in this phase"}">${allMode ? (grain === "averages" ? "G/yr" : "Scored G") : "G"}</th>
             ${cols.map((c) => `<th class="${thClass(c.key)}" data-k="${c.key}" title="${c.group} · ${c.label}">${c.label}</th>`).join("")}
             <th class="${thClass("totalPts")}" data-k="totalPts">Total Pts</th>
           </tr></thead>
@@ -271,7 +271,7 @@
     $("stand-h2").textContent = allMode ? "Career Roto" : "Roto Standings";
 
     if (allMode) {
-      const built = R.buildAllRoto(loads, phase, grain, { ownerOf, skipOwners: { m22: true } });
+      const built = R.buildAllRoto(loads, phase, grain, { ownerOf });
       const teams = decorateAll(built.teams);
       if (!teams.length) {
         $("season-table").innerHTML = `<div class="empty">Career roto is unavailable — no scored seasons could be loaded.</div>`;
@@ -474,7 +474,7 @@
   }
 
   $("lede").textContent =
-    "AFFL is a head-to-head points league, but every team's underlying NFL production also scores the way a 10-category rotisserie league would — passing, rushing, and receiving stats ranked across the league, each category worth 1 (worst) to n (best) points. Career G = franchise H2H tenure; Scored G covers 2014–2025 (2014–17 = AFFL starters × nflverse week, NON_PPR). All defaults to per-season averages so a long-running franchise does not win by existing.";
+    "AFFL is a head-to-head points league, but every team's underlying NFL production also scores the way a 10-category rotisserie league would — passing, rushing, and receiving stats ranked across the league, each category worth 1 (worst) to n (best) points. Career G = franchise H2H tenure; Scored G covers 2014–2026 (2014–17 = AFFL starters × nflverse week, NON_PPR). All defaults to per-season averages so a long-running franchise does not win by existing.";
 
   render();
 })();

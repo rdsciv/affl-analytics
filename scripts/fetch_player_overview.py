@@ -8,6 +8,7 @@ Does not replace nflverse weekly stats / NGS or 2014-17 benches.
 from __future__ import annotations
 
 import json
+from sidecar_years import latest_year
 import os
 import time
 import urllib.error
@@ -16,7 +17,6 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(ROOT, "site")
-YEAR_PATH = os.path.join(SITE, "years", "2025.json")
 OUT = os.path.join(SITE, "player_overview.json")
 DATA_OUT = os.path.join(ROOT, "data", "player_overview.json")
 
@@ -221,11 +221,13 @@ def fetch_one(pid, fallback_name=""):
 
 
 def main():
+    year = latest_year(SITE)
+    YEAR_PATH = os.path.join(SITE, "years", f"{year}.json")
     year_bundle = json.load(open(YEAR_PATH))
     chosen = pick_ids(year_bundle)
     if not chosen:
-        raise SystemExit("no 2025 AFFL starters found")
-    cache = {}
+        raise SystemExit(f"no {year} AFFL starters found")
+    cache = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for i, c in enumerate(chosen):
         pid = str(c["pid"])
         rec, ocode, acode = fetch_one(pid, c["name"])
