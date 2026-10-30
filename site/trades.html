@@ -140,6 +140,22 @@
     <button class="pp-more" id="log-more">Show more</button>
   </section>
 
+  <section class="card" id="complete-transactions">
+    <div class="card-head"><div><h2>Complete 2026 ESPN Activity</h2>
+      <div class="card-sub" id="ledger-summary">Loading every recorded event…</div></div></div>
+    <p class="notice">All event types and statuses are included below. Failed, canceled and pending claims are activity, not completed roster moves. ESPN does not supply a status or player list for every trade decision.</p>
+    <div class="log-controls">
+      <select class="team-select" id="ledger-type" aria-label="Transaction event type"><option value="">All event types</option></select>
+      <select class="team-select" id="ledger-status" aria-label="Transaction status"><option value="">All statuses</option></select>
+      <select class="team-select" id="ledger-team" aria-label="Transaction team"><option value="">All teams</option></select>
+      <input class="team-select" id="ledger-search" type="search" placeholder="Search players, teams or event IDs…" aria-label="Search complete transaction ledger">
+    </div>
+    <div class="table-scroll"><table class="tbl" id="ledger-table">
+      <thead><tr><th>Date</th><th>Week</th><th>Team</th><th>Event</th><th>Status</th><th>Bid</th><th>Players / Changes</th></tr></thead><tbody></tbody>
+    </table></div>
+    <button class="pp-more" id="ledger-more">Show 100 more events</button>
+  </section>
+
   <footer class="foot">
     <img class="foot-banner" src="logos/affl-banner.png" alt="AFFL">
     <p class="foot-caption">AFFL Front Office &middot; transaction history via ESPN Fantasy API</p>
@@ -148,5 +164,6 @@
 <script src="chart.umd.min.js?v=1"></script>
 <script src="common.js?v=40"></script>
 <script src="trades.js?v=16"></script>
+<script src="transaction-ledger.js?v=1"></script>
 </body>
 </html>

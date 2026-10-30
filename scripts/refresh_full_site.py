@@ -41,6 +41,13 @@ def current_raw_sources(year):
         (tx_root / f'{year}_mTransactions2_w{week:02d}.json').write_text(json.dumps(tx))
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(capture,range(1,current+1)))
+    preseason = fetch.get(fetch.url_for(year,['mTransactions2'],'&scoringPeriodId=0'))
+    (tx_root / f'{year}_mTransactions2_w00.json').write_text(json.dumps(preseason))
+    def capture_future(week):
+        source = fetch.get(fetch.url_for(year,['mTransactions2'],f'&scoringPeriodId={week}'))
+        (tx_root / f'{year}_mTransactions2_w{week:02d}.json').write_text(json.dumps(source))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(capture_future,range(current+1,league['status']['finalScoringPeriod']+1)))
     return tx_root
 
 
@@ -187,12 +194,14 @@ def main():
     career_projection(year)
     advanced_warehouse(year)
     current_raw_sources(year)
+    run('scripts/export_transaction_ledger.py')
     run('scripts/extract_nfl_career.py', '--refresh-ngs')
     for script in ('export_savant.py', 'scripts/extract_yoff.py', 'scripts/extract_moves.py', 'scripts/compute_milestones_elo.py', 'scripts/compute_team_activity.py', 'scripts/refresh_current_pillars.py', 'scripts/refresh_derived_sidecars.py', 'scripts/refresh_draft_holdout.py', 'scripts/extract_espn_proj.py', 'scripts/extract_waivers.py', 'scripts/fetch_player_overview.py', 'scripts/fetch_injuries.py', 'scripts/fetch_college_stats.py'):
         run(script)
     import os
     subprocess.run([sys.executable,'scripts/build_activity.py'],cwd=ROOT,check=True,env={**os.environ,'AFFL_TX_RAW':str(ROOT/'data/tx_raw')})
     run('evals/test_current_season.py')
+    run('evals/test_transaction_ledger.py')
 
 
 if __name__ == '__main__':
