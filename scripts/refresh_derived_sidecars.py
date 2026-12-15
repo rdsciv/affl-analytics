@@ -49,6 +49,48 @@ def sync_franchises(existing, data, season, year):
     return existing
 
 
+def regular_season_point_title(data, season, completed):
+    reg_weeks = [int(week) for week in season.get("regWeeks", [])]
+    if not reg_weeks or max(reg_weeks) > completed:
+        return None
+    teams = [team for team in season["teams"] if team.get("pf") is not None]
+    if not teams:
+        return None
+    top_pf = max(float(team["pf"]) for team in teams)
+    leaders = [team for team in teams if round(float(team["pf"]), 2) == round(top_pf, 2)]
+    if len(leaders) != 1:
+        raise ValueError("The regular-season point title is tied; history data expects one winner")
+    team = leaders[0]
+    owner = team["owner"]
+    franchise = next((f for f in data["franchises"] if f["owner"] == owner), {})
+    wins, losses, ties = (int(team.get(key) or 0) for key in ("wins", "losses", "ties"))
+    record = f"{wins}-{losses}" + (f"-{ties}" if ties else "")
+    return {
+        "kind": "pointTitle",
+        "teamId": team["id"],
+        "owner": owner,
+        "seasonName": team.get("name") or "",
+        "currentName": franchise.get("currentName") or team.get("name") or "",
+        "ownerName": data.get("members", {}).get(owner) or franchise.get("ownerName") or "",
+        "record": record,
+        "pf": round(top_pf, 2),
+        "finalRank": team.get("finalRank"),
+        "logo": team.get("logo") or "",
+    }
+
+
+def update_point_title_counts(document, old_owner, new_owner):
+    if old_owner == new_owner:
+        return
+    franchises = {f["owner"]: f for f in document["franchises"]}
+    for owner, delta in ((old_owner, -1), (new_owner, 1)):
+        if owner is None:
+            continue
+        franchise = franchises[owner]
+        for key in ("pointTitles", "combinedTitles"):
+            franchise[key] = max(0, int(franchise.get(key) or 0) + delta)
+
+
 def update_player(record, year, old, current):
     record["starts"] = record.get("starts", 0) - old.get("starts", 0) + current.get("starts", 0)
     record["stPts"] = round(record.get("stPts", 0) - old.get("stPts", 0) + current.get("stPts", 0), 2)
@@ -109,9 +151,15 @@ def build(root, year, con):
             and not (f.get("id") == "new-gabagooners" and "m22" in competitive)]
     history = output["history.json"]
     entry = next((copy.deepcopy(y) for y in history["years"] if y["year"] == year), {})
+    old_point_owner = (entry.get("pointTitle") or {}).get("owner")
+    point_title = regular_season_point_title(data, season, completed)
+    new_point_owner = (point_title or {}).get("owner")
     entry.update({"year": year, "status": "in_progress", "completedThroughWeek": completed,
                   "teamCount": len(season["teams"]), "totalPts": season.get("totalPts"),
-                  **dict.fromkeys(HONORS)})
+                  **{honor: None for honor in HONORS if honor != "pointTitle"},
+                  "pointTitle": point_title})
+    for name in ("history.json", "history-franchises.json"):
+        update_point_title_counts(output[name], old_point_owner, new_point_owner)
     history["years"] = [y for y in history["years"] if y["year"] != year] + [entry]
     history["years"].sort(key=lambda y: y["year"])
     history["lastYear"] = max(y["year"] for y in history["years"])
@@ -164,10 +212,19 @@ def verify_history(before, after, year):
                 raise ValueError(f"Historical {field} changed in {name}")
         old_franchises = before[name].get("franchises", [])
         new_franchises = {f["owner"]: f for f in after[name].get("franchises", [])}
+        old_entry = next((y for y in before["history.json"]["years"] if y["year"] == year), {})
+        new_entry = next((y for y in after["history.json"]["years"] if y["year"] == year), {})
+        old_point_owner = (old_entry.get("pointTitle") or {}).get("owner")
+        new_point_owner = (new_entry.get("pointTitle") or {}).get("owner")
         for old in old_franchises:
             fresh = new_franchises[old["owner"]]
             for field in AWARD_DEFAULTS:
-                if old.get(field) != fresh.get(field):
+                expected = old.get(field)
+                if field in ("pointTitles", "combinedTitles"):
+                    delta = int(new_point_owner == old["owner"]) - int(old_point_owner == old["owner"])
+                    if delta:
+                        expected = int(expected or 0) + delta
+                if expected != fresh.get(field):
                     raise ValueError(f"Completed honor changed: {field}/{old['owner']}")
             if {k: v for k, v in fresh.get("pfBySeason", {}).items() if k != key} != {
                     k: v for k, v in old.get("pfBySeason", {}).items() if k != key}:

@@ -165,7 +165,7 @@
   function renderYearWall() {
     const wall = $('#year-wall');
     wall.innerHTML = H.years.map((y) => y.status === 'in_progress'
-      ? `<a class="year-card" href="year.html?y=${y.year}"><div class="yc-year">${y.year}</div><div class="yc-n">Season to date</div><div class="yc-s">Through Week ${y.completedThroughWeek} · final honors not yet decided</div></a>`
+      ? `<a class="year-card" href="year.html?y=${y.year}"><div class="yc-year">${y.year}</div><div class="yc-n">Season to date</div><div class="yc-s">Through Week ${y.completedThroughWeek} · playoff honors pending</div>${y.pointTitle ? `<div class="yc-row pt">${mark(y.pointTitle.logo, y.pointTitle.currentName)}<div><div class="yc-k">Point title</div><div class="yc-n">${y.pointTitle.currentName}</div><div class="yc-s">${y.pointTitle.record} · ${fmt(y.pointTitle.pf, 1)} PF</div></div></div>` : ''}</a>`
       : `
       <a class="year-card" href="year.html?y=${y.year}" data-year="${y.year}">
         <div class="yc-year">${y.year}</div>
@@ -449,15 +449,19 @@
     });
     yearChips($('#year-chips'), y || null, (next) => { location.href = `awards.html?y=${next}`; });
 
-    const rows = (y ? H.years.filter((row) => row.year === y) : H.years).filter((row) => row.status !== 'in_progress');
+    const awardCell = (honor) => honor
+      ? `<div class="team-cell">${mark(honor.logo, honor.currentName)} ${franLink(honor.owner, honor.currentName)}</div>`
+      : '<span>Pending</span>';
+    const rows = (y ? H.years.filter((row) => row.year === y) : H.years)
+      .filter((row) => row.status !== 'in_progress' || row.pointTitle);
     $('#awards-tbl tbody').innerHTML = rows.map((row) => `
       <tr>
         <td><a class="fran-link" href="year.html?y=${row.year}">${row.year}</a></td>
-        <td><div class="team-cell">${mark(row.champion.logo, row.champion.currentName)} ${franLink(row.champion.owner, row.champion.currentName)}</div></td>
-        <td><div class="team-cell">${mark(row.runnerUp.logo, row.runnerUp.currentName)} ${franLink(row.runnerUp.owner, row.runnerUp.currentName)}</div></td>
-        <td><div class="team-cell">${mark(row.third.logo, row.third.currentName)} ${franLink(row.third.owner, row.third.currentName)}</div></td>
-        <td><div class="team-cell">${mark(row.sacko.logo, row.sacko.currentName)} ${franLink(row.sacko.owner, row.sacko.currentName)}</div></td>
-        <td><div class="team-cell">${mark(row.pointTitle.logo, row.pointTitle.currentName)} ${franLink(row.pointTitle.owner, row.pointTitle.currentName)}</div></td>
+        <td>${awardCell(row.champion)}</td>
+        <td>${awardCell(row.runnerUp)}</td>
+        <td>${awardCell(row.third)}</td>
+        <td>${awardCell(row.sacko)}</td>
+        <td>${awardCell(row.pointTitle)}</td>
       </tr>`).join('');
 
     $('#trophy-case').innerHTML = H.franchises.filter((f) => f.championships).map((f) => {

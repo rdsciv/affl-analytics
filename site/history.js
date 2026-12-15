@@ -97,6 +97,9 @@
     years.forEach((y) => {
       const season = DATA.seasons[y] || {};
       const finished = season.status !== "in_progress";
+      const regWeeks = season.regWeeks || [];
+      const regularSeasonComplete = regWeeks.length > 0
+        && Math.max(...regWeeks) <= Number(season.completedThroughWeek || 0);
       const teams = season.teams || [];
       const n = teams.length;
       let topPf = -1;
@@ -146,8 +149,8 @@
           if (t.playoffSeed && t.playoffSeed <= 6) r.playoffs += 1;
           if (t.finalRank && t.finalRank < r.bestFinish) r.bestFinish = t.finalRank;
           if (t.finalRank && t.finalRank > r.worstFinish) r.worstFinish = t.finalRank;
-          if (topPf > 0 && t.pf === topPf) r.scoreTitles += 1;
         }
+        if ((finished || regularSeasonComplete) && topPf > 0 && t.pf === topPf) r.scoreTitles += 1;
         const st = streaksFromCum(t.cumWins);
         if (st.winStreak > r.winStreak) r.winStreak = st.winStreak;
         if (st.loseStreak > r.loseStreak) r.loseStreak = st.loseStreak;
