@@ -196,7 +196,7 @@ def main():
     current_raw_sources(year)
     run('scripts/export_transaction_ledger.py')
     run('scripts/extract_nfl_career.py', '--refresh-ngs')
-    for script in ('export_savant.py', 'scripts/extract_yoff.py', 'scripts/extract_moves.py', 'scripts/compute_milestones_elo.py', 'scripts/compute_team_activity.py', 'scripts/refresh_current_pillars.py', 'scripts/refresh_derived_sidecars.py', 'scripts/refresh_draft_holdout.py', 'scripts/extract_espn_proj.py', 'scripts/extract_waivers.py', 'scripts/fetch_player_overview.py', 'scripts/fetch_injuries.py', 'scripts/fetch_college_stats.py'):
+    for script in ('export_savant.py', 'scripts/extract_yoff.py', 'scripts/extract_moves.py', 'scripts/compute_milestones_elo.py', 'scripts/compute_team_activity.py', 'scripts/refresh_current_pillars.py', 'scripts/refresh_derived_sidecars.py', 'scripts/extract_division_records.py', 'scripts/refresh_draft_holdout.py', 'scripts/extract_espn_proj.py', 'scripts/extract_waivers.py', 'scripts/fetch_player_overview.py', 'scripts/fetch_injuries.py', 'scripts/fetch_college_stats.py'):
         run(script)
     import os
     subprocess.run([sys.executable,'scripts/build_activity.py'],cwd=ROOT,check=True,env={**os.environ,'AFFL_TX_RAW':str(ROOT/'data/tx_raw')})

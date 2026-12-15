@@ -8,6 +8,7 @@
 
   let H = null;
   let DATA = null;
+  let DIVISION = null;
 
   const NAV = [
     ['archive.html', 'Archive'],
@@ -28,14 +29,16 @@
 
   async function boot() {
     if (H && DATA) return { H, DATA };
-    const [h, extraF, extraL, d] = await Promise.all([
+    const [h, extraF, extraL, d, division] = await Promise.all([
       fetch(bust('history.json'), { cache: 'no-store' }).then((r) => r.json()),
       jsonOrEmpty('history-franchises.json'),
       jsonOrEmpty('history-ledger.json'),
       fetch(bust('data.json'), { cache: 'no-store' }).then((r) => r.json()),
+      jsonOrEmpty('division_records.json'),
     ]);
     H = Object.assign({}, h, extraF, extraL);
     DATA = d;
+    DIVISION = division;
     LAST = DATA.latest;
     return { H, DATA };
   }
@@ -318,17 +321,23 @@
       page: 'records.html',
       title: 'Records · AFFL History',
       accent: 'Records',
-      sub: 'Career, combined titles, heatmap, trophy case, H2H, single-season',
+      sub: 'Career division records and playoff byes through 2026',
     });
     yearChips($('#year-chips'), null, (y) => { location.href = `year.html?y=${y}`; });
 
+    const divisionByOwner = new Map((DIVISION.franchises || []).map((f) => [f.owner, f]));
     $('#franchise-tbl tbody').innerHTML = H.franchises.map((f) => {
       const rec = f.ties ? `${f.wins}-${f.losses}-${f.ties}` : `${f.wins}-${f.losses}`;
-      return `<tr data-name="${f.currentName}" data-years="${f.seasons}" data-winpct="${f.winPct}" data-titles="${f.titles}" data-pf="${f.pf}" data-combined="${f.combinedTitles}">
+      const division = divisionByOwner.get(f.owner) || {};
+      const divRec = `${division.divisionWins || 0}-${division.divisionLosses || 0}-${division.divisionTies || 0}`;
+      const byeYears = (division.byeYears || []).join(', ');
+      return `<tr data-name="${f.currentName}" data-years="${f.seasons}" data-winpct="${f.winPct}" data-titles="${f.titles}" data-pf="${f.pf}" data-combined="${f.combinedTitles}" data-divwins="${division.divisionWins || 0}" data-byes="${division.playoffByes || 0}">
         <td>${f.ownerName}</td>
         <td><div class="team-cell">${mark(f.logo, f.currentName)} ${franLink(f.owner, f.currentName)}</div></td>
         <td>${f.seasons}</td>
         <td>${rec}</td>
+        <td>${divRec}</td>
+        <td title="${byeYears ? `Bye seasons: ${byeYears}` : 'No first-round byes'}">${division.playoffByes || 0}</td>
         <td>${fmt(f.winPct * 100, 1)}%</td>
         <td>${f.titles}</td>
         <td>${fmt(f.pf, 1)}</td>
