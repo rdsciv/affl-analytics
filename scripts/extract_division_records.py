@@ -52,7 +52,7 @@ def main():
         raise ValueError(f'History franchises missing from ESPN archive: {sorted(missing)}')
     output = {
         'throughYear': max(json.loads(p.read_text())['seasonId'] for p in seasons),
-        'note': 'BYEs count seeds 1–2 in six-team playoffs. The 2026 Fat Cats and Feelers seeds are clinched; Week 14 is still in progress.',
+        'note': 'BYEs count seeds 1–2 in six-team playoffs. The 2026 regular season is complete through Week 14; Fat Cats and Feelers earned the first-round byes.',
         'franchises': sorted(stats.values(), key=lambda f: f['ownerName'].casefold()),
     }
     (SITE / 'division_records.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')

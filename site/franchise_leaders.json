@@ -29,21 +29,21 @@
         ]
       },
       {
+        "pid": 4426348,
+        "name": "Jayden Daniels",
+        "pts": 165.2,
+        "years": [
+          2025,
+          2026
+        ]
+      },
+      {
         "pid": 3912547,
         "name": "Sam Darnold",
         "pts": 154.0,
         "years": [
           2024,
           2024
-        ]
-      },
-      {
-        "pid": 14874,
-        "name": "Andrew Luck",
-        "pts": 153.0,
-        "years": [
-          2018,
-          2018
         ]
       }
     ],
@@ -132,16 +132,25 @@
         ]
       },
       {
-        "pid": 3045138,
-        "name": "Mike Williams",
-        "pts": 128.6,
+        "pid": 4426388,
+        "name": "Jameson Williams",
+        "pts": 191.7,
         "years": [
-          2018,
-          2022
+          2024,
+          2026
         ]
       }
     ],
     "TE": [
+      {
+        "pid": 3040151,
+        "name": "George Kittle",
+        "pts": 177.7,
+        "years": [
+          2020,
+          2026
+        ]
+      },
       {
         "pid": 15847,
         "name": "Travis Kelce",
@@ -167,15 +176,6 @@
         "years": [
           2024,
           2024
-        ]
-      },
-      {
-        "pid": 3040151,
-        "name": "George Kittle",
-        "pts": 117.8,
-        "years": [
-          2020,
-          2026
         ]
       },
       {
@@ -217,21 +217,21 @@
         ]
       },
       {
+        "pid": 4567104,
+        "name": "Will Reichard",
+        "pts": 94.0,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 4249087,
         "name": "Matt Gay",
         "pts": 92.0,
         "years": [
           2019,
           2024
-        ]
-      },
-      {
-        "pid": 3915165,
-        "name": "Rodrigo Blankenship",
-        "pts": 59.0,
-        "years": [
-          2020,
-          2020
         ]
       }
     ],
@@ -248,10 +248,10 @@
       {
         "pid": -16005,
         "name": "Browns D/ST",
-        "pts": 113.0,
+        "pts": 121.0,
         "years": [
           2020,
-          2025
+          2026
         ]
       },
       {
@@ -570,6 +570,15 @@
         ]
       },
       {
+        "pid": 2577417,
+        "name": "Dak Prescott",
+        "pts": 340.1,
+        "years": [
+          2025,
+          2026
+        ]
+      },
+      {
         "pid": 3122840,
         "name": "Deshaun Watson",
         "pts": 320.0,
@@ -585,15 +594,6 @@
         "years": [
           2024,
           2024
-        ]
-      },
-      {
-        "pid": 3917315,
-        "name": "Kyler Murray",
-        "pts": 263.7,
-        "years": [
-          2021,
-          2026
         ]
       }
     ],
@@ -646,6 +646,15 @@
     ],
     "WR": [
       {
+        "pid": 4685472,
+        "name": "Tetairoa McMillan",
+        "pts": 248.9,
+        "years": [
+          2025,
+          2026
+        ]
+      },
+      {
         "pid": 3116406,
         "name": "Tyreek Hill",
         "pts": 185.3,
@@ -664,15 +673,6 @@
         ]
       },
       {
-        "pid": 4685472,
-        "name": "Tetairoa McMillan",
-        "pts": 176.7,
-        "years": [
-          2025,
-          2026
-        ]
-      },
-      {
         "pid": 13982,
         "name": "Julio Jones",
         "pts": 167.3,
@@ -684,7 +684,7 @@
       {
         "pid": 4047650,
         "name": "DK Metcalf",
-        "pts": 162.6,
+        "pts": 163.0,
         "years": [
           2020,
           2026
@@ -702,12 +702,30 @@
         ]
       },
       {
+        "pid": 4361307,
+        "name": "Trey McBride",
+        "pts": 103.7,
+        "years": [
+          2025,
+          2026
+        ]
+      },
+      {
         "pid": 3040151,
         "name": "George Kittle",
         "pts": 95.0,
         "years": [
           2023,
           2023
+        ]
+      },
+      {
+        "pid": 4431459,
+        "name": "Tyler Warren",
+        "pts": 94.6,
+        "years": [
+          2025,
+          2026
         ]
       },
       {
@@ -718,31 +736,13 @@
           2020,
           2021
         ]
-      },
-      {
-        "pid": 4361307,
-        "name": "Trey McBride",
-        "pts": 85.1,
-        "years": [
-          2025,
-          2026
-        ]
-      },
-      {
-        "pid": 4431459,
-        "name": "Tyler Warren",
-        "pts": 82.3,
-        "years": [
-          2025,
-          2025
-        ]
       }
     ],
     "K": [
       {
         "pid": 3953687,
         "name": "Brandon Aubrey",
-        "pts": 343.0,
+        "pts": 399.0,
         "years": [
           2023,
           2026
@@ -796,6 +796,15 @@
         ]
       },
       {
+        "pid": -16023,
+        "name": "Steelers D/ST",
+        "pts": 154.0,
+        "years": [
+          2022,
+          2026
+        ]
+      },
+      {
         "pid": -16025,
         "name": "49ers D/ST",
         "pts": 111.0,
@@ -805,21 +814,12 @@
         ]
       },
       {
-        "pid": -16023,
-        "name": "Steelers D/ST",
-        "pts": 93.0,
-        "years": [
-          2022,
-          2026
-        ]
-      },
-      {
         "pid": -16011,
         "name": "Colts D/ST",
-        "pts": 89.0,
+        "pts": 103.0,
         "years": [
           2021,
-          2024
+          2026
         ]
       },
       {
@@ -874,7 +874,7 @@
       {
         "pid": 2577417,
         "name": "Dak Prescott",
-        "pts": 220.5,
+        "pts": 259.8,
         "years": [
           2020,
           2026
@@ -892,21 +892,21 @@
         ]
       },
       {
+        "pid": 3117251,
+        "name": "Christian McCaffrey",
+        "pts": 488.7,
+        "years": [
+          2021,
+          2026
+        ]
+      },
+      {
         "pid": 3042519,
         "name": "Aaron Jones",
         "pts": 384.1,
         "years": [
           2019,
           2022
-        ]
-      },
-      {
-        "pid": 3117251,
-        "name": "Christian McCaffrey",
-        "pts": 369.0,
-        "years": [
-          2021,
-          2026
         ]
       },
       {
@@ -959,10 +959,10 @@
       {
         "pid": 2976212,
         "name": "Stefon Diggs",
-        "pts": 182.3,
+        "pts": 186.8,
         "years": [
           2020,
-          2023
+          2026
         ]
       },
       {
@@ -988,10 +988,10 @@
       {
         "pid": 3046439,
         "name": "Hunter Henry",
-        "pts": 68.7,
+        "pts": 70.9,
         "years": [
           2019,
-          2025
+          2026
         ]
       },
       {
@@ -1107,12 +1107,12 @@
         ]
       },
       {
-        "pid": -16033,
-        "name": "Ravens D/ST",
-        "pts": 59.0,
+        "pid": -16009,
+        "name": "Packers D/ST",
+        "pts": 69.0,
         "years": [
-          2022,
-          2024
+          2024,
+          2026
         ]
       }
     ]
@@ -1147,21 +1147,21 @@
         ]
       },
       {
+        "pid": 4431611,
+        "name": "Caleb Williams",
+        "pts": 188.1,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 2580,
         "name": "Drew Brees",
         "pts": 172.0,
         "years": [
           2018,
           2018
-        ]
-      },
-      {
-        "pid": 3139477,
-        "name": "Patrick Mahomes",
-        "pts": 169.7,
-        "years": [
-          2022,
-          2022
         ]
       }
     ],
@@ -1203,12 +1203,12 @@
         ]
       },
       {
-        "pid": 4052042,
-        "name": "James Robinson",
-        "pts": 142.9,
+        "pid": 4890973,
+        "name": "Ashton Jeanty",
+        "pts": 145.9,
         "years": [
-          2021,
-          2021
+          2026,
+          2026
         ]
       }
     ],
@@ -1297,12 +1297,12 @@
         ]
       },
       {
-        "pid": 2573401,
-        "name": "Tyler Higbee",
-        "pts": 47.2,
+        "pid": 4361050,
+        "name": "Isaiah Likely",
+        "pts": 49.5,
         "years": [
-          2019,
-          2022
+          2026,
+          2026
         ]
       }
     ],
@@ -1382,21 +1382,21 @@
         ]
       },
       {
+        "pid": -16034,
+        "name": "Texans D/ST",
+        "pts": 72.0,
+        "years": [
+          2019,
+          2026
+        ]
+      },
+      {
         "pid": -16025,
         "name": "49ers D/ST",
         "pts": 67.0,
         "years": [
           2019,
           2020
-        ]
-      },
-      {
-        "pid": -16021,
-        "name": "Eagles D/ST",
-        "pts": 50.0,
-        "years": [
-          2021,
-          2023
         ]
       }
     ]
@@ -1554,21 +1554,21 @@
         ]
       },
       {
+        "pid": 4385690,
+        "name": "Dalton Kincaid",
+        "pts": 118.4,
+        "years": [
+          2023,
+          2026
+        ]
+      },
+      {
         "pid": 15847,
         "name": "Travis Kelce",
         "pts": 98.4,
         "years": [
           2024,
           2024
-        ]
-      },
-      {
-        "pid": 4385690,
-        "name": "Dalton Kincaid",
-        "pts": 97.4,
-        "years": [
-          2023,
-          2026
         ]
       },
       {
@@ -1639,6 +1639,15 @@
     ],
     "DST": [
       {
+        "pid": -16026,
+        "name": "Seahawks D/ST",
+        "pts": 143.0,
+        "years": [
+          2018,
+          2026
+        ]
+      },
+      {
         "pid": -16030,
         "name": "Jaguars D/ST",
         "pts": 128.0,
@@ -1654,15 +1663,6 @@
         "years": [
           2019,
           2019
-        ]
-      },
-      {
-        "pid": -16026,
-        "name": "Seahawks D/ST",
-        "pts": 87.0,
-        "years": [
-          2018,
-          2026
         ]
       },
       {
@@ -2036,6 +2036,15 @@
         ]
       },
       {
+        "pid": 4361579,
+        "name": "Javonte Williams",
+        "pts": 317.6,
+        "years": [
+          2021,
+          2026
+        ]
+      },
+      {
         "pid": 3068267,
         "name": "Austin Ekeler",
         "pts": 284.7,
@@ -2051,15 +2060,6 @@
         "years": [
           2019,
           2021
-        ]
-      },
-      {
-        "pid": 4361579,
-        "name": "Javonte Williams",
-        "pts": 230.8,
-        "years": [
-          2021,
-          2026
         ]
       },
       {
@@ -2080,6 +2080,15 @@
         "years": [
           2022,
           2025
+        ]
+      },
+      {
+        "pid": 4426502,
+        "name": "Drake London",
+        "pts": 186.3,
+        "years": [
+          2024,
+          2026
         ]
       },
       {
@@ -2107,15 +2116,6 @@
         "years": [
           2019,
           2020
-        ]
-      },
-      {
-        "pid": 4241389,
-        "name": "CeeDee Lamb",
-        "pts": 149.3,
-        "years": [
-          2021,
-          2021
         ]
       }
     ],
@@ -2177,6 +2177,15 @@
         ]
       },
       {
+        "pid": 3124679,
+        "name": "Jason Sanders",
+        "pts": 108.0,
+        "years": [
+          2020,
+          2026
+        ]
+      },
+      {
         "pid": 3049899,
         "name": "Younghoe Koo",
         "pts": 95.0,
@@ -2195,15 +2204,6 @@
         ]
       },
       {
-        "pid": 3124679,
-        "name": "Jason Sanders",
-        "pts": 90.0,
-        "years": [
-          2020,
-          2024
-        ]
-      },
-      {
         "pid": 3975763,
         "name": "Greg Joseph",
         "pts": 85.0,
@@ -2215,21 +2215,21 @@
     ],
     "DST": [
       {
+        "pid": -16002,
+        "name": "Bills D/ST",
+        "pts": 153.0,
+        "years": [
+          2020,
+          2026
+        ]
+      },
+      {
         "pid": -16025,
         "name": "49ers D/ST",
         "pts": 128.0,
         "years": [
           2020,
           2022
-        ]
-      },
-      {
-        "pid": -16002,
-        "name": "Bills D/ST",
-        "pts": 128.0,
-        "years": [
-          2020,
-          2026
         ]
       },
       {
@@ -2557,6 +2557,15 @@
         ]
       },
       {
+        "pid": 3918298,
+        "name": "Josh Allen",
+        "pts": 335.2,
+        "years": [
+          2022,
+          2026
+        ]
+      },
+      {
         "pid": 3139477,
         "name": "Patrick Mahomes",
         "pts": 302.1,
@@ -2581,15 +2590,6 @@
         "years": [
           2018,
           2018
-        ]
-      },
-      {
-        "pid": 3918298,
-        "name": "Josh Allen",
-        "pts": 200.9,
-        "years": [
-          2022,
-          2022
         ]
       }
     ],
@@ -2691,7 +2691,7 @@
       {
         "pid": 3116365,
         "name": "Mark Andrews",
-        "pts": 169.9,
+        "pts": 171.3,
         "years": [
           2019,
           2026
@@ -3118,7 +3118,7 @@
       {
         "pid": 3139477,
         "name": "Patrick Mahomes",
-        "pts": 382.4,
+        "pts": 466.5,
         "years": [
           2018,
           2026
@@ -3165,7 +3165,7 @@
       {
         "pid": 4567048,
         "name": "Kenneth Walker III",
-        "pts": 410.5,
+        "pts": 474.7,
         "years": [
           2022,
           2026
@@ -3228,21 +3228,21 @@
         ]
       },
       {
+        "pid": 16737,
+        "name": "Mike Evans",
+        "pts": 201.1,
+        "years": [
+          2023,
+          2026
+        ]
+      },
+      {
         "pid": 16800,
         "name": "Davante Adams",
         "pts": 184.1,
         "years": [
           2020,
           2020
-        ]
-      },
-      {
-        "pid": 16737,
-        "name": "Mike Evans",
-        "pts": 173.1,
-        "years": [
-          2023,
-          2026
         ]
       },
       {
@@ -3268,10 +3268,10 @@
       {
         "pid": 3116164,
         "name": "Mike Gesicki",
-        "pts": 104.4,
+        "pts": 112.1,
         "years": [
           2020,
-          2024
+          2026
         ]
       },
       {
@@ -3369,6 +3369,15 @@
         ]
       },
       {
+        "pid": -16014,
+        "name": "Rams D/ST",
+        "pts": 119.0,
+        "years": [
+          2020,
+          2026
+        ]
+      },
+      {
         "pid": -16005,
         "name": "Browns D/ST",
         "pts": 116.0,
@@ -3384,15 +3393,6 @@
         "years": [
           2018,
           2025
-        ]
-      },
-      {
-        "pid": -16006,
-        "name": "Cowboys D/ST",
-        "pts": 96.0,
-        "years": [
-          2021,
-          2026
         ]
       }
     ]
@@ -3473,6 +3473,15 @@
         ]
       },
       {
+        "pid": 4241416,
+        "name": "Chuba Hubbard",
+        "pts": 262.5,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 4429160,
         "name": "De'Von Achane",
         "pts": 242.3,
@@ -3489,25 +3498,16 @@
           2020,
           2023
         ]
-      },
-      {
-        "pid": 3043078,
-        "name": "Derrick Henry",
-        "pts": 217.4,
-        "years": [
-          2018,
-          2021
-        ]
       }
     ],
     "WR": [
       {
         "pid": 4362628,
         "name": "Ja'Marr Chase",
-        "pts": 424.0,
+        "pts": 450.7,
         "years": [
           2024,
-          2025
+          2026
         ]
       },
       {
@@ -3569,10 +3569,10 @@
       {
         "pid": 4036133,
         "name": "T.J. Hockenson",
-        "pts": 67.0,
+        "pts": 91.9,
         "years": [
           2020,
-          2020
+          2026
         ]
       },
       {
@@ -3632,12 +3632,12 @@
         ]
       },
       {
-        "pid": 10621,
-        "name": "Nick Folk",
-        "pts": 49.0,
+        "pid": 4571557,
+        "name": "Spencer Shrader",
+        "pts": 75.0,
         "years": [
-          2023,
-          2023
+          2026,
+          2026
         ]
       }
     ],
@@ -3645,7 +3645,7 @@
       {
         "pid": -16033,
         "name": "Ravens D/ST",
-        "pts": 170.0,
+        "pts": 174.0,
         "years": [
           2018,
           2026
@@ -3694,7 +3694,7 @@
       {
         "pid": 3046779,
         "name": "Jared Goff",
-        "pts": 296.5,
+        "pts": 399.5,
         "years": [
           2024,
           2026
@@ -3851,6 +3851,15 @@
         ]
       },
       {
+        "pid": 4432665,
+        "name": "Brock Bowers",
+        "pts": 105.3,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 3046439,
         "name": "Hunter Henry",
         "pts": 70.6,
@@ -3860,21 +3869,12 @@
         ]
       },
       {
-        "pid": 3040151,
-        "name": "George Kittle",
-        "pts": 66.7,
-        "years": [
-          2025,
-          2026
-        ]
-      },
-      {
         "pid": 4360248,
-        "name": "Kyle Pitts",
-        "pts": 63.2,
+        "name": "Kyle Pitts Sr.",
+        "pts": 69.5,
         "years": [
           2022,
-          2024
+          2026
         ]
       }
     ],
@@ -3898,6 +3898,15 @@
         ]
       },
       {
+        "pid": 4360234,
+        "name": "Evan McPherson",
+        "pts": 109.0,
+        "years": [
+          2021,
+          2026
+        ]
+      },
+      {
         "pid": 4689936,
         "name": "Jake Bates",
         "pts": 97.0,
@@ -3913,15 +3922,6 @@
         "years": [
           2025,
           2025
-        ]
-      },
-      {
-        "pid": 3055899,
-        "name": "Harrison Butker",
-        "pts": 85.0,
-        "years": [
-          2021,
-          2021
         ]
       }
     ],
@@ -4269,21 +4269,21 @@
         ]
       },
       {
+        "pid": 3915511,
+        "name": "Joe Burrow",
+        "pts": 296.3,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 3139477,
         "name": "Patrick Mahomes",
         "pts": 271.6,
         "years": [
           2025,
           2025
-        ]
-      },
-      {
-        "pid": 3915511,
-        "name": "Joe Burrow",
-        "pts": 130.2,
-        "years": [
-          2026,
-          2026
         ]
       },
       {
@@ -4334,6 +4334,15 @@
         ]
       },
       {
+        "pid": 4696981,
+        "name": "Cam Skattebo",
+        "pts": 97.9,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 4038815,
         "name": "Rico Dowdle",
         "pts": 74.6,
@@ -4341,22 +4350,13 @@
           2024,
           2024
         ]
-      },
-      {
-        "pid": 4696981,
-        "name": "Cam Skattebo",
-        "pts": 59.4,
-        "years": [
-          2026,
-          2026
-        ]
       }
     ],
     "WR": [
       {
         "pid": 4241389,
         "name": "CeeDee Lamb",
-        "pts": 390.4,
+        "pts": 481.4,
         "years": [
           2024,
           2026
@@ -4372,30 +4372,30 @@
         ]
       },
       {
+        "pid": 4248528,
+        "name": "Christian Watson",
+        "pts": 121.9,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": 4262921,
+        "name": "Justin Jefferson",
+        "pts": 121.9,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 4429615,
         "name": "Zay Flowers",
         "pts": 109.7,
         "years": [
           2024,
           2024
-        ]
-      },
-      {
-        "pid": 2977187,
-        "name": "Cooper Kupp",
-        "pts": 108.0,
-        "years": [
-          2024,
-          2024
-        ]
-      },
-      {
-        "pid": 2976212,
-        "name": "Stefon Diggs",
-        "pts": 92.8,
-        "years": [
-          2025,
-          2025
         ]
       }
     ],
@@ -4419,6 +4419,15 @@
         ]
       },
       {
+        "pid": 15847,
+        "name": "Travis Kelce",
+        "pts": 74.3,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
         "pid": 3117256,
         "name": "Dalton Schultz",
         "pts": 47.7,
@@ -4430,16 +4439,7 @@
       {
         "pid": 4430027,
         "name": "Sam LaPorta",
-        "pts": 32.6,
-        "years": [
-          2026,
-          2026
-        ]
-      },
-      {
-        "pid": 15847,
-        "name": "Travis Kelce",
-        "pts": 18.7,
+        "pts": 38.6,
         "years": [
           2026,
           2026
@@ -4459,16 +4459,25 @@
       {
         "pid": 3150744,
         "name": "Chase McLaughlin",
-        "pts": 56.0,
+        "pts": 69.0,
         "years": [
           2024,
-          2024
+          2026
         ]
       },
       {
         "pid": 4034949,
         "name": "Eddy Pineiro",
         "pts": 41.0,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": 3124679,
+        "name": "Jason Sanders",
+        "pts": 36.0,
         "years": [
           2026,
           2026
@@ -4482,22 +4491,13 @@
           2024,
           2025
         ]
-      },
-      {
-        "pid": 3917232,
-        "name": "Tyler Bass",
-        "pts": 23.0,
-        "years": [
-          2024,
-          2024
-        ]
       }
     ],
     "DST": [
       {
         "pid": -16016,
         "name": "Vikings D/ST",
-        "pts": 101.0,
+        "pts": 163.0,
         "years": [
           2025,
           2026
@@ -4546,7 +4546,7 @@
       {
         "pid": 4360310,
         "name": "Trevor Lawrence",
-        "pts": 88.1,
+        "pts": 194.8,
         "years": [
           2026,
           2026
@@ -4575,7 +4575,7 @@
       {
         "pid": 4569987,
         "name": "Jaylen Warren",
-        "pts": 95.5,
+        "pts": 136.1,
         "years": [
           2026,
           2026
@@ -4584,7 +4584,7 @@
       {
         "pid": 4569173,
         "name": "Rhamondre Stevenson",
-        "pts": 57.4,
+        "pts": 93.3,
         "years": [
           2026,
           2026
@@ -4593,7 +4593,7 @@
       {
         "pid": 4427366,
         "name": "Breece Hall",
-        "pts": 32.5,
+        "pts": 75.9,
         "years": [
           2026,
           2026
@@ -4602,7 +4602,16 @@
       {
         "pid": 3054850,
         "name": "Alvin Kamara",
-        "pts": 12.9,
+        "pts": 26.3,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": 4575131,
+        "name": "Jacory Croskey-Merritt",
+        "pts": 24.6,
         "years": [
           2026,
           2026
@@ -4613,7 +4622,7 @@
       {
         "pid": 4430878,
         "name": "Jaxon Smith-Njigba",
-        "pts": 138.2,
+        "pts": 242.3,
         "years": [
           2026,
           2026
@@ -4622,7 +4631,7 @@
       {
         "pid": 4374302,
         "name": "Amon-Ra St. Brown",
-        "pts": 82.4,
+        "pts": 164.0,
         "years": [
           2026,
           2026
@@ -4631,16 +4640,25 @@
       {
         "pid": 4360761,
         "name": "Michael Wilson",
-        "pts": 16.0,
+        "pts": 40.8,
         "years": [
           2026,
           2026
         ]
       },
       {
-        "pid": 4426388,
-        "name": "Jameson Williams",
-        "pts": 4.5,
+        "pid": 4431299,
+        "name": "Rome Odunze",
+        "pts": 10.8,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": 4373678,
+        "name": "Khalil Shakir",
+        "pts": 10.3,
         "years": [
           2026,
           2026
@@ -4651,7 +4669,7 @@
       {
         "pid": 5083076,
         "name": "Harold Fannin Jr.",
-        "pts": 27.1,
+        "pts": 67.9,
         "years": [
           2026,
           2026
@@ -4660,7 +4678,16 @@
       {
         "pid": 3121023,
         "name": "Dallas Goedert",
-        "pts": 24.9,
+        "pts": 28.1,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": 4360635,
+        "name": "Chig Okonkwo",
+        "pts": 6.6,
         "years": [
           2026,
           2026
@@ -4668,6 +4695,15 @@
       }
     ],
     "K": [
+      {
+        "pid": 17427,
+        "name": "Cairo Santos",
+        "pts": 39.0,
+        "years": [
+          2026,
+          2026
+        ]
+      },
       {
         "pid": 4362081,
         "name": "Cameron Dicker",
@@ -4680,7 +4716,7 @@
       {
         "pid": 4249087,
         "name": "Matt Gay",
-        "pts": 8.0,
+        "pts": 25.0,
         "years": [
           2026,
           2026
@@ -4694,13 +4730,49 @@
           2026,
           2026
         ]
+      },
+      {
+        "pid": 2473037,
+        "name": "Jason Myers",
+        "pts": 2.0,
+        "years": [
+          2026,
+          2026
+        ]
       }
     ],
     "DST": [
       {
         "pid": -16017,
         "name": "Patriots D/ST",
-        "pts": 42.0,
+        "pts": 46.0,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": -16015,
+        "name": "Dolphins D/ST",
+        "pts": 13.0,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": -16024,
+        "name": "Chargers D/ST",
+        "pts": 6.0,
+        "years": [
+          2026,
+          2026
+        ]
+      },
+      {
+        "pid": -16008,
+        "name": "Lions D/ST",
+        "pts": 4.0,
         "years": [
           2026,
           2026

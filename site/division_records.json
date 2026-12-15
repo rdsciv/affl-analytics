@@ -1,12 +1,12 @@
 {
   "throughYear": 2026,
-  "note": "BYEs count seeds 1–2 in six-team playoffs. The 2026 Fat Cats and Feelers seeds are clinched; Week 14 is still in progress.",
+  "note": "BYEs count seeds 1–2 in six-team playoffs. The 2026 regular season is complete through Week 14; Fat Cats and Feelers earned the first-round byes.",
   "franchises": [
     {
       "owner": "m13",
       "ownerName": "Alex Clausen",
       "divisionWins": 45,
-      "divisionLosses": 45,
+      "divisionLosses": 46,
       "divisionTies": 0,
       "playoffByes": 0,
       "byeYears": []
@@ -14,7 +14,7 @@
     {
       "owner": "m06",
       "ownerName": "Alex Renney",
-      "divisionWins": 45,
+      "divisionWins": 46,
       "divisionLosses": 45,
       "divisionTies": 0,
       "playoffByes": 4,
@@ -28,7 +28,7 @@
     {
       "owner": "m22",
       "ownerName": "Andy Pietromonaco",
-      "divisionWins": 3,
+      "divisionWins": 4,
       "divisionLosses": 4,
       "divisionTies": 0,
       "playoffByes": 0,
@@ -37,7 +37,7 @@
     {
       "owner": "m02",
       "ownerName": "Austin Williams",
-      "divisionWins": 54,
+      "divisionWins": 55,
       "divisionLosses": 44,
       "divisionTies": 0,
       "playoffByes": 1,
@@ -48,7 +48,7 @@
     {
       "owner": "m11",
       "ownerName": "Chris Zweifel",
-      "divisionWins": 43,
+      "divisionWins": 44,
       "divisionLosses": 55,
       "divisionTies": 0,
       "playoffByes": 0,
@@ -87,7 +87,7 @@
       "owner": "m07",
       "ownerName": "Jason Kafka",
       "divisionWins": 29,
-      "divisionLosses": 38,
+      "divisionLosses": 39,
       "divisionTies": 0,
       "playoffByes": 1,
       "byeYears": [
@@ -98,7 +98,7 @@
       "owner": "m05",
       "ownerName": "John Newton",
       "divisionWins": 34,
-      "divisionLosses": 27,
+      "divisionLosses": 28,
       "divisionTies": 0,
       "playoffByes": 2,
       "byeYears": [
@@ -110,7 +110,7 @@
       "owner": "m08",
       "ownerName": "Kevin Sliger",
       "divisionWins": 50,
-      "divisionLosses": 48,
+      "divisionLosses": 49,
       "divisionTies": 0,
       "playoffByes": 3,
       "byeYears": [
@@ -123,7 +123,7 @@
       "owner": "m15",
       "ownerName": "Levi Sanchez",
       "divisionWins": 50,
-      "divisionLosses": 45,
+      "divisionLosses": 46,
       "divisionTies": 0,
       "playoffByes": 3,
       "byeYears": [
@@ -136,7 +136,7 @@
       "owner": "m21",
       "ownerName": "Patrick O'Neill",
       "divisionWins": 14,
-      "divisionLosses": 9,
+      "divisionLosses": 10,
       "divisionTies": 0,
       "playoffByes": 0,
       "byeYears": []
@@ -144,7 +144,7 @@
     {
       "owner": "m18",
       "ownerName": "Ryan Childress",
-      "divisionWins": 53,
+      "divisionWins": 54,
       "divisionLosses": 45,
       "divisionTies": 0,
       "playoffByes": 3,
@@ -195,7 +195,7 @@
     {
       "owner": "m17",
       "ownerName": "Zack Blotz",
-      "divisionWins": 43,
+      "divisionWins": 44,
       "divisionLosses": 55,
       "divisionTies": 0,
       "playoffByes": 1,

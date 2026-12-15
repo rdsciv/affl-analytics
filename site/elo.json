@@ -7,7 +7,7 @@
   "kRegular": 20.0,
   "kPlayoffWinners": 32.0,
   "offseasonRegress": 0.75,
-  "ratedGames": 1152,
+  "ratedGames": 1194,
   "seasons": [
     2014,
     2015,
@@ -26,116 +26,130 @@
   "note": "Elo from verified AFFL matchups. 1500 = average. Winners-bracket playoff games use a higher K. Blowouts move ratings more. Each offseason pulls 25% toward 1500. Grouped by canonical owner (CONTRACTS).",
   "table": [
     {
-      "owner": "m05",
-      "name": "John Newton",
-      "active": true,
-      "rating": 1617.2,
-      "peak": 1712.2,
-      "peakAt": {
-        "season": 2025,
-        "week": 17
-      },
-      "low": 1423.1,
-      "games": 122,
-      "rank": 1
-    },
-    {
-      "owner": "m21",
-      "name": "Patrick O'Neill",
-      "active": true,
-      "rating": 1580.9,
-      "peak": 1636.2,
-      "peakAt": {
-        "season": 2025,
-        "week": 8
-      },
-      "low": 1468.1,
-      "games": 41,
-      "rank": 2
-    },
-    {
-      "owner": "m15",
-      "name": "Levi Sanchez",
-      "active": true,
-      "rating": 1571.8,
-      "peak": 1683.3,
-      "peakAt": {
-        "season": 2023,
-        "week": 17
-      },
-      "low": 1398.5,
-      "games": 198,
-      "rank": 3
-    },
-    {
       "owner": "m06",
       "name": "Alex Renney",
       "active": true,
-      "rating": 1565.2,
+      "rating": 1644.0,
       "peak": 1670.7,
       "peakAt": {
         "season": 2020,
         "week": 10
       },
       "low": 1407.8,
-      "games": 183,
-      "rank": 4
-    },
-    {
-      "owner": "m18",
-      "name": "Ryan Childress",
-      "active": true,
-      "rating": 1562.3,
-      "peak": 1633.5,
-      "peakAt": {
-        "season": 2022,
-        "week": 16
-      },
-      "low": 1360.5,
-      "games": 199,
-      "rank": 5
+      "games": 190,
+      "rank": 1
     },
     {
       "owner": "m02",
       "name": "Austin Williams",
       "active": true,
-      "rating": 1546.4,
+      "rating": 1609.7,
       "peak": 1640.8,
       "peakAt": {
         "season": 2022,
         "week": 14
       },
       "low": 1409.8,
-      "games": 200,
+      "games": 207,
+      "rank": 2
+    },
+    {
+      "owner": "m18",
+      "name": "Ryan Childress",
+      "active": true,
+      "rating": 1600.2,
+      "peak": 1633.5,
+      "peakAt": {
+        "season": 2022,
+        "week": 16
+      },
+      "low": 1360.5,
+      "games": 206,
+      "rank": 3
+    },
+    {
+      "owner": "m21",
+      "name": "Patrick O'Neill",
+      "active": true,
+      "rating": 1542.1,
+      "peak": 1636.2,
+      "peakAt": {
+        "season": 2025,
+        "week": 8
+      },
+      "low": 1468.1,
+      "games": 48,
+      "rank": 4
+    },
+    {
+      "owner": "m22",
+      "name": "Andy Pietromonaco",
+      "active": true,
+      "rating": 1536.4,
+      "peak": 1556.1,
+      "peakAt": {
+        "season": 2026,
+        "week": 8
+      },
+      "low": 1465.8,
+      "games": 14,
+      "rank": 5
+    },
+    {
+      "owner": "m05",
+      "name": "John Newton",
+      "active": true,
+      "rating": 1531.7,
+      "peak": 1712.2,
+      "peakAt": {
+        "season": 2025,
+        "week": 17
+      },
+      "low": 1423.1,
+      "games": 129,
       "rank": 6
+    },
+    {
+      "owner": "m17",
+      "name": "Zack Blotz",
+      "active": true,
+      "rating": 1514.6,
+      "peak": 1627.2,
+      "peakAt": {
+        "season": 2024,
+        "week": 17
+      },
+      "low": 1375.9,
+      "games": 207,
+      "rank": 7
+    },
+    {
+      "owner": "m15",
+      "name": "Levi Sanchez",
+      "active": true,
+      "rating": 1506.6,
+      "peak": 1683.3,
+      "peakAt": {
+        "season": 2023,
+        "week": 17
+      },
+      "low": 1398.5,
+      "games": 205,
+      "rank": 8
     },
     {
       "owner": "m08",
       "name": "Kevin Sliger",
       "active": true,
-      "rating": 1540.8,
+      "rating": 1503.7,
       "peak": 1676.8,
       "peakAt": {
         "season": 2016,
         "week": 15
       },
       "low": 1332.6,
-      "games": 198,
-      "rank": 7
-    },
-    {
-      "owner": "m22",
-      "name": "Andy Pietromonaco",
-      "active": true,
-      "rating": 1530.4,
-      "peak": 1530.4,
-      "peakAt": {
-        "season": 2026,
-        "week": 7
-      },
-      "low": 1465.8,
-      "games": 7,
-      "rank": 8
+      "games": 205,
+      "rank": 9
     },
     {
       "owner": "m09",
@@ -149,7 +163,7 @@
       },
       "low": 1499.8,
       "games": 15,
-      "rank": 9
+      "rank": 10
     },
     {
       "owner": "m16",
@@ -163,7 +177,7 @@
       },
       "low": 1421.8,
       "games": 15,
-      "rank": 10
+      "rank": 11
     },
     {
       "owner": "m10",
@@ -177,7 +191,7 @@
       },
       "low": 1439.2,
       "games": 64,
-      "rank": 11
+      "rank": 12
     },
     {
       "owner": "m04",
@@ -191,7 +205,7 @@
       },
       "low": 1344.6,
       "games": 62,
-      "rank": 12
+      "rank": 13
     },
     {
       "owner": "m12",
@@ -205,35 +219,7 @@
       },
       "low": 1385.0,
       "games": 108,
-      "rank": 13
-    },
-    {
-      "owner": "m17",
-      "name": "Zack Blotz",
-      "active": true,
-      "rating": 1469.4,
-      "peak": 1627.2,
-      "peakAt": {
-        "season": 2024,
-        "week": 17
-      },
-      "low": 1375.9,
-      "games": 200,
       "rank": 14
-    },
-    {
-      "owner": "m11",
-      "name": "Chris Zweifel",
-      "active": true,
-      "rating": 1463.3,
-      "peak": 1709.8,
-      "peakAt": {
-        "season": 2018,
-        "week": 16
-      },
-      "low": 1348.1,
-      "games": 201,
-      "rank": 15
     },
     {
       "owner": "m14",
@@ -247,6 +233,20 @@
       },
       "low": 1306.6,
       "games": 84,
+      "rank": 15
+    },
+    {
+      "owner": "m11",
+      "name": "Chris Zweifel",
+      "active": true,
+      "rating": 1415.6,
+      "peak": 1709.8,
+      "peakAt": {
+        "season": 2018,
+        "week": 16
+      },
+      "low": 1348.1,
+      "games": 208,
       "rank": 16
     },
     {
@@ -267,28 +267,28 @@
       "owner": "m13",
       "name": "Alex Clausen",
       "active": true,
-      "rating": 1404.9,
+      "rating": 1401.8,
       "peak": 1670.8,
       "peakAt": {
         "season": 2021,
         "week": 17
       },
-      "low": 1397.3,
-      "games": 186,
+      "low": 1379.6,
+      "games": 193,
       "rank": 18
     },
     {
       "owner": "m07",
       "name": "Jason Kafka",
       "active": true,
-      "rating": 1354.5,
+      "rating": 1400.6,
       "peak": 1628.5,
       "peakAt": {
         "season": 2021,
         "week": 16
       },
       "low": 1332.5,
-      "games": 136,
+      "games": 143,
       "rank": 19
     }
   ],
@@ -344,7 +344,7 @@
       },
       {
         "season": 2026,
-        "elo": 1463.3
+        "elo": 1415.6
       }
     ],
     "m08": [
@@ -398,7 +398,7 @@
       },
       {
         "season": 2026,
-        "elo": 1540.8
+        "elo": 1503.7
       }
     ],
     "m09": [
@@ -458,7 +458,7 @@
       },
       {
         "season": 2026,
-        "elo": 1546.4
+        "elo": 1609.7
       }
     ],
     "m16": [
@@ -548,7 +548,7 @@
       },
       {
         "season": 2026,
-        "elo": 1562.3
+        "elo": 1600.2
       }
     ],
     "m13": [
@@ -598,7 +598,7 @@
       },
       {
         "season": 2026,
-        "elo": 1404.9
+        "elo": 1401.8
       }
     ],
     "m15": [
@@ -652,7 +652,7 @@
       },
       {
         "season": 2026,
-        "elo": 1571.8
+        "elo": 1506.6
       }
     ],
     "m17": [
@@ -706,7 +706,7 @@
       },
       {
         "season": 2026,
-        "elo": 1469.4
+        "elo": 1514.6
       }
     ],
     "m06": [
@@ -756,7 +756,7 @@
       },
       {
         "season": 2026,
-        "elo": 1565.2
+        "elo": 1644.0
       }
     ],
     "m04": [
@@ -812,7 +812,7 @@
       },
       {
         "season": 2026,
-        "elo": 1354.5
+        "elo": 1400.6
       }
     ],
     "m10": [
@@ -864,7 +864,7 @@
       },
       {
         "season": 2026,
-        "elo": 1617.2
+        "elo": 1531.7
       }
     ],
     "m14": [
@@ -922,13 +922,13 @@
       },
       {
         "season": 2026,
-        "elo": 1580.9
+        "elo": 1542.1
       }
     ],
     "m22": [
       {
         "season": 2026,
-        "elo": 1530.4
+        "elo": 1536.4
       }
     ]
   }

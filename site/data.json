@@ -8586,7 +8586,14 @@
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
       ],
       "playoffTeams": 6,
       "teams": [
@@ -8599,19 +8606,19 @@
             "m11"
           ],
           "logo": "logos/f646d3458763.jpg",
-          "wins": 3,
-          "losses": 4,
+          "wins": 4,
+          "losses": 10,
           "ties": 0,
-          "pf": 681.68,
-          "pa": 669.48,
-          "playoffSeed": 9,
+          "pf": 1303.84,
+          "pa": 1313.96,
+          "playoffSeed": 10,
           "finalRank": null,
-          "allplayW": 44,
-          "allplayL": 33,
-          "expWins": 4.0,
-          "regWins": 3,
-          "luck": -1.0,
-          "avgPts": 97.38,
+          "allplayW": 72,
+          "allplayL": 82,
+          "expWins": 6.55,
+          "regWins": 4,
+          "luck": -2.55,
+          "avgPts": 93.13,
           "weekly": [
             87.16,
             113.12,
@@ -8619,7 +8626,14 @@
             88.32,
             123.5,
             78.8,
-            87.12
+            87.12,
+            57.12,
+            84.76,
+            106.06,
+            103.06,
+            92.6,
+            63.8,
+            114.76
           ],
           "cumWins": [
             0,
@@ -8628,7 +8642,14 @@
             2,
             3,
             3,
-            3
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
           ]
         },
         {
@@ -8640,19 +8661,19 @@
             "m06"
           ],
           "logo": "logos/06042c09ba0f.png",
-          "wins": 5,
-          "losses": 2,
+          "wins": 11,
+          "losses": 3,
           "ties": 0,
-          "pf": 657.36,
-          "pa": 634.24,
-          "playoffSeed": 3,
+          "pf": 1421.14,
+          "pa": 1260.2,
+          "playoffSeed": 1,
           "finalRank": null,
-          "allplayW": 44,
-          "allplayL": 33,
-          "expWins": 4.0,
-          "regWins": 5,
-          "luck": 1.0,
-          "avgPts": 93.91,
+          "allplayW": 99,
+          "allplayL": 55,
+          "expWins": 9.0,
+          "regWins": 11,
+          "luck": 2.0,
+          "avgPts": 101.51,
           "weekly": [
             67.2,
             113.56,
@@ -8660,7 +8681,14 @@
             94.3,
             100.64,
             107.42,
-            79.74
+            79.74,
+            87.2,
+            135.7,
+            106.4,
+            108.92,
+            87.82,
+            112.06,
+            125.68
           ],
           "cumWins": [
             0,
@@ -8669,7 +8697,14 @@
             2,
             3,
             4,
-            5
+            5,
+            6,
+            7,
+            8,
+            9,
+            9,
+            10,
+            11
           ]
         },
         {
@@ -8682,19 +8717,19 @@
             "m08"
           ],
           "logo": "logos/bca2e02e50d7.png",
-          "wins": 3,
-          "losses": 4,
+          "wins": 6,
+          "losses": 8,
           "ties": 0,
-          "pf": 547.72,
-          "pa": 707.58,
-          "playoffSeed": 10,
+          "pf": 1136.84,
+          "pa": 1294.7,
+          "playoffSeed": 9,
           "finalRank": null,
-          "allplayW": 19,
-          "allplayL": 58,
-          "expWins": 1.73,
-          "regWins": 3,
-          "luck": 1.27,
-          "avgPts": 78.25,
+          "allplayW": 47,
+          "allplayL": 107,
+          "expWins": 4.27,
+          "regWins": 6,
+          "luck": 1.73,
+          "avgPts": 81.2,
           "weekly": [
             100.02,
             87.42,
@@ -8702,7 +8737,14 @@
             73.64,
             69.04,
             77.02,
-            71.12
+            71.12,
+            93.6,
+            84.62,
+            68.58,
+            63.08,
+            100.3,
+            93.28,
+            85.66
           ],
           "cumWins": [
             1,
@@ -8711,7 +8753,14 @@
             1,
             1,
             2,
-            3
+            3,
+            4,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6
           ]
         },
         {
@@ -8723,19 +8772,19 @@
             "m05"
           ],
           "logo": "logos/4fd947dd128a.jpg",
-          "wins": 4,
-          "losses": 3,
+          "wins": 6,
+          "losses": 8,
           "ties": 0,
-          "pf": 634.98,
-          "pa": 563.24,
-          "playoffSeed": 7,
+          "pf": 1246.8,
+          "pa": 1234.16,
+          "playoffSeed": 8,
           "finalRank": null,
-          "allplayW": 36,
-          "allplayL": 41,
-          "expWins": 3.27,
-          "regWins": 4,
-          "luck": 0.73,
-          "avgPts": 90.71,
+          "allplayW": 62,
+          "allplayL": 92,
+          "expWins": 5.64,
+          "regWins": 6,
+          "luck": 0.36,
+          "avgPts": 89.06,
           "weekly": [
             114.26,
             95.8,
@@ -8743,7 +8792,14 @@
             135.58,
             67.58,
             66.22,
-            87.5
+            87.5,
+            67.2,
+            76.1,
+            112.02,
+            96.8,
+            113.04,
+            77.92,
+            68.74
           ],
           "cumWins": [
             1,
@@ -8752,7 +8808,14 @@
             3,
             3,
             3,
-            4
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            6,
+            6
           ]
         },
         {
@@ -8764,19 +8827,19 @@
             "m02"
           ],
           "logo": "logos/cucks.png",
-          "wins": 4,
-          "losses": 3,
+          "wins": 9,
+          "losses": 5,
           "ties": 0,
-          "pf": 752.5,
-          "pa": 615.12,
-          "playoffSeed": 4,
+          "pf": 1535.5,
+          "pa": 1301.2,
+          "playoffSeed": 3,
           "finalRank": null,
-          "allplayW": 48,
-          "allplayL": 29,
-          "expWins": 4.36,
-          "regWins": 4,
-          "luck": -0.36,
-          "avgPts": 107.5,
+          "allplayW": 108,
+          "allplayL": 46,
+          "expWins": 9.82,
+          "regWins": 9,
+          "luck": -0.82,
+          "avgPts": 109.68,
           "weekly": [
             93.14,
             102.04,
@@ -8784,7 +8847,14 @@
             74.04,
             169.94,
             97.7,
-            82.92
+            82.92,
+            105.48,
+            83.66,
+            129.76,
+            117.36,
+            136.74,
+            100.22,
+            109.78
           ],
           "cumWins": [
             0,
@@ -8793,7 +8863,14 @@
             2,
             3,
             4,
-            4
+            4,
+            4,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
           ]
         },
         {
@@ -8805,19 +8882,19 @@
             "m18"
           ],
           "logo": "logos/d9388077ba8f.jpg",
-          "wins": 4,
-          "losses": 3,
+          "wins": 9,
+          "losses": 5,
           "ties": 0,
-          "pf": 708.76,
-          "pa": 681.42,
+          "pf": 1355.4,
+          "pa": 1232.14,
           "playoffSeed": 2,
           "finalRank": null,
-          "allplayW": 51,
-          "allplayL": 26,
-          "expWins": 4.64,
-          "regWins": 4,
-          "luck": -0.64,
-          "avgPts": 101.25,
+          "allplayW": 92,
+          "allplayL": 62,
+          "expWins": 8.36,
+          "regWins": 9,
+          "luck": 0.64,
+          "avgPts": 96.81,
           "weekly": [
             127.6,
             69.6,
@@ -8825,7 +8902,14 @@
             114.78,
             86.72,
             107.18,
-            110.92
+            110.92,
+            113.88,
+            85.4,
+            76.82,
+            82.56,
+            117.02,
+            69.52,
+            101.44
           ],
           "cumWins": [
             1,
@@ -8834,7 +8918,14 @@
             3,
             3,
             3,
-            4
+            4,
+            5,
+            5,
+            6,
+            7,
+            8,
+            8,
+            9
           ]
         },
         {
@@ -8846,19 +8937,19 @@
             "m15"
           ],
           "logo": "logos/5ed986bfece0.png",
-          "wins": 4,
-          "losses": 3,
+          "wins": 7,
+          "losses": 7,
           "ties": 0,
-          "pf": 632.84,
-          "pa": 538.56,
-          "playoffSeed": 8,
+          "pf": 1287.28,
+          "pa": 1277.42,
+          "playoffSeed": 7,
           "finalRank": null,
-          "allplayW": 37,
-          "allplayL": 40,
-          "expWins": 3.36,
-          "regWins": 4,
-          "luck": 0.64,
-          "avgPts": 90.41,
+          "allplayW": 75,
+          "allplayL": 79,
+          "expWins": 6.82,
+          "regWins": 7,
+          "luck": 0.18,
+          "avgPts": 91.95,
           "weekly": [
             116.66,
             67.78,
@@ -8866,7 +8957,14 @@
             124.8,
             103.22,
             88.28,
-            57.36
+            57.36,
+            88.06,
+            92.58,
+            118.82,
+            112.86,
+            97.46,
+            69.2,
+            75.46
           ],
           "cumWins": [
             1,
@@ -8875,7 +8973,14 @@
             2,
             3,
             4,
-            4
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            7
           ]
         },
         {
@@ -8887,19 +8992,19 @@
             "m17"
           ],
           "logo": "logos/tijuana.svg",
-          "wins": 4,
-          "losses": 3,
+          "wins": 8,
+          "losses": 6,
           "ties": 0,
-          "pf": 644.24,
-          "pa": 619.9,
+          "pf": 1308.04,
+          "pa": 1257.6,
           "playoffSeed": 6,
           "finalRank": null,
-          "allplayW": 34,
-          "allplayL": 43,
-          "expWins": 3.09,
-          "regWins": 4,
-          "luck": 0.91,
-          "avgPts": 92.03,
+          "allplayW": 77,
+          "allplayL": 77,
+          "expWins": 7.0,
+          "regWins": 8,
+          "luck": 1.0,
+          "avgPts": 93.43,
           "weekly": [
             96.62,
             64.56,
@@ -8907,7 +9012,14 @@
             135.06,
             107.3,
             85.84,
-            63.52
+            63.52,
+            81.66,
+            103.48,
+            77.3,
+            67.2,
+            116.92,
+            97.7,
+            119.54
           ],
           "cumWins": [
             1,
@@ -8916,7 +9028,14 @@
             3,
             3,
             4,
-            4
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            7,
+            8
           ]
         },
         {
@@ -8928,19 +9047,19 @@
             "m21"
           ],
           "logo": "logos/2e427c7e3ab0.png",
-          "wins": 6,
-          "losses": 1,
+          "wins": 9,
+          "losses": 5,
           "ties": 0,
-          "pf": 619.1,
-          "pa": 574.98,
-          "playoffSeed": 1,
+          "pf": 1342.54,
+          "pa": 1296.24,
+          "playoffSeed": 4,
           "finalRank": null,
-          "allplayW": 41,
-          "allplayL": 36,
-          "expWins": 3.73,
-          "regWins": 6,
-          "luck": 2.27,
-          "avgPts": 88.44,
+          "allplayW": 91,
+          "allplayL": 63,
+          "expWins": 8.27,
+          "regWins": 9,
+          "luck": 0.73,
+          "avgPts": 95.9,
           "weekly": [
             106.06,
             80.28,
@@ -8948,7 +9067,14 @@
             87.52,
             104.6,
             41.08,
-            91.28
+            91.28,
+            96.48,
+            124.74,
+            131.16,
+            98.1,
+            97.54,
+            97.24,
+            78.18
           ],
           "cumWins": [
             1,
@@ -8957,7 +9083,14 @@
             4,
             5,
             5,
-            6
+            6,
+            6,
+            7,
+            8,
+            9,
+            9,
+            9,
+            9
           ]
         },
         {
@@ -8969,19 +9102,19 @@
             "m13"
           ],
           "logo": "logos/3f384b75a09a.png",
-          "wins": 1,
-          "losses": 6,
+          "wins": 3,
+          "losses": 11,
           "ties": 0,
-          "pf": 543.98,
-          "pa": 726.08,
-          "playoffSeed": 11,
+          "pf": 1067.96,
+          "pa": 1375.08,
+          "playoffSeed": 12,
           "finalRank": null,
-          "allplayW": 26,
-          "allplayL": 51,
-          "expWins": 2.36,
-          "regWins": 1,
-          "luck": -1.36,
-          "avgPts": 77.71,
+          "allplayW": 52,
+          "allplayL": 102,
+          "expWins": 4.73,
+          "regWins": 3,
+          "luck": -1.73,
+          "avgPts": 76.28,
           "weekly": [
             104.2,
             88.28,
@@ -8989,7 +9122,14 @@
             49.92,
             72.26,
             61.06,
-            71.68
+            71.68,
+            82.26,
+            94.56,
+            65.84,
+            49.96,
+            31.34,
+            110.98,
+            89.04
           ],
           "cumWins": [
             0,
@@ -8998,7 +9138,14 @@
             1,
             1,
             1,
-            1
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
           ]
         },
         {
@@ -9010,19 +9157,19 @@
             "m22"
           ],
           "logo": "",
-          "wins": 4,
-          "losses": 3,
+          "wins": 8,
+          "losses": 6,
           "ties": 0,
-          "pf": 683.62,
-          "pa": 697.6,
+          "pf": 1315.4,
+          "pa": 1330.8,
           "playoffSeed": 5,
           "finalRank": null,
-          "allplayW": 51,
-          "allplayL": 26,
-          "expWins": 4.64,
-          "regWins": 4,
-          "luck": -0.64,
-          "avgPts": 97.66,
+          "allplayW": 84,
+          "allplayL": 70,
+          "expWins": 7.64,
+          "regWins": 8,
+          "luck": 0.36,
+          "avgPts": 93.96,
           "weekly": [
             96.3,
             108.76,
@@ -9030,7 +9177,14 @@
             91.38,
             107.42,
             80.14,
-            93.58
+            93.58,
+            113.1,
+            65.98,
+            124.08,
+            71.74,
+            85.32,
+            70.16,
+            101.4
           ],
           "cumWins": [
             0,
@@ -9039,7 +9193,14 @@
             1,
             2,
             3,
-            4
+            4,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            8
           ]
         },
         {
@@ -9051,19 +9212,19 @@
             "m07"
           ],
           "logo": "logos/1f345cc38124.jpg",
-          "wins": 0,
-          "losses": 7,
+          "wins": 4,
+          "losses": 10,
           "ties": 0,
-          "pf": 594.04,
-          "pa": 672.62,
-          "playoffSeed": 12,
+          "pf": 1225.68,
+          "pa": 1372.92,
+          "playoffSeed": 11,
           "finalRank": null,
-          "allplayW": 31,
-          "allplayL": 46,
-          "expWins": 2.82,
-          "regWins": 0,
-          "luck": -2.82,
-          "avgPts": 84.86,
+          "allplayW": 65,
+          "allplayL": 89,
+          "expWins": 5.91,
+          "regWins": 4,
+          "luck": -1.91,
+          "avgPts": 87.55,
           "weekly": [
             98.06,
             65.62,
@@ -9071,7 +9232,14 @@
             78.34,
             89.02,
             79.2,
-            103.52
+            103.52,
+            83.48,
+            86.26,
+            99.12,
+            104.64,
+            115.4,
+            69.56,
+            73.18
           ],
           "cumWins": [
             0,
@@ -9080,7 +9248,14 @@
             0,
             0,
             0,
-            0
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4
           ]
         }
       ],
@@ -9092,9 +9267,9 @@
         "week": 5
       },
       "worstWeek": {
-        "pts": 41.08,
-        "teamId": 10,
-        "week": 6
+        "pts": 31.34,
+        "teamId": 11,
+        "week": 12
       },
       "closest": {
         "margin": 0.24,
@@ -9103,12 +9278,12 @@
         "week": 6
       },
       "blowout": {
-        "margin": 85.66,
-        "winnerId": 4,
+        "margin": 85.68,
+        "winnerId": 7,
         "loserId": 11,
-        "week": 4
+        "week": 12
       },
-      "totalPts": 7700.8,
+      "totalPts": 15546.4,
       "wkAvg": [
         100.61,
         88.07,
@@ -9116,7 +9291,14 @@
         95.64,
         100.1,
         80.83,
-        83.36
+        83.36,
+        89.13,
+        93.15,
+        101.33,
+        89.69,
+        99.29,
+        85.97,
+        95.24
       ],
       "wkMax": [
         127.6,
@@ -9125,7 +9307,14 @@
         135.58,
         169.94,
         107.42,
-        110.92
+        110.92,
+        113.88,
+        135.7,
+        131.16,
+        117.36,
+        136.74,
+        112.06,
+        125.68
       ],
       "wkMin": [
         67.2,
@@ -9134,11 +9323,18 @@
         49.92,
         67.58,
         41.08,
-        57.36
+        57.36,
+        57.12,
+        65.98,
+        65.84,
+        49.96,
+        31.34,
+        63.8,
+        68.74
       ],
       "status": "in_progress",
-      "completedThroughWeek": 7,
-      "updatedAt": "2026-10-30T00:12:00.522231+00:00"
+      "completedThroughWeek": 14,
+      "updatedAt": "2026-12-15T21:14:40.649556+00:00"
     }
   },
   "franchises": [
@@ -9146,11 +9342,11 @@
       "owner": "m11",
       "ownerName": "Chris Zweifel",
       "seasons": 13,
-      "wins": 75,
-      "losses": 93,
+      "wins": 76,
+      "losses": 99,
       "ties": 0,
-      "pf": 15181.7,
-      "pa": 15467.9,
+      "pf": 15803.9,
+      "pa": 16112.4,
       "titles": 3,
       "runnerUps": 1,
       "playoffs": 4,
@@ -9184,21 +9380,67 @@
         "2023": 1302.44,
         "2024": 1217.16,
         "2025": 1200.78,
-        "2026": 681.68
+        "2026": 1303.84
       },
-      "winPct": 0.4464,
+      "winPct": 0.4343,
       "currentName": "Squaw Valley Skinners",
+      "active": true
+    },
+    {
+      "owner": "m06",
+      "ownerName": "Alex Renney",
+      "seasons": 12,
+      "wins": 91,
+      "losses": 71,
+      "ties": 0,
+      "pf": 15248.7,
+      "pa": 14846.9,
+      "titles": 1,
+      "runnerUps": 2,
+      "playoffs": 7,
+      "lastSacko": null,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "bestFinish": 1,
+      "pfBySeason": {
+        "2015": 1307.0,
+        "2016": 1304.0,
+        "2017": 980.0,
+        "2018": 1365.0,
+        "2019": 1205.34,
+        "2020": 1195.14,
+        "2021": 1199.54,
+        "2022": 1354.08,
+        "2023": 1172.1,
+        "2024": 1434.76,
+        "2025": 1310.58,
+        "2026": 1421.14
+      },
+      "winPct": 0.5617,
+      "currentName": "Fairview Fat Cats",
       "active": true
     },
     {
       "owner": "m15",
       "ownerName": "Levi Sanchez",
       "seasons": 13,
-      "wins": 95,
-      "losses": 73,
+      "wins": 98,
+      "losses": 77,
       "ties": 0,
-      "pf": 15663.4,
-      "pa": 15187.4,
+      "pf": 16317.9,
+      "pa": 15926.2,
       "titles": 1,
       "runnerUps": 0,
       "playoffs": 7,
@@ -9232,105 +9474,21 @@
         "2023": 1405.8,
         "2024": 1296.26,
         "2025": 1329.84,
-        "2026": 632.84
+        "2026": 1287.28
       },
-      "winPct": 0.5655,
+      "winPct": 0.56,
       "currentName": "Westeros Warlords",
-      "active": true
-    },
-    {
-      "owner": "m06",
-      "ownerName": "Alex Renney",
-      "seasons": 12,
-      "wins": 85,
-      "losses": 70,
-      "ties": 0,
-      "pf": 14484.9,
-      "pa": 14221.0,
-      "titles": 1,
-      "runnerUps": 2,
-      "playoffs": 7,
-      "lastSacko": null,
-      "years": [
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "bestFinish": 1,
-      "pfBySeason": {
-        "2015": 1307.0,
-        "2016": 1304.0,
-        "2017": 980.0,
-        "2018": 1365.0,
-        "2019": 1205.34,
-        "2020": 1195.14,
-        "2021": 1199.54,
-        "2022": 1354.08,
-        "2023": 1172.1,
-        "2024": 1434.76,
-        "2025": 1310.58,
-        "2026": 657.36
-      },
-      "winPct": 0.5484,
-      "currentName": "Fairview Fat Cats",
-      "active": true
-    },
-    {
-      "owner": "m05",
-      "ownerName": "John Newton",
-      "seasons": 8,
-      "wins": 56,
-      "losses": 47,
-      "ties": 0,
-      "pf": 9826.6,
-      "pa": 9338.5,
-      "titles": 1,
-      "runnerUps": 1,
-      "playoffs": 3,
-      "lastSacko": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "bestFinish": 1,
-      "pfBySeason": {
-        "2019": 1134.88,
-        "2020": 1192.16,
-        "2021": 1247.46,
-        "2022": 1357.34,
-        "2023": 1399.72,
-        "2024": 1317.08,
-        "2025": 1543.02,
-        "2026": 634.98
-      },
-      "winPct": 0.5437,
-      "currentName": "San Diego Shadowcöcks",
       "active": true
     },
     {
       "owner": "m18",
       "ownerName": "Ryan Childress",
       "seasons": 13,
-      "wins": 90,
-      "losses": 78,
+      "wins": 95,
+      "losses": 80,
       "ties": 0,
-      "pf": 16303.4,
-      "pa": 15488.6,
+      "pf": 16950.0,
+      "pa": 16039.3,
       "titles": 1,
       "runnerUps": 2,
       "playoffs": 8,
@@ -9364,9 +9522,9 @@
         "2023": 1294.06,
         "2024": 1230.62,
         "2025": 1407.48,
-        "2026": 708.76
+        "2026": 1355.4
       },
-      "winPct": 0.5357,
+      "winPct": 0.5429,
       "currentName": "Grand Teeton Feelers",
       "active": true
     },
@@ -9407,14 +9565,52 @@
       "active": false
     },
     {
+      "owner": "m05",
+      "ownerName": "John Newton",
+      "seasons": 8,
+      "wins": 58,
+      "losses": 52,
+      "ties": 0,
+      "pf": 10438.5,
+      "pa": 10009.4,
+      "titles": 1,
+      "runnerUps": 1,
+      "playoffs": 3,
+      "lastSacko": null,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "bestFinish": 1,
+      "pfBySeason": {
+        "2019": 1134.88,
+        "2020": 1192.16,
+        "2021": 1247.46,
+        "2022": 1357.34,
+        "2023": 1399.72,
+        "2024": 1317.08,
+        "2025": 1543.02,
+        "2026": 1246.8
+      },
+      "winPct": 0.5273,
+      "currentName": "San Diego Shadowcöcks",
+      "active": true
+    },
+    {
       "owner": "m08",
       "ownerName": "Kevin Sliger",
       "seasons": 13,
-      "wins": 86,
-      "losses": 82,
+      "wins": 89,
+      "losses": 86,
       "ties": 0,
-      "pf": 15369.8,
-      "pa": 15401.2,
+      "pf": 15958.9,
+      "pa": 15988.4,
       "titles": 1,
       "runnerUps": 3,
       "playoffs": 6,
@@ -9448,9 +9644,9 @@
         "2023": 1280.68,
         "2024": 1362.48,
         "2025": 1370.88,
-        "2026": 547.72
+        "2026": 1136.84
       },
-      "winPct": 0.5119,
+      "winPct": 0.5086,
       "currentName": "Goleta Gringos",
       "active": true
     },
@@ -9458,11 +9654,11 @@
       "owner": "m13",
       "ownerName": "Alex Clausen",
       "seasons": 12,
-      "wins": 73,
-      "losses": 82,
+      "wins": 75,
+      "losses": 87,
       "ties": 0,
-      "pf": 13869.4,
-      "pa": 14637.6,
+      "pf": 14393.4,
+      "pa": 15286.6,
       "titles": 1,
       "runnerUps": 1,
       "playoffs": 4,
@@ -9494,9 +9690,9 @@
         "2023": 1294.66,
         "2024": 1270.06,
         "2025": 1333.36,
-        "2026": 543.98
+        "2026": 1067.96
       },
-      "winPct": 0.471,
+      "winPct": 0.463,
       "currentName": "Honolulu Horndogs",
       "active": true
     },
@@ -9504,11 +9700,11 @@
       "owner": "m17",
       "ownerName": "Zack Blotz",
       "seasons": 13,
-      "wins": 74,
-      "losses": 94,
+      "wins": 78,
+      "losses": 97,
       "ties": 0,
-      "pf": 15056.5,
-      "pa": 15567.9,
+      "pf": 15720.3,
+      "pa": 16205.6,
       "titles": 1,
       "runnerUps": 0,
       "playoffs": 3,
@@ -9542,9 +9738,9 @@
         "2023": 1274.86,
         "2024": 1479.3,
         "2025": 1227.72,
-        "2026": 644.24
+        "2026": 1308.04
       },
-      "winPct": 0.4405,
+      "winPct": 0.4457,
       "currentName": "Tijuana Sanchitos",
       "active": true
     },
@@ -9552,11 +9748,11 @@
       "owner": "m07",
       "ownerName": "Jason Kafka",
       "seasons": 9,
-      "wins": 48,
-      "losses": 66,
+      "wins": 52,
+      "losses": 69,
       "ties": 0,
-      "pf": 10086.3,
-      "pa": 10835.3,
+      "pf": 10718.0,
+      "pa": 11535.6,
       "titles": 1,
       "runnerUps": 2,
       "playoffs": 3,
@@ -9582,9 +9778,9 @@
         "2021": 1348.88,
         "2022": 1240.06,
         "2023": 1142.46,
-        "2026": 594.04
+        "2026": 1225.68
       },
-      "winPct": 0.4211,
+      "winPct": 0.4298,
       "currentName": "Chula Vista Chupacabras 2.0",
       "active": true
     },
@@ -9616,11 +9812,11 @@
       "owner": "m21",
       "ownerName": "Patrick O'Neill",
       "seasons": 3,
-      "wins": 22,
-      "losses": 13,
+      "wins": 25,
+      "losses": 17,
       "ties": 0,
-      "pf": 3426.8,
-      "pa": 3226.7,
+      "pf": 4150.2,
+      "pa": 3948.0,
       "titles": 0,
       "runnerUps": 0,
       "playoffs": 2,
@@ -9634,9 +9830,9 @@
       "pfBySeason": {
         "2024": 1374.0,
         "2025": 1433.7,
-        "2026": 619.1
+        "2026": 1342.54
       },
-      "winPct": 0.6286,
+      "winPct": 0.5952,
       "currentName": "Patagonia Pipers",
       "active": true
     },
@@ -9644,11 +9840,11 @@
       "owner": "m22",
       "ownerName": "Andy Pietromonaco",
       "seasons": 1,
-      "wins": 4,
-      "losses": 3,
+      "wins": 8,
+      "losses": 6,
       "ties": 0,
-      "pf": 683.6,
-      "pa": 697.6,
+      "pf": 1315.4,
+      "pa": 1330.8,
       "titles": 0,
       "runnerUps": 0,
       "playoffs": 0,
@@ -9658,51 +9854,21 @@
       ],
       "bestFinish": 99,
       "pfBySeason": {
-        "2026": 683.62
+        "2026": 1315.4
       },
       "winPct": 0.5714,
       "currentName": "Central Oregon Gabagooners",
       "active": true
     },
     {
-      "owner": "m10",
-      "ownerName": "Tanner Dunn",
-      "seasons": 4,
-      "wins": 28,
-      "losses": 24,
-      "ties": 0,
-      "pf": 5168.2,
-      "pa": 4744.6,
-      "titles": 0,
-      "runnerUps": 0,
-      "playoffs": 4,
-      "lastSacko": null,
-      "years": [
-        2017,
-        2018,
-        2019,
-        2020
-      ],
-      "bestFinish": 3,
-      "pfBySeason": {
-        "2017": 1102.0,
-        "2018": 1248.0,
-        "2019": 1392.98,
-        "2020": 1425.26
-      },
-      "winPct": 0.5385,
-      "currentName": "Winston-Salem Wake Snakes",
-      "active": false
-    },
-    {
       "owner": "m02",
       "ownerName": "Austin Williams",
       "seasons": 13,
-      "wins": 90,
-      "losses": 78,
+      "wins": 95,
+      "losses": 80,
       "ties": 0,
-      "pf": 15914.2,
-      "pa": 15295.0,
+      "pf": 16697.2,
+      "pa": 15981.0,
       "titles": 0,
       "runnerUps": 0,
       "playoffs": 5,
@@ -9736,11 +9902,41 @@
         "2023": 1267.5,
         "2024": 1210.1,
         "2025": 1282.2,
-        "2026": 752.5
+        "2026": 1535.5
       },
-      "winPct": 0.5357,
+      "winPct": 0.5429,
       "currentName": "DC Mighty Cucks",
       "active": true
+    },
+    {
+      "owner": "m10",
+      "ownerName": "Tanner Dunn",
+      "seasons": 4,
+      "wins": 28,
+      "losses": 24,
+      "ties": 0,
+      "pf": 5168.2,
+      "pa": 4744.6,
+      "titles": 0,
+      "runnerUps": 0,
+      "playoffs": 4,
+      "lastSacko": null,
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "bestFinish": 3,
+      "pfBySeason": {
+        "2017": 1102.0,
+        "2018": 1248.0,
+        "2019": 1392.98,
+        "2020": 1425.26
+      },
+      "winPct": 0.5385,
+      "currentName": "Winston-Salem Wake Snakes",
+      "active": false
     },
     {
       "owner": "m19",
@@ -9865,7 +10061,7 @@
     {
       "a": "m08",
       "b": "m11",
-      "aW": 10,
+      "aW": 11,
       "bW": 4
     },
     {
@@ -9878,7 +10074,7 @@
       "a": "m13",
       "b": "m18",
       "aW": 9,
-      "bW": 15
+      "bW": 16
     },
     {
       "a": "m12",
@@ -9889,7 +10085,7 @@
     {
       "a": "m15",
       "b": "m17",
-      "aW": 11,
+      "aW": 12,
       "bW": 8
     },
     {
@@ -9938,7 +10134,7 @@
       "a": "m17",
       "b": "m18",
       "aW": 4,
-      "bW": 12
+      "bW": 13
     },
     {
       "a": "m02",
@@ -9961,7 +10157,7 @@
     {
       "a": "m13",
       "b": "m15",
-      "aW": 12,
+      "aW": 13,
       "bW": 9
     },
     {
@@ -9974,13 +10170,13 @@
       "a": "m08",
       "b": "m18",
       "aW": 12,
-      "bW": 9
+      "bW": 10
     },
     {
       "a": "m02",
       "b": "m13",
       "aW": 7,
-      "bW": 7
+      "bW": 8
     },
     {
       "a": "m11",
@@ -10004,7 +10200,7 @@
       "a": "m15",
       "b": "m18",
       "aW": 9,
-      "bW": 12
+      "bW": 13
     },
     {
       "a": "m08",
@@ -10051,14 +10247,14 @@
     {
       "a": "m02",
       "b": "m15",
-      "aW": 7,
+      "aW": 8,
       "bW": 6
     },
     {
       "a": "m11",
       "b": "m17",
       "aW": 10,
-      "bW": 6
+      "bW": 7
     },
     {
       "a": "m09",
@@ -10076,13 +10272,13 @@
       "a": "m02",
       "b": "m18",
       "aW": 7,
-      "bW": 7
+      "bW": 8
     },
     {
       "a": "m11",
       "b": "m15",
       "aW": 8,
-      "bW": 13
+      "bW": 14
     },
     {
       "a": "m09",
@@ -10099,7 +10295,7 @@
     {
       "a": "m02",
       "b": "m08",
-      "aW": 6,
+      "aW": 7,
       "bW": 15
     },
     {
@@ -10117,7 +10313,7 @@
     {
       "a": "m08",
       "b": "m13",
-      "aW": 6,
+      "aW": 7,
       "bW": 8
     },
     {
@@ -10177,7 +10373,7 @@
     {
       "a": "m06",
       "b": "m11",
-      "aW": 9,
+      "aW": 10,
       "bW": 8
     },
     {
@@ -10189,7 +10385,7 @@
     {
       "a": "m06",
       "b": "m08",
-      "aW": 11,
+      "aW": 12,
       "bW": 8
     },
     {
@@ -10214,7 +10410,7 @@
       "a": "m06",
       "b": "m17",
       "aW": 12,
-      "bW": 5
+      "bW": 6
     },
     {
       "a": "m04",
@@ -10238,30 +10434,30 @@
       "a": "m07",
       "b": "m17",
       "aW": 4,
-      "bW": 11
+      "bW": 12
     },
     {
       "a": "m07",
       "b": "m08",
-      "aW": 8,
+      "aW": 9,
       "bW": 7
     },
     {
       "a": "m07",
       "b": "m15",
       "aW": 7,
-      "bW": 7
+      "bW": 8
     },
     {
       "a": "m02",
       "b": "m07",
-      "aW": 7,
+      "aW": 8,
       "bW": 5
     },
     {
       "a": "m07",
       "b": "m11",
-      "aW": 6,
+      "aW": 7,
       "bW": 4
     },
     {
@@ -10279,7 +10475,7 @@
     {
       "a": "m06",
       "b": "m15",
-      "aW": 6,
+      "aW": 7,
       "bW": 7
     },
     {
@@ -10309,7 +10505,7 @@
     {
       "a": "m07",
       "b": "m13",
-      "aW": 3,
+      "aW": 4,
       "bW": 6
     },
     {
@@ -10369,7 +10565,7 @@
     {
       "a": "m02",
       "b": "m05",
-      "aW": 5,
+      "aW": 6,
       "bW": 6
     },
     {
@@ -10382,7 +10578,7 @@
       "a": "m05",
       "b": "m06",
       "aW": 6,
-      "bW": 3
+      "bW": 4
     },
     {
       "a": "m05",
@@ -10406,12 +10602,12 @@
       "a": "m05",
       "b": "m11",
       "aW": 7,
-      "bW": 6
+      "bW": 7
     },
     {
       "a": "m05",
       "b": "m18",
-      "aW": 6,
+      "aW": 7,
       "bW": 5
     },
     {
@@ -10424,7 +10620,7 @@
       "a": "m05",
       "b": "m07",
       "aW": 4,
-      "bW": 3
+      "bW": 4
     },
     {
       "a": "m05",
@@ -10555,19 +10751,19 @@
     {
       "a": "m02",
       "b": "m21",
-      "aW": 1,
+      "aW": 2,
       "bW": 3
     },
     {
       "a": "m17",
       "b": "m21",
-      "aW": 2,
+      "aW": 3,
       "bW": 3
     },
     {
       "a": "m06",
       "b": "m21",
-      "aW": 3,
+      "aW": 4,
       "bW": 2
     },
     {
@@ -10604,37 +10800,37 @@
       "a": "m18",
       "b": "m21",
       "aW": 1,
-      "bW": 1
+      "bW": 2
     },
     {
       "a": "m13",
       "b": "m21",
       "aW": 3,
-      "bW": 1
+      "bW": 2
     },
     {
       "a": "m05",
       "b": "m21",
       "aW": 1,
-      "bW": 1
+      "bW": 2
     },
     {
       "a": "m05",
       "b": "m22",
-      "aW": 1,
+      "aW": 2,
       "bW": 0
     },
     {
       "a": "m11",
       "b": "m22",
       "aW": 1,
-      "bW": 0
+      "bW": 1
     },
     {
       "a": "m13",
       "b": "m22",
       "aW": 0,
-      "bW": 1
+      "bW": 2
     },
     {
       "a": "m15",
@@ -10665,6 +10861,30 @@
       "b": "m22",
       "aW": 0,
       "bW": 1
+    },
+    {
+      "a": "m21",
+      "b": "m22",
+      "aW": 0,
+      "bW": 1
+    },
+    {
+      "a": "m08",
+      "b": "m22",
+      "aW": 1,
+      "bW": 0
+    },
+    {
+      "a": "m17",
+      "b": "m22",
+      "aW": 0,
+      "bW": 1
+    },
+    {
+      "a": "m06",
+      "b": "m22",
+      "aW": 1,
+      "bW": 0
     }
   ],
   "activeOwners": [
