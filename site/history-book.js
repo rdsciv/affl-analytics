@@ -203,12 +203,19 @@
       page: 'year.html',
       title: `${y} · AFFL History`,
       accent: String(y),
-      sub: `${card.teamCount} teams · current franchise names`,
+      sub: card.playoffField && card.playoffField.length
+        ? `${card.teamCount} teams · regular season complete through Week ${card.completedThroughWeek}`
+        : `${card.teamCount} teams · current franchise names`,
     });
     yearChips($('#year-chips'), y, (next) => { location.href = `year.html?y=${next}`; });
 
     const season = DATA.seasons[String(y)];
-    const teams = [...season.teams].sort((a, b) => a.finalRank - b.finalRank);
+    const playoffField = card.playoffField || [];
+    const divisionTitles = card.divisionTitles || [];
+    const hasPlayoffField = playoffField.length > 0;
+    const teams = [...season.teams].sort((a, b) => hasPlayoffField
+      ? Number(a.playoffSeed || 99) - Number(b.playoffSeed || 99)
+      : Number(a.finalRank || 99) - Number(b.finalRank || 99));
     const info = (window.AFFL && window.AFFL.yearInfo) ? window.AFFL.yearInfo(y) : {};
     const missing = [];
     if (y <= 2017) {
@@ -222,6 +229,28 @@
       honorLine('Sacko', card.sacko, 'sacko') +
       honorLine('Point title', card.pointTitle, 'pt');
 
+    const postseason = $('#year-postseason');
+    postseason.hidden = !hasPlayoffField;
+    if (hasPlayoffField) {
+      $('#playoff-field-tbl tbody').innerHTML = playoffField.map((team) =>
+        `<tr data-rank="${team.seed}">
+          <td><span class="rank-pill${team.bye ? ' gold' : ''}">${team.seed}</span></td>
+          <td><div class="team-cell">${mark(team.logo, team.teamName)} ${franLink(team.owner, team.teamName)}</div></td>
+          <td>${team.ownerName}</td><td>${team.divisionName}</td><td>${team.record}</td>
+          <td>${fmt(team.pf, 1)}</td><td>${team.bye ? 'BYE' : '—'}</td>
+        </tr>`).join('');
+      $('#division-titles-tbl tbody').innerHTML = divisionTitles.map((team) =>
+        `<tr>
+          <td>${team.divisionName}</td>
+          <td><div class="team-cell">${mark(team.logo, team.teamName)} ${franLink(team.owner, team.teamName)}</div></td>
+          <td>${team.ownerName}</td><td>${team.record}</td><td>Seed ${team.seed}</td>
+        </tr>`).join('');
+    }
+    $('#standings-title').textContent = hasPlayoffField ? 'Final regular-season standings' : 'Final Standings';
+    $('#standings-sub').textContent = hasPlayoffField
+      ? `Week ${card.completedThroughWeek} · final playoff seeds · top two received byes`
+      : 'Current franchise names · sortable · click a team for its career page';
+    $('#standings-rank-head').textContent = hasPlayoffField ? 'Seed / status' : 'Place';
     $('#year-links').innerHTML = `
       <a class="page-link" href="draft.html?year=${y}">Draft</a>
       <a class="page-link" href="awards.html?y=${y}">Awards</a>
@@ -239,9 +268,13 @@
       const name = fr ? fr.currentName : t.name;
       const ownerName = fr ? fr.ownerName : (DATA.members[t.owner] || '');
       const rec = t.ties ? `${t.wins}-${t.losses}-${t.ties}` : `${t.wins}-${t.losses}`;
+      const rank = hasPlayoffField ? t.playoffSeed : t.finalRank;
+      const rankLabel = hasPlayoffField
+        ? (t.playoffSeed <= playoffField.length ? `Seed ${t.playoffSeed}` : 'Missed playoffs')
+        : (t.finalRank == null ? 'In progress' : t.finalRank);
       const pill = t.finalRank === 1 ? ' gold' : t.finalRank === 2 ? ' slv' : t.finalRank === 3 ? ' brz' : '';
-      return `<tr data-rank="${t.finalRank}" data-name="${name}" data-pf="${t.pf}" data-wins="${t.wins}">
-        <td><span class="rank-pill${pill}">${t.finalRank == null ? 'In progress' : t.finalRank}</span></td>
+      return `<tr data-rank="${rank == null ? '' : rank}" data-name="${name}" data-pf="${t.pf}" data-wins="${t.wins}">
+        <td><span class="rank-pill${pill}">${rankLabel}</span></td>
         <td><div class="team-cell">${mark(t.logo, name)} <span>${franLink(owner, name)}<span class="own"> ${ownerName}</span></span></div></td>
         <td>${rec}</td>
         <td>${fmt(t.pf, 1)}</td>
