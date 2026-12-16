@@ -91,6 +91,52 @@ def update_point_title_counts(document, old_owner, new_owner):
             franchise[key] = max(0, int(franchise.get(key) or 0) + delta)
 
 
+def regular_season_postseason(data, season, completed, league):
+    reg_weeks = [int(week) for week in season.get('regWeeks', [])]
+    if not reg_weeks or max(reg_weeks) > completed:
+        return [], []
+    if not league:
+        raise ValueError('Missing ESPN league settings for completed regular season')
+    schedule = ((league.get('settings') or {}).get('scheduleSettings') or {})
+    divisions = schedule.get('divisions') or []
+    playoff_count = int(schedule.get('playoffTeamCount') or season.get('playoffTeams') or 0)
+    if not divisions or not playoff_count:
+        raise ValueError('Missing ESPN division or playoff settings')
+    division_names = {int(item['id']): item['name'] for item in divisions}
+    raw_teams = {int(team['id']): team for team in league.get('teams', [])}
+    playoff_field = []
+    for team in season['teams']:
+        seed = team.get('playoffSeed')
+        if seed is None or int(seed) > playoff_count:
+            continue
+        raw = raw_teams.get(int(team['id']))
+        if raw is None or raw.get('divisionId') is None:
+            raise ValueError('Missing ESPN division for team {}'.format(team['id']))
+        division_id = int(raw['divisionId'])
+        if division_id not in division_names:
+            raise ValueError(f'Unknown ESPN division id: {division_id}')
+        wins, losses, ties = (int(team.get(key) or 0) for key in ('wins', 'losses', 'ties'))
+        record = '{}-{}'.format(wins, losses) + ('-{}'.format(ties) if ties else '')
+        owner = team['owner']
+        playoff_field.append({
+            'seed': int(seed), 'teamId': team['id'], 'owner': owner,
+            'teamName': team.get('name') or '',
+            'ownerName': data.get('members', {}).get(owner) or '',
+            'record': record, 'pf': round(float(team.get('pf') or 0), 2),
+            'divisionId': division_id, 'divisionName': division_names[division_id],
+            'logo': team.get('logo') or '', 'bye': int(seed) <= 2,
+        })
+    playoff_field.sort(key=lambda team: team['seed'])
+    if len(playoff_field) != playoff_count:
+        raise ValueError('ESPN playoff seed count does not match playoff settings')
+    division_titles = [{key: team[key] for key in
+        ('divisionId', 'divisionName', 'teamId', 'owner', 'teamName', 'ownerName', 'record', 'pf', 'seed', 'logo')}
+        for team in playoff_field if team['seed'] <= len(divisions)]
+    division_titles.sort(key=lambda team: team['divisionId'])
+    if len(division_titles) != len(divisions) or len({team['divisionId'] for team in division_titles}) != len(divisions):
+        raise ValueError('ESPN top seeds do not identify one winner per division')
+    return playoff_field, division_titles
+
 def update_player(record, year, old, current):
     record["starts"] = record.get("starts", 0) - old.get("starts", 0) + current.get("starts", 0)
     record["stPts"] = round(record.get("stPts", 0) - old.get("stPts", 0) + current.get("stPts", 0), 2)
@@ -109,6 +155,9 @@ def build(root, year, con):
         raise ValueError("Requires a verified in-progress season with completed weeks")
     if season.get("champion") is not None or any(t.get("finalRank") is not None for t in season["teams"]):
         raise ValueError("In-progress season contains final honors")
+    league_path = Path(root) / 'data' / f'league_{year}.json'
+    league = load(league_path) if league_path.exists() else None
+    playoff_field, division_titles = regular_season_postseason(data, season, completed, league)
     output = {name: load(site / name) for name in FILES}
     before = copy.deepcopy(output)
     roster = con.execute(
@@ -157,7 +206,8 @@ def build(root, year, con):
     entry.update({"year": year, "status": "in_progress", "completedThroughWeek": completed,
                   "teamCount": len(season["teams"]), "totalPts": season.get("totalPts"),
                   **{honor: None for honor in HONORS if honor != "pointTitle"},
-                  "pointTitle": point_title})
+                  "pointTitle": point_title, "playoffField": playoff_field,
+                  "divisionTitles": division_titles})
     for name in ("history.json", "history-franchises.json"):
         update_point_title_counts(output[name], old_point_owner, new_point_owner)
     history["years"] = [y for y in history["years"] if y["year"] != year] + [entry]
