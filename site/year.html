@@ -20,18 +20,28 @@
     <section class="honor-grid" id="year-honors"></section>
     <nav class="quick-links" id="year-links"></nav>
     <div id="year-note"></div>
+    <section class="card" id="year-postseason" hidden>
+      <div class="card-head"><div><h2>Playoff field</h2><div class="card-sub">ESPN final seeds · seeds 1–2 received first-round byes</div></div></div>
+      <div class="table-scroll"><table class="tbl" id="playoff-field-tbl">
+        <thead><tr><th>Seed</th><th>Team</th><th>Owner</th><th>Division</th><th>Record</th><th>PF</th><th>Bye</th></tr></thead><tbody></tbody>
+      </table></div>
+      <div class="card-head"><div><h2>Division titles</h2><div class="card-sub">Regular-season division winners</div></div></div>
+      <div class="table-scroll"><table class="tbl" id="division-titles-tbl">
+        <thead><tr><th>Division</th><th>Winner</th><th>Owner</th><th>Record</th><th>Playoff seed</th></tr></thead><tbody></tbody>
+      </table></div>
+    </section>
     <section class="card">
       <div class="card-head">
         <div>
-          <h2>Final Standings</h2>
-          <div class="card-sub">Current franchise names · sortable · click a team for its career page</div>
+          <h2 id="standings-title">Final Standings</h2>
+          <div class="card-sub" id="standings-sub">Current franchise names · sortable · click a team for its career page</div>
         </div>
       </div>
       <div class="table-scroll">
         <table class="tbl" id="standings-tbl">
           <thead>
             <tr>
-              <th data-sort="rank" data-type="num">#</th>
+              <th id="standings-rank-head" data-sort="rank" data-type="num">Place</th>
               <th data-sort="name" data-type="str">Team</th>
               <th data-sort="wins" data-type="num">W-L</th>
               <th data-sort="pf" data-type="num">PF</th>
@@ -48,7 +58,7 @@
   <footer class="foot" id="site-foot"></footer>
 </div>
 <script src="common.js"></script>
-<script src="history-book.js?v=2026w8"></script>
+<script src="history-book.js?v=2026w9"></script>
 <script>AFFLHistory.start('year');</script>
 </body>
 </html>
