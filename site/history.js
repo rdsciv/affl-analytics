@@ -141,12 +141,14 @@
         r.allL += t.allplayL || 0;
         r.expWins += t.expWins || 0;
         r.luck += t.luck || 0;
+        const playoffBerth = (finished || regularSeasonComplete)
+          && t.playoffSeed > 0 && t.playoffSeed <= Number(season.playoffTeams || 0);
+        if (playoffBerth) r.playoffs += 1;
         if (finished) {
           if (t.finalRank === 1) r.titles += 1;
           if (t.finalRank === 2) r.runnerUps += 1;
           if (t.finalRank === 3) r.thirds += 1;
           if (t.finalRank && t.finalRank === n) r.sackos += 1;
-          if (t.playoffSeed && t.playoffSeed <= 6) r.playoffs += 1;
           if (t.finalRank && t.finalRank < r.bestFinish) r.bestFinish = t.finalRank;
           if (t.finalRank && t.finalRank > r.worstFinish) r.worstFinish = t.finalRank;
         }
@@ -162,7 +164,7 @@
         }
         r.finishes[y] = {
           rank: finished ? (t.finalRank || null) : null,
-          po: finished && !!(t.playoffSeed && t.playoffSeed <= 6),
+          po: playoffBerth,
           sacko: finished && t.finalRank === n,
         };
         (t.weekly || []).forEach((w) => {
@@ -194,7 +196,6 @@
       r.active = !!f.active;
       if (f.titles != null) r.titles = f.titles;
       if (f.runnerUps != null) r.runnerUps = f.runnerUps;
-      if (f.playoffs != null) r.playoffs = f.playoffs;
       if (f.bestFinish != null) r.bestFinish = f.bestFinish;
       const ys = (f.years || []).slice().sort((a, b) => a - b);
       r.firstYear = ys.length ? ys[0] : null;

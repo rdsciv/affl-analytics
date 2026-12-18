@@ -91,6 +91,16 @@ def update_point_title_counts(document, old_owner, new_owner):
             franchise[key] = max(0, int(franchise.get(key) or 0) + delta)
 
 
+def update_playoff_counts(document, old_field, new_field):
+    old_owners = {team["owner"] for team in old_field}
+    new_owners = {team["owner"] for team in new_field}
+    franchises = {f["owner"]: f for f in document["franchises"]}
+    for owner in old_owners ^ new_owners:
+        franchise = franchises[owner]
+        delta = 1 if owner in new_owners else -1
+        franchise["playoffs"] = max(0, int(franchise.get("playoffs") or 0) + delta)
+
+
 def regular_season_postseason(data, season, completed, league):
     reg_weeks = [int(week) for week in season.get('regWeeks', [])]
     if not reg_weeks or max(reg_weeks) > completed:
@@ -201,6 +211,7 @@ def build(root, year, con):
     history = output["history.json"]
     entry = next((copy.deepcopy(y) for y in history["years"] if y["year"] == year), {})
     old_point_owner = (entry.get("pointTitle") or {}).get("owner")
+    old_playoff_field = entry.get("playoffField") or []
     point_title = regular_season_point_title(data, season, completed)
     new_point_owner = (point_title or {}).get("owner")
     entry.update({"year": year, "status": "in_progress", "completedThroughWeek": completed,
@@ -210,6 +221,7 @@ def build(root, year, con):
                   "divisionTitles": division_titles})
     for name in ("history.json", "history-franchises.json"):
         update_point_title_counts(output[name], old_point_owner, new_point_owner)
+        update_playoff_counts(output[name], old_playoff_field, playoff_field)
     history["years"] = [y for y in history["years"] if y["year"] != year] + [entry]
     history["years"].sort(key=lambda y: y["year"])
     history["lastYear"] = max(y["year"] for y in history["years"])
@@ -266,10 +278,16 @@ def verify_history(before, after, year):
         new_entry = next((y for y in after["history.json"]["years"] if y["year"] == year), {})
         old_point_owner = (old_entry.get("pointTitle") or {}).get("owner")
         new_point_owner = (new_entry.get("pointTitle") or {}).get("owner")
+        old_playoff_owners = {t["owner"] for t in old_entry.get("playoffField") or []}
+        new_playoff_owners = {t["owner"] for t in new_entry.get("playoffField") or []}
         for old in old_franchises:
             fresh = new_franchises[old["owner"]]
             for field in AWARD_DEFAULTS:
                 expected = old.get(field)
+                if field == "playoffs":
+                    delta = int(old["owner"] in new_playoff_owners) - int(old["owner"] in old_playoff_owners)
+                    if delta:
+                        expected = int(expected or 0) + delta
                 if field in ("pointTitles", "combinedTitles"):
                     delta = int(new_point_owner == old["owner"]) - int(old_point_owner == old["owner"])
                     if delta:
