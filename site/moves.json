@@ -3456,10 +3456,10 @@
   },
   "2026": {
     "1": {
-      "moves": 72,
-      "drops": 71,
+      "moves": 74,
+      "drops": 75,
       "trades": 9,
-      "moveToActive": 85,
+      "moveToActive": 88,
       "ir": 13,
       "misc": 0,
       "byWeek": {
@@ -3476,14 +3476,15 @@
         "11": 4,
         "12": 3,
         "13": 4,
-        "14": 4
+        "14": 4,
+        "15": 2
       }
     },
     "2": {
-      "moves": 45,
-      "drops": 47,
+      "moves": 50,
+      "drops": 52,
       "trades": 9,
-      "moveToActive": 141,
+      "moveToActive": 145,
       "ir": 6,
       "misc": 0,
       "byWeek": {
@@ -3499,15 +3500,16 @@
         "11": 2,
         "12": 4,
         "13": 3,
-        "14": 4
+        "14": 4,
+        "15": 5
       }
     },
     "3": {
-      "moves": 25,
-      "drops": 26,
+      "moves": 27,
+      "drops": 28,
       "trades": 6,
-      "moveToActive": 95,
-      "ir": 4,
+      "moveToActive": 100,
+      "ir": 5,
       "misc": 0,
       "byWeek": {
         "2": 1,
@@ -3522,14 +3524,15 @@
         "11": 2,
         "12": 1,
         "13": 3,
-        "14": 2
+        "14": 2,
+        "15": 2
       }
     },
     "4": {
       "moves": 47,
       "drops": 47,
       "trades": 5,
-      "moveToActive": 66,
+      "moveToActive": 69,
       "ir": 5,
       "misc": 0,
       "byWeek": {
@@ -3549,10 +3552,10 @@
       }
     },
     "6": {
-      "moves": 49,
-      "drops": 43,
+      "moves": 52,
+      "drops": 46,
       "trades": 11,
-      "moveToActive": 127,
+      "moveToActive": 143,
       "ir": 10,
       "misc": 0,
       "byWeek": {
@@ -3568,14 +3571,15 @@
         "11": 4,
         "12": 3,
         "13": 6,
-        "14": 4
+        "14": 4,
+        "15": 3
       }
     },
     "7": {
-      "moves": 56,
-      "drops": 55,
+      "moves": 58,
+      "drops": 57,
       "trades": 3,
-      "moveToActive": 157,
+      "moveToActive": 162,
       "ir": 15,
       "misc": 0,
       "byWeek": {
@@ -3591,14 +3595,15 @@
         "11": 2,
         "12": 2,
         "13": 4,
-        "14": 3
+        "14": 3,
+        "15": 2
       }
     },
     "8": {
       "moves": 25,
       "drops": 24,
       "trades": 5,
-      "moveToActive": 144,
+      "moveToActive": 146,
       "ir": 5,
       "misc": 0,
       "byWeek": {
@@ -3617,10 +3622,10 @@
       }
     },
     "9": {
-      "moves": 40,
-      "drops": 40,
+      "moves": 42,
+      "drops": 43,
       "trades": 4,
-      "moveToActive": 82,
+      "moveToActive": 85,
       "ir": 5,
       "misc": 0,
       "byWeek": {
@@ -3636,15 +3641,16 @@
         "11": 4,
         "12": 8,
         "13": 5,
-        "14": 4
+        "14": 4,
+        "15": 2
       }
     },
     "10": {
-      "moves": 24,
-      "drops": 23,
+      "moves": 26,
+      "drops": 25,
       "trades": 2,
-      "moveToActive": 41,
-      "ir": 2,
+      "moveToActive": 46,
+      "ir": 3,
       "misc": 0,
       "byWeek": {
         "2": 3,
@@ -3656,14 +3662,15 @@
         "9": 2,
         "10": 1,
         "13": 2,
-        "14": 2
+        "14": 2,
+        "15": 2
       }
     },
     "11": {
-      "moves": 57,
-      "drops": 58,
+      "moves": 59,
+      "drops": 61,
       "trades": 5,
-      "moveToActive": 86,
+      "moveToActive": 92,
       "ir": 6,
       "misc": 0,
       "byWeek": {
@@ -3679,14 +3686,15 @@
         "11": 4,
         "12": 4,
         "13": 3,
-        "14": 4
+        "14": 4,
+        "15": 2
       }
     },
     "13": {
-      "moves": 19,
-      "drops": 19,
+      "moves": 21,
+      "drops": 21,
       "trades": 4,
-      "moveToActive": 52,
+      "moveToActive": 56,
       "ir": 5,
       "misc": 0,
       "byWeek": {
@@ -3698,14 +3706,15 @@
         "10": 3,
         "11": 6,
         "12": 1,
-        "14": 1
+        "14": 1,
+        "15": 2
       }
     },
     "14": {
       "moves": 30,
-      "drops": 29,
+      "drops": 30,
       "trades": 5,
-      "moveToActive": 79,
+      "moveToActive": 82,
       "ir": 6,
       "misc": 0,
       "byWeek": {

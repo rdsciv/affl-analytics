@@ -145,7 +145,11 @@ def main():
         assert len({p['overall'] for p in picks}) == len(picks)
         assert len(bundle['weeks']) == completed
         for week, games in bundle['weeks'].items():
-            assert len(games) == 6, f'Incomplete week {week}'
+            expected = {t['id'] for t in season['teams']}
+            if int(week) == max(season['regWeeks']) + 1 and season['playoffTeams'] == 6:
+                expected -= {t['id'] for t in season['teams'] if t.get('playoffSeed') in (1, 2)}
+            actual = [game[side]['tid'] for game in games for side in ('home', 'away')]
+            assert len(actual) == len(expected) and set(actual) == expected, f'Incomplete week {week}'
             for game in games:
                 for side in ('home', 'away'):
                     roster = game[side]['roster']

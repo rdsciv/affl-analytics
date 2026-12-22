@@ -20,7 +20,9 @@ assert data['latest'] == 2026
 assert len(bundle['draft']['board']) == 192
 for week, games in bundle['weeks'].items():
     assert int(week) <= season['completedThroughWeek']
-    assert len(games) == 6
+    expected = {t['id'] for t in season['teams']}
+    if int(week) == max(season['regWeeks']) + 1 and season['playoffTeams'] == 6:
+        expected -= {t['id'] for t in season['teams'] if t.get('playoffSeed') in (1, 2)}
     teams = []
     for game in games:
         for side in ('home', 'away'):
@@ -28,6 +30,6 @@ for week, games in bundle['weeks'].items():
             teams.append(team['tid'])
             points = sum(p[2] for p in team['roster'] if p[1] not in ('BN', 'IR'))
             assert abs(points - team['pts']) < .11
-    assert len(set(teams)) == 12
+    assert len(teams) == len(expected) and set(teams) == expected
 assert not re.search(r'\{[0-9a-fA-F]{8}-[0-9a-fA-F-]{27,}\}', json.dumps([data, bundle]))
 print(f"PASS: 12 identities, 192 auction picks, {len(bundle['weeks'])} completed weeks; all historical season exports unchanged; starter scores match ESPN; no account GUIDs")

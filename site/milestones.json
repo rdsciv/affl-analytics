@@ -686,6 +686,18 @@
           "rank": 1
         },
         {
+          "owner": "m21",
+          "name": "Patrick O'Neill",
+          "season": 2026,
+          "week": 15,
+          "games": 49,
+          "record": "28-21",
+          "pts": 4827.3,
+          "detail": "beat Central Oregon Gabagooners",
+          "oppName": "Central Oregon Gabagooners",
+          "rank": 2
+        },
+        {
           "owner": "m11",
           "name": "Chris Zweifel",
           "season": 2017,
@@ -695,7 +707,7 @@
           "pts": 5852.0,
           "detail": "beat Tijuana Sanchitos",
           "oppName": "Tijuana Sanchitos",
-          "rank": 2
+          "rank": 3
         },
         {
           "owner": "m12",
@@ -707,7 +719,7 @@
           "pts": 5807.0,
           "detail": "vs Squaw Valley Skinners",
           "oppName": "Squaw Valley Skinners",
-          "rank": 3
+          "rank": 4
         },
         {
           "owner": "m06",
@@ -719,7 +731,7 @@
           "pts": 6002.0,
           "detail": "beat Winston-Salem Wake Snakes",
           "oppName": "Winston-Salem Wake Snakes",
-          "rank": 4
+          "rank": 5
         },
         {
           "owner": "m18",
@@ -731,7 +743,7 @@
           "pts": 9222.2,
           "detail": "vs Fairview Fat Cats",
           "oppName": "Fairview Fat Cats",
-          "rank": 5
+          "rank": 6
         },
         {
           "owner": "m07",
@@ -743,7 +755,7 @@
           "pts": 8527.0,
           "detail": "beat DC Mighty Cucks",
           "oppName": "DC Mighty Cucks",
-          "rank": 6
+          "rank": 7
         },
         {
           "owner": "m15",
@@ -755,7 +767,7 @@
           "pts": 10435.7,
           "detail": "vs Chula Vista Chupacabras",
           "oppName": "Chula Vista Chupacabras",
-          "rank": 7
+          "rank": 8
         },
         {
           "owner": "m13",
@@ -767,7 +779,7 @@
           "pts": 10058.5,
           "detail": "beat Pasco Pounders",
           "oppName": "Pasco Pounders",
-          "rank": 8
+          "rank": 9
         },
         {
           "owner": "m05",
@@ -779,18 +791,6 @@
           "pts": 10806.1,
           "detail": "beat Westeros Warlords",
           "oppName": "Westeros Warlords",
-          "rank": 9
-        },
-        {
-          "owner": "m02",
-          "name": "Austin Williams",
-          "season": 2021,
-          "week": 15,
-          "games": 123,
-          "record": "64-59",
-          "pts": 12105.8,
-          "detail": "vs Chula Vista Chupacabras",
-          "oppName": "Chula Vista Chupacabras",
           "rank": 10
         }
       ]
@@ -1039,10 +1039,10 @@
       "owner": "m11",
       "name": "Chris Zweifel",
       "active": true,
-      "wins": 98,
-      "games": 208,
+      "wins": 99,
+      "games": 209,
       "bar": 100,
-      "need": 2,
+      "need": 1,
       "paceGames": null
     },
     {
@@ -1050,7 +1050,7 @@
       "name": "Alex Clausen",
       "active": true,
       "wins": 93,
-      "games": 193,
+      "games": 194,
       "bar": 100,
       "need": 7,
       "paceGames": null
@@ -1069,10 +1069,10 @@
       "owner": "m17",
       "name": "Zack Blotz",
       "active": true,
-      "wins": 90,
-      "games": 207,
+      "wins": 91,
+      "games": 208,
       "bar": 100,
-      "need": 10,
+      "need": 9,
       "paceGames": null
     },
     {
@@ -1100,7 +1100,7 @@
       "name": "Andy Pietromonaco",
       "active": true,
       "wins": 8,
-      "games": 14,
+      "games": 15,
       "bar": 25,
       "need": 17,
       "paceGames": null
@@ -1129,10 +1129,10 @@
       "owner": "m21",
       "name": "Patrick O'Neill",
       "active": true,
-      "wins": 27,
-      "games": 48,
+      "wins": 28,
+      "games": 49,
       "bar": 50,
-      "need": 23,
+      "need": 22,
       "paceGames": null
     },
     {
@@ -1140,7 +1140,7 @@
       "name": "John Newton",
       "active": true,
       "wins": 68,
-      "games": 129,
+      "games": 130,
       "bar": 100,
       "need": 32,
       "paceGames": null
@@ -1151,23 +1151,23 @@
       "owner": "m02",
       "name": "Austin Williams",
       "active": true,
-      "games": 207,
+      "games": 208,
       "wins": 111,
-      "losses": 96,
+      "losses": 97,
       "ties": 0,
-      "pts": 20256.9,
+      "pts": 20368.1,
       "playoffWins": 0,
-      "playoffBerths": 5
+      "playoffBerths": 6
     },
     {
       "owner": "m08",
       "name": "Kevin Sliger",
       "active": true,
-      "games": 205,
+      "games": 206,
       "wins": 106,
-      "losses": 98,
+      "losses": 99,
       "ties": 1,
-      "pts": 19306.8,
+      "pts": 19378.5,
       "playoffWins": 6,
       "playoffBerths": 6
     },
@@ -1187,11 +1187,11 @@
       "owner": "m11",
       "name": "Chris Zweifel",
       "active": true,
-      "games": 208,
-      "wins": 98,
+      "games": 209,
+      "wins": 99,
       "losses": 110,
       "ties": 0,
-      "pts": 19278.1,
+      "pts": 19356.9,
       "playoffWins": 9,
       "playoffBerths": 4
     },
@@ -1211,11 +1211,11 @@
       "owner": "m13",
       "name": "Alex Clausen",
       "active": true,
-      "games": 193,
+      "games": 194,
       "wins": 93,
-      "losses": 97,
+      "losses": 98,
       "ties": 3,
-      "pts": 17803.3,
+      "pts": 17878.3,
       "playoffWins": 4,
       "playoffBerths": 4
     },
@@ -1223,11 +1223,11 @@
       "owner": "m15",
       "name": "Levi Sanchez",
       "active": true,
-      "games": 205,
-      "wins": 110,
+      "games": 206,
+      "wins": 111,
       "losses": 94,
       "ties": 1,
-      "pts": 19688.7,
+      "pts": 19801.4,
       "playoffWins": 4,
       "playoffBerths": 7
     },
@@ -1247,13 +1247,13 @@
       "owner": "m17",
       "name": "Zack Blotz",
       "active": true,
-      "games": 207,
-      "wins": 90,
+      "games": 208,
+      "wins": 91,
       "losses": 116,
       "ties": 1,
-      "pts": 18983.7,
-      "playoffWins": 2,
-      "playoffBerths": 3
+      "pts": 19097.9,
+      "playoffWins": 3,
+      "playoffBerths": 4
     },
     {
       "owner": "m18",
@@ -1295,11 +1295,11 @@
       "owner": "m07",
       "name": "Jason Kafka",
       "active": true,
-      "games": 143,
-      "wins": 61,
+      "games": 144,
+      "wins": 62,
       "losses": 82,
       "ties": 0,
-      "pts": 12802.1,
+      "pts": 12895.7,
       "playoffWins": 6,
       "playoffBerths": 3
     },
@@ -1319,11 +1319,11 @@
       "owner": "m05",
       "name": "John Newton",
       "active": true,
-      "games": 129,
+      "games": 130,
       "wins": 68,
-      "losses": 61,
+      "losses": 62,
       "ties": 0,
-      "pts": 12154.5,
+      "pts": 12260.9,
       "playoffWins": 3,
       "playoffBerths": 3
     },
@@ -1355,25 +1355,25 @@
       "owner": "m21",
       "name": "Patrick O'Neill",
       "active": true,
-      "games": 48,
-      "wins": 27,
+      "games": 49,
+      "wins": 28,
       "losses": 21,
       "ties": 0,
-      "pts": 4738.4,
-      "playoffWins": 1,
-      "playoffBerths": 2
+      "pts": 4827.3,
+      "playoffWins": 2,
+      "playoffBerths": 3
     },
     {
       "owner": "m22",
       "name": "Andy Pietromonaco",
       "active": true,
-      "games": 14,
+      "games": 15,
       "wins": 8,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "pts": 1315.4,
+      "pts": 1377.8,
       "playoffWins": 0,
-      "playoffBerths": 0
+      "playoffBerths": 1
     }
   ]
 }
