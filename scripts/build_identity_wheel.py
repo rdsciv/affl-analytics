@@ -2,20 +2,19 @@
 """Build site/identity-wheel/identity.json: how each AFFL team scores and builds, by position.
 
 Reads site/data.json and site/years/<season>.json (lineups, benches, draft, trades), plus
-nflverse weekly player stats, which are only used to rank every NFL player each week.
-Downloads are cached in data/ (git-ignored). Seasons 2018 on, where weekly rosters exist.
+nflverse (scripts/identity_nfl.py) for weekly ranks and NFL usage. Seasons 2018 on, where weekly rosters exist.
 
 usage: python3 scripts/build_identity_wheel.py [--refresh]
 """
-import csv, json, math, sys, urllib.request
-from bisect import bisect_right
+import json, math
 from collections import defaultdict
 from pathlib import Path
 
+import identity_nfl as nfl
+
 ROOT = Path(__file__).resolve().parent.parent
-SITE, CACHE = ROOT / "site", ROOT / "data"
+SITE = ROOT / "site"
 OUT = SITE / "identity-wheel" / "identity.json"
-NFLV = "https://github.com/nflverse/nflverse-data/releases/download"
 FIRST = 2018
 BOOM = {"QB": 25, "RB": 20, "WR": 15, "TE": 10, "DST": 12, "K": 12}   # this many points or more
 BUST = {"QB": 12, "RB": 5, "WR": 5, "TE": 3, "DST": 3, "K": 5}        # fewer than this
@@ -23,14 +22,6 @@ UNIT = {"QB": 1, "RB": 2, "WR": 2, "TE": 1, "DST": 1, "K": 1}         # starting
 SKILL = ("QB", "RB", "WR", "TE")
 BENCH = ("BN", "IR")
 SAME_OWNER = {"m01": "m07", "m03": "m08", "m20": "m10"}               # canonical owners, see START-HERE.md
-
-
-def cached(name, url):
-    path = CACHE / name
-    if not path.exists() or "--refresh" in sys.argv:
-        path.parent.mkdir(exist_ok=True)
-        urllib.request.urlretrieve(url, path)
-    return list(csv.DictReader(path.open(encoding="utf-8")))
 
 
 def nfl_points(row, season):
@@ -44,11 +35,25 @@ def nfl_points(row, season):
             - 2 * n("fumbles_lost_total"))
 
 
+def usage_rates(pos, g, pts, season):
+    """What share of his NFL team's work a starter got that week, as (metric, hits, chances)."""
+    if pos == "QB":
+        yards = math.floor(g["ruyd"] / 10) if season == 2018 else g["ruyd"] / 10
+        return (("comp", g["cmp"], g["att"]), ("success", g["dbs"], g["db"]), ("legs", yards + 6 * g["rutd"], pts if pts > 0 else 0),
+                ("redzone", g["rzq"] + g["rzc"], g["trzq"] + g["trzc"]))
+    if pos == "RB":
+        return (("snaps", g["snaps"], g["tsnaps"]), ("carries", g["car"], g["tcar"]), ("targets", g["tgt"], g["ttgt"]),
+                ("redzone", g["rzt"] + g["rzc"], g["trzt"] + g["trzc"]))
+    return (("snaps", g["snaps"], g["tsnaps"]), ("targets", g["tgt"], g["ttgt"]), ("air", g["air"], g["tair"]), ("redzone", g["rzt"], g["trzt"]))
+
+
 def main():
     league = json.loads((SITE / "data.json").read_text())
     seasons = sorted(int(y) for y in league["seasons"] if int(y) >= FIRST)
     years = {y: json.loads((SITE / "years" / f"{y}.json").read_text()) for y in seasons}
-    gsis = {r["espn_id"]: r["gsis_id"] for r in cached("nflverse_players.csv", f"{NFLV}/players/players.csv") if r["espn_id"]}
+    people_nfl = nfl.bios()
+    gsis = {r["espn_id"]: r["gsis_id"] for r in people_nfl if r["espn_id"]}
+    pfr = {r["pfr_id"]: r["gsis_id"] for r in people_nfl if r["pfr_id"]}
     for year in years.values():
         for r in year["playerWeekNfl"]["rows"]:
             gsis[str(r["player_id"])] = r["gsis_id"]
@@ -74,15 +79,14 @@ def main():
         def person(tid, metric, hits, chances, pid):
             row = people[(owner[tid], season, metric, pid)]
             row[0] += hits; row[1] += chances
-            names[pid] = [meta[str(pid)][0], pos_of(pid)]
+            names[pid] = [meta[str(pid)][0], pos_of(pid), str(pid)]
 
         # every NFL player's points by week and position; players on AFFL rosters use ESPN's own score
         week_scores = defaultdict(dict)
-        for r in cached(f"stats_player_week_{season}.csv", f"{NFLV}/stats_player/stats_player_week_{season}.csv"):
-            if r["season_type"] == "REG":
-                pos = {"FB": "RB"}.get(r["position"], r["position"])
-                if pos in SKILL:
-                    week_scores[int(r["week"])][r["player_id"]] = (pos, nfl_points(r, season))
+        usage = nfl.weekly(season, pfr)
+        for (player, week), g in usage.items():
+            if g["raw"] and g["pos"] in SKILL:
+                week_scores[week][player] = (g["pos"], nfl_points(g["raw"], season))
 
         for week, games in year["weeks"].items():
             week = int(week)
@@ -125,6 +129,12 @@ def main():
                         else:
                             add(tid, f"stream_{pos}", (tid, pid) not in drafted and (tid, pid) not in traded, 1, pid)
                     if pos in SKILL:
+                        for pts, pid in rows:
+                            g = usage.get((gsis.get(str(pid)), week))
+                            if g:
+                                for metric, hits, chances in usage_rates(pos, g, pts, season):
+                                    if chances > 0:
+                                        add(tid, f"{metric}_{pos}", hits, chances, pid)
                         add(tid, f"share_{pos}", sum(p for p, _ in rows), total)
                         for pts, pid in rows:
                             person(tid, f"share_{pos}", pts, 1, pid)

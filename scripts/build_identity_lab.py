@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Build the data behind the Season, Rivalry, Players, Lab and Finder views of site/identity-wheel.
+
+teams.json         every team-week since 2014: score, opponent, best possible lineup, points by spot
+players.json       every AFFL roster week since 2018, and who each player is
+nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse)
+
+usage: python3 scripts/build_identity_lab.py [--refresh]     (run build_identity_wheel.py too)
+"""
+import json
+from collections import Counter, defaultdict
+
+import identity_nfl as nfl
+from build_identity_wheel import FIRST, ROOT, SAME_OWNER, SITE, SKILL, UNIT, nfl_points
+
+OUT = SITE / "identity-wheel"
+SPOTS = ("QB", "RB", "WR", "TE", "FLEX", "DST", "K")
+CLUB = {"WSH": "WAS", "OAK": "LV", "LAR": "LA", "FA": ""}      # ESPN names to nflverse names
+TIER = {"NONE": 0, "WINNERS_BRACKET": 1}     # everything else is a consolation game
+
+
+def tidy(x, digits=1):
+    x = round(x, digits)
+    return int(x) if float(x).is_integer() else x
+
+
+def best_lineup(entries):
+    """Highest-scoring legal lineup, the site's Lineup IQ rule. entries: (points, pid, position)."""
+    by = defaultdict(list)
+    for e in sorted(entries, key=lambda e: -e[0]):
+        by[e[2]].append(e)
+    picked = [e for pos, n in UNIT.items() for e in by[pos][:n]]
+    spare = [e for pos in ("RB", "WR", "TE") for e in by[pos][UNIT[pos]:UNIT[pos] + 1] if e[0] > 0]
+    return picked + ([max(spare, key=lambda e: e[0])] if spare else [])
+
+
+def write(name, data):
+    path = OUT / name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{path.relative_to(ROOT)}: {path.stat().st_size // 1024} KB")
+
+
+def main():
+    league = json.loads((SITE / "data.json").read_text())
+    years = {int(y): json.loads((SITE / "years" / f"{y}.json").read_text()) for y in league["seasons"]}
+    bios = nfl.bios()
+    bio = {r["gsis_id"]: r for r in bios}
+    pfr = {r["pfr_id"]: r["gsis_id"] for r in bios if r["pfr_id"]}
+    gsis = {r["espn_id"]: r["gsis_id"] for r in bios if r["espn_id"]}
+    for y in years.values():
+        for r in (y.get("playerWeekNfl") or {}).get("rows", []):
+            gsis[str(r["player_id"])] = r["gsis_id"]
+    tracking = nfl.tracking()
+
+    team_rows, roster_rows, players, order, tricks = [], [], {}, {}, {}
+
+    def index_of(key):
+        return order.setdefault(key, len(order))
+
+    for season, year in sorted(years.items()):
+        owner = {t["id"]: SAME_OWNER.get(t["owner"], t["owner"]) for t in league["seasons"][str(season)]["teams"]}
+        official = {t["id"]: t["wins"] for t in league["seasons"][str(season)]["teams"]}
+        outright = Counter(a["tid"] for w, games in year["weeks"].items() if int(w) <= year["regWeeks"] for g in games
+                           if g.get("home") and g.get("away") for a, b in ((g["home"], g["away"]), (g["away"], g["home"])) if a["pts"] > b["pts"])
+        meta = year["pmeta"]
+        usage = nfl.weekly(season, pfr) if season >= FIRST else {}
+        club = {}
+        for (g, _), row in usage.items():
+            club.setdefault(g, Counter())[row["team"]] += 1
+        totals = defaultdict(lambda: defaultdict(float))
+        scored = {}
+        for week, games in sorted(year["weeks"].items(), key=lambda kv: int(kv[0])):
+            week = int(week)
+            for game in games:
+                for mine, theirs in (("home", "away"), ("away", "home")):
+                    side, foe = game.get(mine), game.get(theirs)
+                    if not side:
+                        continue
+                    me, them = owner[side["tid"]], owner[foe["tid"]] if foe else None
+                    result = None
+                    if foe:
+                        gap = side["pts"] - foe["pts"]
+                        won = gap > 0 or (gap == 0 and official[side["tid"]] > outright[side["tid"]])
+                        result = 1 if won else 0     # level scores: ESPN's tiebreak shows only in its season record
+                    row = [season, week, TIER.get(game["tier"], 2), me, them, side["pts"], foe["pts"] if foe else None, result]
+                    if side["roster"]:
+                        pos_of = lambda pid: meta[str(pid)][1]
+                        best = best_lineup([(pts, pid, pos_of(pid)) for pid, _, pts in side["roster"]])
+                        ideal = {pid for _, pid, _ in best}
+                        spots, starters = defaultdict(float), defaultdict(list)
+                        for pid, slot, pts in side["roster"]:
+                            slot = {"D/ST": "DST"}.get(slot, slot); pos = pos_of(pid); started = slot not in ("BN", "IR")
+                            g = gsis.get(str(pid)); u = usage.get((g, week))
+                            nfl_team = u["team"] if u else (club[g].most_common(1)[0][0] if g in club else meta[str(pid)][2])
+                            nfl_team = CLUB.get(nfl_team, nfl_team)
+                            who = index_of(str(pid))
+                            players[who] = [str(pid), meta[str(pid)][0], pos, g if g in bio else ""]
+                            if pos in SKILL:
+                                scored[(g, week)] = pts
+                            roster_rows.append([who, season, week, me, 1 if started else 2 if slot == "IR" else 0, tidy(pts, 2), int(pid in ideal), them, nfl_team])
+                            if started:
+                                starters[slot if slot in UNIT else pos].append(pts)
+                                if u and week <= year["regWeeks"]:
+                                    for key in ("payd", "patd", "cmp", "att", "ruyd", "rutd", "car", "recyd", "rectd", "rec"):
+                                        totals[me][key] += u[key]
+                        for pos, pts in starters.items():
+                            pts.sort(reverse=True)
+                            spots[pos] += sum(pts[:UNIT[pos]]); spots["FLEX"] += sum(pts[UNIT[pos]:])
+                        row += [tidy(sum(p for p, _, _ in best), 2), *(tidy(spots[s], 2) for s in SPOTS)]
+                    team_rows.append(row)
+        if season < FIRST:
+            continue
+        tricks[season] = {me: {k: tidy(v) for k, v in t.items()} for me, t in totals.items()}
+
+        # NFL file: anyone at a skill position who touched the ball, plus every rostered player
+        rostered = {players[r[0]][3] for r in roster_rows if r[1] == season}
+        listed = {v[3]: v[2] for v in players.values()}
+        by_player = defaultdict(list)
+        for (g, week), u in usage.items():
+            by_player[g].append((week, u))
+        rows, who = [], []
+        for g, weeks in by_player.items():
+            pos = listed.get(g) or weeks[0][1]["pos"]
+            if pos not in SKILL or not (g in rostered or sum(u["tgt"] + u["car"] + u["att"] for _, u in weeks) >= 5):
+                continue
+            i = len(who)
+            who.append([g, bio.get(g, {}).get("display_name") or weeks[0][1]["raw"]["player_display_name"], pos, Counter(u["team"] for _, u in weeks).most_common(1)[0][0], tracking.get((g, season), {})])
+            for week, u in sorted(weeks, key=lambda w: w[0]):
+                pts = scored.get((g, week))
+                if pts is None:
+                    pts = nfl_points(u["raw"], season) if u["raw"] else 0
+                vals = [i, week, u["opp"], tidy(pts, 1)] + [tidy(u.get(f, 0), 2) for f in nfl.FIELDS]
+                rows.append(vals)
+        write(f"nfl/{season}.json", {"fields": ["who", "week", "opp", "pts", *nfl.FIELDS], "players": who, "rows": rows})
+
+    cards = []
+    for i in range(len(order)):
+        pid, name, pos, g = players[i]
+        b = bio.get(g, {})
+        cards.append([pid, name, pos, g, (b.get("college_name") or "").split(";")[0].strip(), b.get("headshot") or "", b.get("pfr_id") or "", b.get("birth_date") or ""])
+    write("players.json", {"players": cards, "rows": roster_rows})
+    write("teams.json", {"regWeeks": {y: d["regWeeks"] for y, d in years.items()}, "spots": SPOTS, "rows": team_rows, "stats": tricks,
+                         "names": sorted({(t["owner"], league["members"][t["owner"]]) for s in league["seasons"].values() for t in s["teams"] if t["owner"] not in SAME_OWNER}),
+                         "teams": [[int(y), SAME_OWNER.get(t["owner"], t["owner"]), t["name"], t["finalRank"]] for y, s in league["seasons"].items() for t in s["teams"]]})
+
+
+if __name__ == "__main__":
+    main()
