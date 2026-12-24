@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFFL Identity Wheel</title>
+<meta name="description" content="How AFFL managers' started players line up, get the ball and move it, by team and season since 2018.">
+<meta property="og:title" content="AFFL Identity Wheel">
+<meta property="og:description" content="What started players really do on the field, for the league and every team since 2018.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --color-bg: #ffffff; --color-panel: #faf9f7; --color-fg: #1a1a19; --color-fg-muted: #5f5e5a; --color-border-line: #dddbd5;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --color-bg: #1b1b1a; --color-panel: #252524; --color-fg: #f5f4ef; --color-fg-muted: #b3b1a9; --color-border-line: #3f3e3b; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); color: var(--color-fg); }
+.dash-select { font-family: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.dash-skeleton { border-radius: 8px; background: var(--color-panel); }
+</style>
+<style>
+/* Layout: one identity wheel per side of the ball, for the league or any team; under it the picked slice's history, all 12 teams ranked, and the players behind it. */
+.af {
+  --af-c1: #964AC9; --af-c2: #ED458F; --af-c3: #CB7E27; --af-c4: #0689A3;
+  container-type: inline-size; max-width: 1320px; margin-inline: auto; display: grid; gap: 1.5rem;
+  color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 1rem; line-height: 1.45;
+}
+.af-g1 { --af-c: var(--af-c1); } .af-g2 { --af-c: var(--af-c2); } .af-g3 { --af-c: var(--af-c3); } .af-g4 { --af-c: var(--af-c4); }
+.af-head { display: grid; gap: 0.5rem; }
+.af-eyebrow { margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-fg-muted); }
+.af-title { margin: 0; font-size: clamp(2.1rem, 6cqi, 3.4rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.af-take { margin: 0; max-width: 68ch; font-size: clamp(1.05rem, 2.4cqi, 1.3rem); }
+.af-take b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.af-bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--color-border-line); }
+.af-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(0.9rem, 3cqi, 1.5rem); }
+.af-tab { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; color: var(--color-fg-muted); padding: 0.6rem 0 0.7rem;
+  font-size: clamp(0.92rem, 2.6cqi, 1.35rem); font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; border-bottom: 4px solid transparent; margin-bottom: -1px; }
+.af-tab:hover { color: var(--color-fg); }
+.af-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+.af-views { display: flex; gap: 0.4rem; padding-bottom: 0.6rem; }
+.af-view { appearance: none; cursor: pointer; font: inherit; font-size: 1rem; font-weight: 700; padding: 0.45rem 0.9rem; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius, 8px); }
+.af-view[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.af-tab:focus-visible, .af-view:focus-visible, .af-season:focus-visible, .af-teamrow:focus-visible, .af-row:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 3px; }
+
+.af-controls { display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; align-items: center; }
+.af-control { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; min-width: 0; }
+.af-label { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-fg-muted); }
+.af-pick { font-size: 1.05rem; font-weight: 700; width: 23rem; max-width: 100%; }
+.af-seasons { display: flex; flex-wrap: wrap; gap: 0.2rem; min-height: 2.5rem; align-items: center; }
+.af-season { appearance: none; cursor: pointer; font: inherit; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0.35rem 0.65rem; color: var(--color-fg-muted); background: none; border: 1px solid transparent; border-radius: 999px; }
+.af-season:hover:not(:disabled) { color: var(--color-fg); border-color: var(--color-border-line); }
+.af-season[aria-pressed="true"] { color: var(--color-bg); background: var(--color-fg); }
+.af-season:disabled { opacity: 0.35; cursor: default; }
+.af-small { font-size: 0.9rem; color: var(--color-fg-muted); }
+
+.af-who { display: flex; gap: 1rem; align-items: center; min-height: 72px; }
+.af-who-logo { flex: none; width: 72px; height: 72px; border-radius: 12px; object-fit: cover; background: #fff; border: 1px solid var(--color-border-line); }
+.af-who-name { margin: 0; font-size: clamp(1.35rem, 4cqi, 2rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+.af-who-sub { margin: 0.2rem 0 0; font-size: 1.05rem; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+
+.af-side { display: grid; gap: 1.25rem; min-width: 0; }
+.af-desc { margin: 0; max-width: 65ch; font-size: 1.1rem; color: var(--color-fg-muted); }
+.af-chart, .af-list { min-width: 0; }
+.af-stage { display: grid; gap: 1rem; align-items: start; grid-template-columns: 1fr 1fr; grid-template-areas: "wheel wheel" "tl tr" "bl br"; }
+.af-wheel { grid-area: wheel; position: relative; min-width: 0; min-height: 300px; }
+.af-card-tl { grid-area: tl; } .af-card-tr { grid-area: tr; } .af-card-bl { grid-area: bl; } .af-card-br { grid-area: br; }
+@container (min-width: 880px) {
+  .af-stage { grid-template-columns: minmax(170px, 240px) minmax(0, 1fr) minmax(170px, 240px); grid-template-areas: "tl wheel tr" "bl wheel br"; grid-template-rows: 1fr 1fr; }
+  .af-card-bl, .af-card-br { align-self: end; }
+  .af-wheel { min-height: 480px; }
+}
+.af-card, .af-panel { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius, 8px); min-width: 0; }
+.af-card { padding: 0.85rem 1rem; }
+.af-card-name, .af-group-name { margin: 0; font-weight: 700; display: flex; gap: 0.5rem; align-items: center; }
+.af-card-name { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.af-card-name::before, .af-group-name::before, .af-d-group::before, .af-tip-name::before { content: ""; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--af-c); }
+.af-card-text { margin: 0; font-size: 0.95rem; color: var(--color-fg-muted); }
+.af-caption { margin: 0; max-width: 78ch; font-size: 0.95rem; color: var(--color-fg-muted); }
+.af-key { display: inline-block; width: 1.4rem; height: 0; border-top: 3px solid var(--color-fg); vertical-align: middle; margin-right: 0.35rem; }
+
+.af-wsvg, .af-hsvg { display: block; width: 100%; height: auto; overflow: visible; }
+.af-wtrack { fill: color-mix(in srgb, var(--af-c) 11%, transparent); stroke: var(--color-bg); stroke-width: 2; }
+.af-wslice { fill: var(--af-c); stroke: var(--color-bg); stroke-width: 2; stroke-linejoin: round; }
+.af-wslice.is-hot { fill: color-mix(in srgb, var(--af-c) 82%, var(--color-fg)); }
+.af-wring { fill: none; stroke: color-mix(in srgb, var(--color-fg) 24%, transparent); stroke-dasharray: 3 3; pointer-events: none; }
+.af-wbench-u { fill: none; stroke: var(--color-bg); stroke-width: 6; pointer-events: none; }
+.af-wbench { fill: none; stroke: var(--color-fg); stroke-width: 3; pointer-events: none; }
+.af-wsel-u { fill: none; stroke: var(--color-bg); stroke-width: 5; pointer-events: none; }
+.af-wsel { fill: none; stroke: var(--color-fg); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+.af-whit { fill: transparent; cursor: pointer; outline: none; }
+.af-whit:focus-visible { stroke: var(--color-fg); stroke-width: 3; stroke-dasharray: 2 3; }
+.af-whub { fill: var(--color-bg); stroke: var(--color-border-line); pointer-events: none; }
+.af-wlabel { fill: var(--color-fg); font-weight: 700; letter-spacing: 0.04em; pointer-events: none; }
+.af-wlabel.is-on { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.af-wlink { stroke: var(--af-c); stroke-width: 1.5; pointer-events: none; }
+.af-wchip { fill: var(--color-bg); stroke: var(--af-c); stroke-width: 1.5; pointer-events: none; }
+.af-wchiptext { fill: var(--color-fg); font-weight: 700; font-variant-numeric: tabular-nums; text-anchor: middle; pointer-events: none; }
+.af-tip { position: absolute; z-index: 5; width: max-content; max-width: min(290px, 86%); pointer-events: none; padding: 0.6rem 0.75rem; background: var(--cds-surface-popover, var(--color-panel)); border: 1px solid var(--cds-border, var(--color-border-line)); border-radius: var(--cds-radius, 8px); box-shadow: var(--cds-shadow-popover, 0 6px 24px rgb(0 0 0 / 0.18)); font-size: 0.9rem; line-height: 1.35; }
+.af-tip-name { display: flex; gap: 0.45rem; align-items: center; font-weight: 700; font-size: 1rem; }
+.af-tip-val { font-variant-numeric: tabular-nums; font-weight: 700; }
+.af-tip-def { color: var(--cds-text-secondary, var(--color-fg-muted)); }
+.af-msg { margin: 0; padding: 2rem 0; text-align: center; color: var(--color-fg-muted); }
+
+.af-panel { padding: 1.1rem 1.25rem; }
+.af-detail { min-height: 12rem; }
+.af-d { display: grid; gap: 1rem 2rem; grid-template-columns: 1fr; align-items: center; }
+@container (min-width: 760px) { .af-d { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.af-d-info { display: grid; gap: 0.45rem; min-width: 0; }
+.af-d-group { display: flex; gap: 0.5rem; align-items: center; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-fg-muted); }
+.af-d-name { margin: 0; font-size: clamp(1.5rem, 4cqi, 2rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+.af-d-def { margin: 0; font-size: 1.02rem; color: var(--color-fg-muted); max-width: 48ch; }
+.af-d-figs { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; }
+.af-d-big { font-family: var(--font-anthropic-serif, inherit); font-weight: 400; font-size: clamp(2.6rem, 8cqi, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.af-d-line { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.af-d-line b { font-weight: 700; }
+.af-d-plot { min-width: 0; }
+.af-hbar { fill: color-mix(in srgb, var(--af-c) 38%, transparent); }
+.af-hbar.is-on { fill: var(--af-c); }
+.af-hbase { stroke: var(--cds-chart-axis, var(--color-border-line)); stroke-width: 1; }
+.af-hval { fill: var(--color-fg-muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; text-anchor: middle; pointer-events: none; }
+.af-hval.is-on { fill: var(--color-fg); font-weight: 800; font-size: 14px; }
+.af-hyear { fill: var(--cds-text-secondary, var(--color-fg-muted)); font-size: 12px; font-variant-numeric: tabular-nums; text-anchor: middle; pointer-events: none; }
+.af-hyear.is-on { fill: var(--color-fg); font-weight: 800; }
+.af-hhit { fill: transparent; cursor: pointer; outline: none; }
+.af-hhit:hover, .af-hhit:focus-visible { fill: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+
+.af-two { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container (min-width: 900px) { .af-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.af-panel-head { display: grid; gap: 0.15rem; margin-bottom: 0.75rem; }
+.af-panel-name { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+.af-board { display: grid; gap: 0.15rem; min-height: 9rem; align-content: start; }
+.af-teamrow { appearance: none; font: inherit; color: inherit; text-align: left; background: none; border: 1px solid transparent; border-radius: 10px; cursor: pointer; display: grid; grid-template-columns: 1.5rem 36px minmax(0, 1fr) 4.2rem; gap: 0.2rem 0.7rem; align-items: center; padding: 0.4rem 0.5rem; width: 100%; }
+.af-teamrow:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
+.af-teamrow[aria-pressed="true"] { border-color: var(--color-fg); }
+.af-rank { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-fg-muted); text-align: right; }
+.af-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: #fff; border: 1px solid var(--color-border-line); }
+.af-teamtext { display: grid; gap: 0.3rem; min-width: 0; }
+.af-teamname { font-weight: 700; font-size: 1.02rem; line-height: 1.2; overflow-wrap: anywhere; }
+.af-track { position: relative; height: 0.7rem; border-radius: 4px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+.af-fill { display: block; height: 100%; border-radius: 4px; background: var(--af-c); min-width: 2px; }
+.af-tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--color-fg); box-shadow: 0 0 0 1.5px var(--color-panel); }
+.af-val { text-align: right; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.af-player { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding: 0.55rem 0.25rem; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 55%, transparent); }
+.af-player:last-child { border-bottom: 0; }
+.af-pname { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.af-psub { font-weight: 400; font-size: 0.92rem; color: var(--color-fg-muted); }
+.af-pcount { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--color-fg-muted); }
+.af-pcount b { font-size: 1.15rem; font-weight: 700; color: var(--color-fg); }
+.af-player .af-track { grid-column: 1 / -1; height: 0.5rem; }
+
+.af-groups { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 760px) { .af-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.af-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border-line); }
+.af-group-name { font-size: 1.15rem; font-weight: 800; }
+.af-usage { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-fg-muted); }
+.af-row { cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 42%); gap: 0.25rem 1rem; align-items: center; padding: 0.65rem 0.25rem; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 55%, transparent); }
+.af-row:hover { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+.af-row-text { display: grid; gap: 0.1rem; min-width: 0; }
+.af-row-name { font-size: 1.02rem; font-weight: 700; }
+.af-row-def { font-size: 0.9rem; color: var(--color-fg-muted); }
+.af-meter { display: grid; grid-template-columns: minmax(0, 1fr) 3.9rem; gap: 0.6rem; align-items: center; }
+.af-notes { border-top: 1px solid var(--color-border-line); padding-top: 0.9rem; }
+.af-notes-sum { cursor: pointer; font-weight: 700; }
+.af-notes-list { margin: 0.75rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; max-width: 76ch; color: var(--color-fg-muted); font-size: 0.97rem; }
+.af-source { margin: 0; font-size: 0.875rem; color: var(--color-fg-muted); max-width: 84ch; }
+</style>
+</head>
+<body>
+
+<div class="af">
+  <header class="af-head">
+    <p class="af-eyebrow">What started players really do on the field</p>
+    <h1 class="af-title" id="affl-identity">AFFL Identity Wheel</h1>
+    <p class="af-take" data-scope="league-offense">The roster habit furthest from the league's own norm in <span data-draw="take-season">—</span> is <b data-draw="take-name">—</b>: <b data-draw="take-own">—</b> against <b data-draw="take-bench">—</b> across its other seasons since 2018.</p>
+    <p class="af-take" data-scope="league-defense" hidden>The clearest gap between the D/STs managers started in <span data-draw="take-season">—</span> and the average NFL defense is <b data-draw="take-name">—</b>: <b data-draw="take-own">—</b> against <b data-draw="take-bench">—</b>.</p>
+    <p class="af-take" data-scope="team" hidden>What sets this team apart from the league in <span data-draw="take-season">—</span> is <b data-draw="take-name">—</b>: <b data-draw="take-own">—</b> against an AFFL average of <b data-draw="take-bench">—</b>.</p>
+  </header>
+
+  <div class="af-bar">
+    <div class="af-tabs" role="tablist" aria-label="Side of the ball">
+      <button class="af-tab" type="button" role="tab" id="tab-offense" data-side="offense" aria-controls="offense" aria-selected="true">Offensive identity</button>
+      <button class="af-tab" type="button" role="tab" id="tab-defense" data-side="defense" aria-controls="defense" aria-selected="false" tabindex="-1">Defensive identity</button>
+    </div>
+    <div class="af-views" role="group" aria-label="View">
+      <button class="af-view" type="button" id="view-chart" data-view="chart" aria-pressed="true">Chart view</button>
+      <button class="af-view" type="button" id="view-list" data-view="list" aria-pressed="false">List view</button>
+    </div>
+  </div>
+
+  <div class="af-controls">
+    <div class="af-control">
+      <label class="af-label" for="team-picker">Team</label>
+      <select class="dash-select af-pick" id="team-picker" data-draw="team" data-source="teams"></select>
+    </div>
+    <div class="af-control">
+      <span class="af-label" id="season-label">Season</span>
+      <div class="af-seasons" id="season-picker" data-draw="seasons" data-source="teams" role="group" aria-labelledby="season-label"></div>
+      <span class="af-small">2026 runs through Week 15.</span>
+    </div>
+  </div>
+
+  <div class="af-who" id="team-header" data-draw="who" data-source="teams"></div>
+
+  <section class="af-side" id="offense" role="tabpanel" aria-labelledby="tab-offense" data-side="offense">
+    <p class="af-desc">How the players AFFL managers start line up, get the ball and move it.</p>
+    <div class="af-chart" data-view="chart">
+      <div class="af-stage">
+        <div class="af-card af-card-tl af-g1">
+          <h3 class="af-card-name">Roster build</h3>
+          <p class="af-card-text">How managers fill the lineup, and where those starters came from.</p>
+        </div>
+        <div class="af-card af-card-tr af-g2">
+          <h3 class="af-card-name">Receiving</h3>
+          <p class="af-card-text">Where started backs, receivers and tight ends get their targets.</p>
+        </div>
+        <div class="af-wheel dash-skeleton" id="offense-wheel" data-embeddable data-draw="wheel" data-side="offense" data-source="rates"></div>
+        <div class="af-card af-card-bl af-g4">
+          <h3 class="af-card-name">Rushing</h3>
+          <p class="af-card-text">How started backs, receivers and tight ends carry it.</p>
+        </div>
+        <div class="af-card af-card-br af-g3">
+          <h3 class="af-card-name">Passing</h3>
+          <p class="af-card-text">How started quarterbacks throw it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="af-list" data-view="list" hidden>
+      <div class="af-groups">
+        <div class="af-group af-g1">
+          <div class="af-group-head"><h3 class="af-group-name">Roster build</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="flexrb"><div class="af-row-text"><span class="af-row-name">Running back in the flex</span><span class="af-row-def">Lineups that used the flex on a running back. The rest are nearly all wide receivers.</span></div><span class="af-meter" data-draw="meter" data-tendency="flexrb">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="stack"><div class="af-row-text"><span class="af-row-name">Quarterback stack</span><span class="af-row-def">Lineups that paired the quarterback with a wide receiver or tight end from his own NFL team.</span></div><span class="af-meter" data-draw="meter" data-tendency="stack">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="drafted"><div class="af-row-text"><span class="af-row-name">Drafted starters</span><span class="af-row-def">Starting spots filled by a player the team drafted itself.</span></div><span class="af-meter" data-draw="meter" data-tendency="drafted">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="picked"><div class="af-row-text"><span class="af-row-name">Picked-up starters</span><span class="af-row-def">Starting spots filled from waivers or free agency. Whatever is left came by trade.</span></div><span class="af-meter" data-draw="meter" data-tendency="picked">—</span></div>
+        </div>
+        <div class="af-group af-g2">
+          <div class="af-group-head"><h3 class="af-group-name">Receiving</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="middle"><div class="af-row-text"><span class="af-row-name">Over the middle</span><span class="af-row-def">Targets thrown over the middle of the field.</span></div><span class="af-meter" data-draw="meter" data-tendency="middle">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="deep"><div class="af-row-text"><span class="af-row-name">Deep targets</span><span class="af-row-def">Targets thrown 20 or more yards past the line of scrimmage.</span></div><span class="af-meter" data-draw="meter" data-tendency="deep">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="redzone"><div class="af-row-text"><span class="af-row-name">Red zone targets</span><span class="af-row-def">Targets that came from inside the 20.</span></div><span class="af-meter" data-draw="meter" data-tendency="redzone">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="endzone"><div class="af-row-text"><span class="af-row-name">End zone targets</span><span class="af-row-def">Targets thrown into the end zone.</span></div><span class="af-meter" data-draw="meter" data-tendency="endzone">—</span></div>
+        </div>
+        <div class="af-group af-g4">
+          <div class="af-group-head"><h3 class="af-group-name">Rushing</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="inside"><div class="af-row-text"><span class="af-row-name">Inside runs</span><span class="af-row-def">Carries up the middle or behind the guards.</span></div><span class="af-meter" data-draw="meter" data-tendency="inside">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="outside"><div class="af-row-text"><span class="af-row-name">Outside runs</span><span class="af-row-def">Carries around the end.</span></div><span class="af-meter" data-draw="meter" data-tendency="outside">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="shotgunrun"><div class="af-row-text"><span class="af-row-name">Shotgun runs</span><span class="af-row-def">Carries with the quarterback in the shotgun.</span></div><span class="af-meter" data-draw="meter" data-tendency="shotgunrun">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="redzonerun"><div class="af-row-text"><span class="af-row-name">Red zone carries</span><span class="af-row-def">Carries that came from inside the 20.</span></div><span class="af-meter" data-draw="meter" data-tendency="redzonerun">—</span></div>
+        </div>
+        <div class="af-group af-g3">
+          <div class="af-group-head"><h3 class="af-group-name">Passing</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="throw10"><div class="af-row-text"><span class="af-row-name">Downfield throws</span><span class="af-row-def">Throws that traveled 10 or more yards in the air.</span></div><span class="af-meter" data-draw="meter" data-tendency="throw10">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="behind"><div class="af-row-text"><span class="af-row-name">At or behind the line</span><span class="af-row-def">Screens, swings and checkdowns caught or dropped at the line of scrimmage or behind it.</span></div><span class="af-meter" data-draw="meter" data-tendency="behind">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="nohuddle"><div class="af-row-text"><span class="af-row-name">No huddle</span><span class="af-row-def">Dropbacks run without a huddle.</span></div><span class="af-meter" data-draw="meter" data-tendency="nohuddle">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="scramble"><div class="af-row-text"><span class="af-row-name">Scrambles</span><span class="af-row-def">Dropbacks where the quarterback took off and ran.</span></div><span class="af-meter" data-draw="meter" data-tendency="scramble">—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-side" id="defense" role="tabpanel" aria-labelledby="tab-defense" data-side="defense" hidden>
+    <p class="af-desc">What the D/STs that AFFL managers start face, and what they do about it.</p>
+    <div class="af-chart" data-view="chart">
+      <div class="af-stage">
+        <div class="af-card af-card-tl af-g1">
+          <h3 class="af-card-name">Game script</h3>
+          <p class="af-card-text">The kind of game a started defense finds itself in.</p>
+        </div>
+        <div class="af-card af-card-tr af-g2">
+          <h3 class="af-card-name">Coverage</h3>
+          <p class="af-card-text">What happens when the ball is in the air.</p>
+        </div>
+        <div class="af-wheel dash-skeleton" id="defense-wheel" data-embeddable data-draw="wheel" data-side="defense" data-source="rates"></div>
+        <div class="af-card af-card-bl af-g4">
+          <h3 class="af-card-name">Up front</h3>
+          <p class="af-card-text">Pressure on the quarterback and stops in the run game.</p>
+        </div>
+        <div class="af-card af-card-br af-g3">
+          <h3 class="af-card-name">How drives end</h3>
+          <p class="af-card-text">What the other offense walks away with.</p>
+        </div>
+      </div>
+    </div>
+    <div class="af-list" data-view="list" hidden>
+      <div class="af-groups">
+        <div class="af-group af-g1">
+          <div class="af-group-head"><h3 class="af-group-name">Game script</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="facepass"><div class="af-row-text"><span class="af-row-name">Passes faced</span><span class="af-row-def">Snaps where the other team dropped back to pass.</span></div><span class="af-meter" data-draw="meter" data-tendency="facepass">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="faceshotgun"><div class="af-row-text"><span class="af-row-name">Shotgun faced</span><span class="af-row-def">Snaps where the other quarterback lined up in the shotgun.</span></div><span class="af-meter" data-draw="meter" data-tendency="faceshotgun">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="facelead"><div class="af-row-text"><span class="af-row-name">Playing with a lead</span><span class="af-row-def">Snaps the defense played while its team was ahead.</span></div><span class="af-meter" data-draw="meter" data-tendency="facelead">—</span></div>
+        </div>
+        <div class="af-group af-g2">
+          <div class="af-group-head"><h3 class="af-group-name">Coverage</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="completions"><div class="af-row-text"><span class="af-row-name">Completions allowed</span><span class="af-row-def">Throws the other team completed.</span></div><span class="af-meter" data-draw="meter" data-tendency="completions">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="face10"><div class="af-row-text"><span class="af-row-name">Downfield throws faced</span><span class="af-row-def">Throws against them that traveled 10 or more yards in the air.</span></div><span class="af-meter" data-draw="meter" data-tendency="face10">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="brokenup"><div class="af-row-text"><span class="af-row-name">Passes broken up</span><span class="af-row-def">Throws a defender got a hand on.</span></div><span class="af-meter" data-draw="meter" data-tendency="brokenup">—</span></div>
+        </div>
+        <div class="af-group af-g4">
+          <div class="af-group-head"><h3 class="af-group-name">Up front</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="sacks"><div class="af-row-text"><span class="af-row-name">Sacks</span><span class="af-row-def">Dropbacks that ended in a sack.</span></div><span class="af-meter" data-draw="meter" data-tendency="sacks">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="hits"><div class="af-row-text"><span class="af-row-name">Sacked or hit</span><span class="af-row-def">Dropbacks where the quarterback was sacked or hit.</span></div><span class="af-meter" data-draw="meter" data-tendency="hits">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="stuffs"><div class="af-row-text"><span class="af-row-name">Run stuffs</span><span class="af-row-def">Runs stopped for no gain or a loss.</span></div><span class="af-meter" data-draw="meter" data-tendency="stuffs">—</span></div>
+        </div>
+        <div class="af-group af-g3">
+          <div class="af-group-head"><h3 class="af-group-name">How drives end</h3><span class="af-usage">How often</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="punts"><div class="af-row-text"><span class="af-row-name">Punts forced</span><span class="af-row-def">Drives against them that ended in a punt.</span></div><span class="af-meter" data-draw="meter" data-tendency="punts">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="takeaways"><div class="af-row-text"><span class="af-row-name">Takeaways</span><span class="af-row-def">Drives against them that ended in an interception or lost fumble.</span></div><span class="af-meter" data-draw="meter" data-tendency="takeaways">—</span></div>
+          <div class="af-row" role="button" tabindex="0" data-tendency="scores"><div class="af-row-text"><span class="af-row-name">Scores allowed</span><span class="af-row-def">Drives against them that ended in a touchdown or field goal.</span></div><span class="af-meter" data-draw="meter" data-tendency="scores">—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="af-caption" data-scope="league-offense"><span class="af-key" aria-hidden="true"></span>The solid mark is the whole NFL over the same weeks. For roster build it is the AFFL's other seasons. <span class="af-chart" data-view="chart">Slice area is true to scale, so the dashed 25%, 50% and 75% rings are not evenly spaced.</span> Pick any slice.</p>
+  <p class="af-caption" data-scope="league-defense" hidden><span class="af-key" aria-hidden="true"></span>The solid mark is every NFL defense over the same weeks. <span class="af-chart" data-view="chart">Slice area is true to scale, so the dashed 25%, 50% and 75% rings are not evenly spaced.</span> Pick any slice.</p>
+  <p class="af-caption" data-scope="team" hidden><span class="af-key" aria-hidden="true"></span>The solid mark is the AFFL average that season. <span class="af-chart" data-view="chart">Slice area is true to scale, so the dashed 25%, 50% and 75% rings are not evenly spaced.</span> Pick any slice.</p>
+
+  <div class="af-panel af-detail" id="history" data-draw="detail" data-source="rates"></div>
+
+  <div class="af-two">
+    <div class="af-panel">
+      <div class="af-panel-head"><h2 class="af-panel-name" id="all-teams">All 12 teams</h2><span class="af-small">Ranked on the picked slice. The solid mark is the AFFL average. Pick a team to load its wheel.</span></div>
+      <div class="af-board" data-draw="board" data-source="rates teams"></div>
+    </div>
+    <div class="af-panel">
+      <div class="af-panel-head"><h2 class="af-panel-name" id="players-behind-it">Players behind it</h2><span class="af-small">Counts only the weeks each player was in a starting lineup.</span></div>
+      <div class="af-board" data-draw="drivers" data-source="player_totals players stacks"></div>
+    </div>
+  </div>
+
+  <details class="af-notes" id="how-it-works">
+    <summary class="af-notes-sum">How the players were joined</summary>
+    <ul class="af-notes-list">
+      <li>Every AFFL starting lineup from 2018 on was matched, week by week, to the NFL plays those players were part of. Bench weeks do not count. Kickers count only toward how a roster was built.</li>
+      <li>The match was checked against official box scores each season: more than 99% of throws, targets and carries landed on the right starter.</li>
+      <li>A started D/ST gets every regular snap its NFL defense faced that week.</li>
+      <li>One team has about 15 lineups a season, so its roster-build slices move about 7 points for every single lineup. The league view is much steadier.</li>
+      <li>The tendency named at the top is the gap least likely to be chance given how many plays are behind it, which is not always the biggest gap in points.</li>
+      <li>Teams follow the manager and carry their current name in every season.</li>
+      <li>Not here yet: personnel groupings, motion, play action, route direction and man or zone. The play files used here do not chart them.</li>
+    </ul>
+  </details>
+
+  <p class="af-source">AFFL lineups come from ESPN by way of the league database. NFL plays come from nflverse play-by-play. The wheel design follows the League Identity chart on the NFL Next Gen Stats trends page.</p>
+</div>
+
+<script src="dash.js"></script>
+<script src="logos.js"></script>
+<script>
+const SIDES = {
+  offense: [
+    { cls: 'af-g1', name: 'Roster build', stats: [['flexrb', 'RB flex', 'lineups'], ['stack', 'QB stack', 'lineups'], ['drafted', 'Drafted', 'starts'], ['picked', 'Picked up', 'starts']] },
+    { cls: 'af-g2', name: 'Receiving', stats: [['middle', 'Middle', 'targets'], ['deep', '20+ air yards', 'targets'], ['redzone', 'Red zone', 'targets'], ['endzone', 'End zone', 'targets']] },
+    { cls: 'af-g3', name: 'Passing', stats: [['throw10', '10+ air yards', 'throws'], ['behind', 'Behind line', 'throws'], ['nohuddle', 'No huddle', 'dropbacks'], ['scramble', 'Scramble', 'dropbacks']] },
+    { cls: 'af-g4', name: 'Rushing', stats: [['inside', 'Inside', 'carries'], ['outside', 'Outside', 'carries'], ['shotgunrun', 'Shotgun', 'carries'], ['redzonerun', 'Red zone', 'carries']] },
+  ],
+  defense: [
+    { cls: 'af-g1', name: 'Game script', stats: [['facepass', 'Pass faced', 'snaps'], ['faceshotgun', 'Shotgun faced', 'snaps'], ['facelead', 'With a lead', 'snaps']] },
+    { cls: 'af-g2', name: 'Coverage', stats: [['completions', 'Completions', 'throws'], ['face10', '10+ air yards', 'throws'], ['brokenup', 'Broken up', 'throws']] },
+    { cls: 'af-g3', name: 'How drives end', stats: [['punts', 'Punts', 'drives'], ['takeaways', 'Takeaways', 'drives'], ['scores', 'Scores allowed', 'drives']] },
+    { cls: 'af-g4', name: 'Up front', stats: [['sacks', 'Sacks', 'dropbacks'], ['hits', 'Sacked or hit', 'dropbacks'], ['stuffs', 'Run stuffs', 'runs']] },
+  ],
+};
+/* which player columns hold each tendency: [times it happened, chances] */
+const COLS = {
+  flexrb: ['flex_rb', 'starts'], drafted: ['drafted', 'starts'], picked: ['picked_up', 'starts'],
+  middle: ['mid', 'tgt'], deep: ['deep', 'tgt'], redzone: ['rz', 'tgt'], endzone: ['ez', 'tgt'],
+  throw10: ['p10', 'thr'], behind: ['pbl', 'thr'], nohuddle: ['nh', 'db'], scramble: ['scr', 'db'],
+  inside: ['ins', 'car'], outside: ['outs', 'car'], shotgunrun: ['cgun', 'car'], redzonerun: ['crz', 'car'],
+  facepass: ['fpass', 'snaps'], faceshotgun: ['fgun', 'snaps'], facelead: ['flead', 'snaps'],
+  completions: ['dcmp', 'dthr'], face10: ['d10', 'dthr'], brokenup: ['dpbu', 'dthr'],
+  punts: ['dpunt', 'drv'], takeaways: ['dto', 'drv'], scores: ['dsc', 'drv'],
+  sacks: ['dsk', 'ddb'], hits: ['dhit', 'ddb'], stuffs: ['dstuff', 'drun'],
+};
+const LEAGUE = 'AFFL'; const OTHER = 'AFFL_OTHER';
+const ROSTER = ['flexrb', 'stack', 'drafted', 'picked'];
+const SVGNS = 'http://www.w3.org/2000/svg';
+const state = { side: 'offense', season: null, team: LEAGUE, stat: { offense: null, defense: null } };
+
+['players', 'teams', 'stacks', 'nfl'].forEach((id) => dash.loader(id, {
+  description: 'Turns the file\u2019s column list and rows into a table.',
+  fn: ({ answer }) => answer.rows.map((row) => Object.fromEntries(answer.columns.map((name, i) => [name, row[i]]))),
+}));
+
+dash.calc('rates', {
+  title: 'How often, by team and season',
+  description: 'Times it happened divided by chances, added up from the player rows. AFFL is all teams together, AFFL_OTHER is the AFFL\u2019s other seasons, and NFL is every NFL player or defense over the same weeks.',
+  inputs: ['players', 'teams', 'nfl'],
+  fn: (players, teams, nfl) => {
+    const parts = {
+      drafted: ['drafted', 'starts'], picked: ['picked_up', 'starts'],
+      middle: ['mid', 'tgt'], deep: ['deep', 'tgt'], redzone: ['rz', 'tgt'], endzone: ['ez', 'tgt'],
+      throw10: ['p10', 'thr'], behind: ['pbl', 'thr'], nohuddle: ['nh', 'db'], scramble: ['scr', 'db'],
+      inside: ['ins', 'car'], outside: ['outs', 'car'], shotgunrun: ['cgun', 'car'], redzonerun: ['crz', 'car'],
+      facepass: ['fpass', 'snaps'], faceshotgun: ['fgun', 'snaps'], facelead: ['flead', 'snaps'],
+      completions: ['dcmp', 'dthr'], face10: ['d10', 'dthr'], brokenup: ['dpbu', 'dthr'],
+      punts: ['dpunt', 'drv'], takeaways: ['dto', 'drv'], scores: ['dsc', 'drv'],
+      sacks: ['dsk', 'ddb'], hits: ['dhit', 'ddb'], stuffs: ['dstuff', 'drun'],
+    };
+    const sums = new Map();
+    const add = (scope, season, tendency, hits, chances) => {
+      const key = scope + '|' + season + '|' + tendency;
+      const row = sums.get(key) || { scope, season, tendency, hits: 0, chances: 0 };
+      row.hits += hits; row.chances += chances;
+      sums.set(key, row);
+    };
+    players.forEach((row) => {
+      [row.owner_id, 'AFFL'].forEach((scope) => {
+        add(scope, row.season, 'flexrb', row.flex_rb, 0);
+        Object.entries(parts).forEach(([tendency, [hits, chances]]) => {
+          if (row[chances]) add(scope, row.season, tendency, row[hits] || 0, row[chances]);
+        });
+      });
+    });
+    teams.forEach((row) => {
+      [row.owner_id, 'AFFL'].forEach((scope) => {
+        add(scope, row.season, 'flexrb', 0, row.lineups);
+        add(scope, row.season, 'stack', row.stack_lineups, row.lineups);
+      });
+    });
+    nfl.forEach((row) => add('NFL', row.season, row.tendency, row.hits, row.chances));
+    const league = [...sums.values()].filter((row) => row.scope === 'AFFL');
+    league.forEach((row) => league.forEach((other) => {
+      if (other.tendency === row.tendency && other.season !== row.season) add('AFFL_OTHER', row.season, row.tendency, other.hits, other.chances);
+    }));
+    return [...sums.values()].filter((row) => row.chances > 0).map((row) => ({ ...row, pct: Math.round(1000 * row.hits / row.chances) / 10 }));
+  },
+});
+
+dash.calc('player_totals', {
+  title: 'Player totals across all AFFL teams',
+  description: 'The same player rows added up by season, for players started by more than one AFFL team.',
+  inputs: ['players'],
+  fn: (players) => {
+    const sums = new Map();
+    players.forEach((row) => {
+      const key = row.season + '|' + row.player_id;
+      const total = sums.get(key);
+      if (!total) { sums.set(key, { ...row, affl_teams: 1 }); return; }
+      total.affl_teams += 1;
+      Object.keys(row).forEach((name) => {
+        if (!['season', 'owner_id', 'player_id', 'player', 'position'].includes(name)) total[name] = (total[name] || 0) + (row[name] || 0);
+      });
+    });
+    return [...sums.values()];
+  },
+});
+
+function svg(tag, attrs, parent) {
+  const node = document.createElementNS(SVGNS, tag);
+  for (const key in attrs) node.setAttribute(key, attrs[key]);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function html(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function mark(node, source, field, where) {
+  node.setAttribute('data-source', source);
+  node.setAttribute('data-field', field);
+  node.setAttribute('data-where', Object.entries(where).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'));
+  return node;
+}
+function rows(id) {
+  const got = dash.data(id);
+  return got.status === 'ok' && Array.isArray(got.data) ? got.data : null;
+}
+function failed(...ids) { return ids.some((id) => dash.data(id).status === 'error'); }
+function placeholder(el, ...ids) { el.replaceChildren(html('p', 'af-msg', failed(...ids) ? 'Failed to load' : '\u2014')); }
+const one = (n) => n.toFixed(1) + '%';
+const whole = (row) => Math.round(100 * row.hits / row.chances) + '%';
+
+let cache = { from: null };
+function model() {
+  const rates = rows('rates'); const teams = rows('teams');
+  if (!rates || !teams) return null;
+  if (cache.from !== rates || cache.teams !== teams) {
+    const at = new Map(rates.map((row) => [row.scope + '|' + row.season + '|' + row.tendency, row]));
+    const seasons = [...new Set(teams.map((row) => row.season))].sort((a, b) => a - b);
+    const byOwner = new Map();
+    teams.forEach((row) => { if (!byOwner.has(row.owner_id)) byOwner.set(row.owner_id, []); byOwner.get(row.owner_id).push(row); });
+    byOwner.forEach((list) => list.sort((a, b) => a.season - b.season));
+    cache = { from: rates, teams, at, seasons, byOwner, latest: seasons[seasons.length - 1] };
+  }
+  const season = cache.seasons.includes(state.season) ? state.season : cache.latest;
+  const inLeague = state.team !== LEAGUE && (cache.byOwner.get(state.team) || []).some((row) => row.season === season);
+  const scope = inLeague ? state.team : LEAGUE;
+  return { ...cache, season, scope, bench: (id) => (scope !== LEAGUE ? LEAGUE : ROSTER.includes(id) ? OTHER : 'NFL'), rate: (who, when, id) => cache.at.get(who + '|' + when + '|' + id) };
+}
+const nameOf = (m, owner) => { const list = m.byOwner.get(owner); return list ? list[list.length - 1].team : ''; };
+function statsOf(side) { return SIDES[side].flatMap((group) => group.stats.map(([id, short, unit]) => ({ id, short, unit, group }))); }
+function wordsFor(id) {
+  const row = document.querySelector('.af-row[data-tendency="' + id + '"]');
+  const read = (cls) => { const node = row && row.querySelector(cls); return node ? node.textContent.trim() : ''; };
+  return { name: read('.af-row-name'), def: read('.af-row-def') };
+}
+/* the gap least likely to be chance: difference over its sampling error */
+function standout(m, side) {
+  let best = null;
+  statsOf(side).filter((stat) => m.scope !== LEAGUE || side === 'defense' || ROSTER.includes(stat.id)).forEach((stat) => {
+    const own = m.rate(m.scope, m.season, stat.id); const ref = m.rate(m.bench(stat.id), m.season, stat.id);
+    if (!own || !ref) return;
+    const p = ref.hits / ref.chances;
+    const score = Math.abs(own.hits / own.chances - p) / Math.sqrt(Math.max(p * (1 - p), 0.0001) / own.chances);
+    if (!best || score > best.score) best = { id: stat.id, score, own, ref };
+  });
+  return best;
+}
+function picked(m, side) {
+  const list = statsOf(side);
+  if (list.some((stat) => stat.id === state.stat[side])) return state.stat[side];
+  const top = standout(m, side);
+  return top ? top.id : list[0].id;
+}
+function sync() {
+  const m = model();
+  const team = m ? m.scope !== LEAGUE : false;
+  const showing = team ? ['team'] : ['league', 'league-' + state.side];
+  document.querySelectorAll('[data-scope]').forEach((node) => { node.hidden = !showing.includes(node.dataset.scope); });
+}
+function redraw() {
+  sync();
+  ['take-season', 'take-name', 'take-own', 'take-bench', 'team', 'seasons', 'who', 'wheel', 'meter', 'detail', 'board', 'drivers'].forEach((name) => dash.draw(name));
+}
+function pressable(node, run) {
+  node.addEventListener('click', run);
+  node.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); run(); } });
+}
+function setTeam(owner) {
+  state.team = owner;
+  const m = model();
+  if (m && owner !== LEAGUE) {
+    const list = m.byOwner.get(owner);
+    if (list && !list.some((row) => row.season === m.season)) state.season = list[list.length - 1].season;
+  }
+  redraw();
+}
+const logoOf = (owner) => (window.AFFL_LOGOS || {})[owner] || '';
+function logoImg(owner, cls) {
+  const img = html('img', cls); img.alt = ''; img.src = logoOf(owner); return img;
+}
+dash.onData(sync);
+
+/* headline sentence */
+function take(el, fill) {
+  const m = model(); const top = m && standout(m, state.side);
+  if (!top) { el.textContent = '\u2014'; return; }
+  el.replaceChildren(fill(m, top));
+}
+dash.draw('take-season', (el) => take(el, (m) => document.createTextNode(String(m.season))));
+dash.draw('take-name', (el) => take(el, (m, top) => document.createTextNode(wordsFor(top.id).name.toLowerCase().replace('nfl', 'NFL'))));
+dash.draw('take-own', (el) => take(el, (m, top) => mark(html('span', '', one(top.own.pct)), 'rates', 'pct', { scope: m.scope, season: m.season, tendency: top.id })));
+dash.draw('take-bench', (el) => take(el, (m, top) => mark(html('span', '', one(top.ref.pct)), 'rates', 'pct', { scope: m.bench(top.id), season: m.season, tendency: top.id })));
+
+/* team and season pickers */
+dash.draw('team', (sel) => {
+  const m = model();
+  if (!m) { sel.replaceChildren(); return; }
+  const current = []; const former = [];
+  m.byOwner.forEach((list, owner) => {
+    const last = list[list.length - 1];
+    (last.season === m.latest ? current : former).push(new Option(last.team, owner));
+  });
+  const sorted = (list) => list.sort((a, b) => a.text.localeCompare(b.text));
+  const groupA = html('optgroup'); groupA.label = m.latest + ' teams'; groupA.append(...sorted(current));
+  const groupB = html('optgroup'); groupB.label = 'Former teams'; groupB.append(...sorted(former));
+  sel.replaceChildren(new Option('Whole league', LEAGUE), groupA, ...(former.length ? [groupB] : []));
+  sel.value = m.scope;
+  sel.onchange = () => setTeam(sel.value);
+});
+dash.draw('seasons', (el) => {
+  const m = model();
+  if (!m) { el.replaceChildren(); return; }
+  let buttons = [...el.querySelectorAll('.af-season')];
+  if (buttons.length !== m.seasons.length) {
+    buttons = m.seasons.map((season) => {
+      const button = html('button', 'af-season', String(season));
+      button.type = 'button'; button.dataset.season = season;
+      button.addEventListener('click', () => { state.season = season; redraw(); });
+      return button;
+    });
+    el.replaceChildren(...buttons);
+  }
+  const played = m.scope === LEAGUE ? null : new Set(m.byOwner.get(m.scope).map((row) => row.season));
+  buttons.forEach((button) => {
+    const season = Number(button.dataset.season);
+    button.setAttribute('aria-pressed', String(season === m.season));
+    button.disabled = Boolean(played && !played.has(season));
+  });
+});
+dash.draw('who', (el) => {
+  const m = model();
+  if (!m) { placeholder(el, 'teams', 'players', 'nfl'); return; }
+  const text = html('div');
+  if (m.scope === LEAGUE) {
+    text.append(html('h2', 'af-who-name', 'The whole league'));
+    text.append(html('p', 'af-who-sub', m.teams.filter((row) => row.season === m.season).length + ' teams, every starting lineup of ' + m.season));
+  } else {
+    const row = m.byOwner.get(m.scope).find((item) => item.season === m.season);
+    const where = { season: m.season, owner_id: m.scope };
+    text.append(html('h2', 'af-who-name', nameOf(m, m.scope)));
+    const sub = html('p', 'af-who-sub');
+    sub.append(mark(html('span', '', row.manager), 'teams', 'manager', where), ' \u00b7 ', mark(html('span', '', String(row.wins)), 'teams', 'wins', where), '-', mark(html('span', '', String(row.losses)), 'teams', 'losses', where));
+    if (row.ties) sub.append('-', mark(html('span', '', String(row.ties)), 'teams', 'ties', where));
+    sub.append(' in the ' + m.season + ' regular season');
+    text.append(sub);
+  }
+  el.replaceChildren(logoImg(m.scope, 'af-who-logo'), text);
+});
+
+/* the identity wheel */
+dash.draw('wheel', (el) => {
+  const side = el.dataset.side;
+  if (['rates', 'teams'].some((id) => dash.data(id).status === 'loading')) return;
+  el.classList.remove('dash-skeleton');
+  const m = model();
+  if (!m) { placeholder(el, 'players', 'teams', 'nfl', 'rates'); return; }
+  const chosen = picked(m, side);
+  const focused = el.contains(document.activeElement) ? document.activeElement.getAttribute('data-tendency') : null;
+
+  const W = Math.max(250, el.clientWidth);
+  const wide = W >= 600; const mid = W >= 440;
+  const margin = wide ? 136 : mid ? 104 : 78;
+  const pad = wide ? 30 : 36;
+  const labelSize = wide ? 13 : mid ? 11.5 : 10;
+  const D = Math.max(140, Math.min(W - 2 * margin, 500));
+  const R = D / 2; const r0 = 0.18 * R; const cx = W / 2; const cy = pad + R; const H = D + 2 * pad;
+  const big = R >= 150;
+  const chipW = big ? 44 : 33; const chipH = big ? 22 : 17; const chipSize = big ? 13 : 10.5;
+  const radius = (value) => Math.sqrt(r0 * r0 + (R * R - r0 * r0) * Math.min(100, Math.max(0, value)) / 100);
+  const point = (angle, r) => [cx + r * Math.sin(angle), cy - r * Math.cos(angle)];
+  const fix = (n) => Math.round(n * 100) / 100;
+  const arc = (a0, a1, r) => { const [x0, y0] = point(a0, r); const [x1, y1] = point(a1, r); return 'M' + fix(x0) + ',' + fix(y0) + 'A' + fix(r) + ',' + fix(r) + ' 0 0 1 ' + fix(x1) + ',' + fix(y1); };
+  const sector = (a0, a1, inner, outer) => {
+    const [x2, y2] = point(a1, inner); const [x3, y3] = point(a0, inner);
+    return arc(a0, a1, outer) + 'L' + fix(x2) + ',' + fix(y2) + 'A' + fix(inner) + ',' + fix(inner) + ' 0 0 0 ' + fix(x3) + ',' + fix(y3) + 'Z';
+  };
+  const groups = SIDES[side]; const slices = [];
+  groups.forEach((group, g) => {
+    const span = 2 * Math.PI / groups.length; const step = span / group.stats.length;
+    group.stats.forEach(([id, short, unit], s) => {
+      const a0 = -Math.PI / 2 + g * span + s * step;
+      const own = m.rate(m.scope, m.season, id); const ref = m.rate(m.bench(id), m.season, id);
+      slices.push({ id, short, unit, group, a0, a1: a0 + step, mid: a0 + step / 2, own, ref, value: own ? own.pct : 0 });
+    });
+  });
+  const who = m.scope === LEAGUE ? 'Whole league' : nameOf(m, m.scope);
+  const root = svg('svg', { class: 'af-wsvg', viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': who + ', ' + m.season + ', ' + side + ' identity wheel.' });
+  const layer = () => svg('g', {}, root);
+  const tracks = layer(); const fills = layer(); const rings = layer(); const benches = layer(); const marks = layer(); const hits = layer(); const labels = layer(); const chips = layer();
+  slices.forEach((slice) => {
+    svg('path', { class: 'af-wtrack ' + slice.group.cls, d: sector(slice.a0, slice.a1, r0, R) }, tracks);
+    slice.fill = svg('path', { class: 'af-wslice ' + slice.group.cls, d: sector(slice.a0, slice.a1, r0, radius(slice.value)) }, fills);
+    if (slice.ref) {
+      const inset = 0.03; const d = arc(slice.a0 + inset, slice.a1 - inset, radius(slice.ref.pct));
+      svg('path', { class: 'af-wbench-u', d }, benches); svg('path', { class: 'af-wbench', d }, benches);
+    }
+  });
+  [25, 50, 75].forEach((value) => svg('circle', { class: 'af-wring', cx, cy, r: fix(radius(value)) }, rings));
+  const on = slices.find((slice) => slice.id === chosen);
+  if (on) { const d = sector(on.a0, on.a1, r0, R); svg('path', { class: 'af-wsel-u', d }, marks); svg('path', { class: 'af-wsel', d }, marks); }
+  svg('circle', { class: 'af-whub', cx, cy, r: fix(r0 - 1) }, marks);
+  const clip = 'af-hub-' + side;
+  svg('circle', { cx, cy, r: fix(r0 - 3) }, svg('clipPath', { id: clip }, svg('defs', {}, root)));
+  svg('image', { href: logoOf(m.scope), x: fix(cx - r0 + 3), y: fix(cy - r0 + 3), width: fix(2 * r0 - 6), height: fix(2 * r0 - 6), preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + clip + ')', 'pointer-events': 'none' }, marks);
+
+  const tip = html('div', 'af-tip'); tip.style.display = 'none';
+  const benchName = (id) => ({ [LEAGUE]: 'AFFL average', [OTHER]: 'Other AFFL seasons', NFL: 'NFL' })[m.bench(id)];
+  const showTip = (slice, x, y) => {
+    const words = wordsFor(slice.id);
+    const lines = [html('div', 'af-tip-name ' + slice.group.cls, words.name || slice.short)];
+    lines.push(html('div', 'af-tip-val', slice.own ? one(slice.own.pct) + ' (' + slice.own.hits.toLocaleString('en-US') + ' of ' + slice.own.chances.toLocaleString('en-US') + ' ' + slice.unit + ')' : 'Nothing to count'));
+    if (slice.ref) lines.push(html('div', '', benchName(slice.id) + ' ' + one(slice.ref.pct)));
+    lines.push(html('div', 'af-tip-def', words.def));
+    tip.replaceChildren(...lines); tip.style.display = 'block';
+    const box = el.getBoundingClientRect(); const tw = tip.offsetWidth; const th = tip.offsetHeight;
+    let left = x - box.left + 14; let top = y - box.top + 14;
+    if (left + tw > box.width - 4) left = Math.max(4, x - box.left - tw - 14);
+    if (top + th > box.height - 4) top = Math.max(4, y - box.top - th - 14);
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  };
+  const hideTip = () => { tip.style.display = 'none'; };
+  slices.forEach((slice) => {
+    const words = wordsFor(slice.id);
+    const hit = svg('path', { class: 'af-whit', d: sector(slice.a0, slice.a1, r0, R), tabindex: '0', role: 'button', 'data-tendency': slice.id, 'aria-label': (words.name || slice.short) + ', ' + (slice.own ? one(slice.own.pct) : 'nothing to count') + '. Show details.' }, hits);
+    hit.addEventListener('pointerenter', (event) => { slice.fill.classList.add('is-hot'); showTip(slice, event.clientX, event.clientY); });
+    hit.addEventListener('pointermove', (event) => showTip(slice, event.clientX, event.clientY));
+    hit.addEventListener('pointerleave', () => { slice.fill.classList.remove('is-hot'); hideTip(); });
+    hit.addEventListener('focus', () => {
+      if (!hit.matches(':focus-visible')) return;
+      const box = root.getBoundingClientRect(); const [px, py] = point(slice.mid, radius(slice.value));
+      showTip(slice, box.left + px * box.width / W, box.top + py * box.height / H);
+    });
+    hit.addEventListener('blur', hideTip);
+    pressable(hit, () => { state.stat[side] = slice.id; redraw(); });
+  });
+  el.replaceChildren(root, tip);
+
+  const lineH = labelSize * 1.18;
+  slices.forEach((slice) => {
+    const right = Math.sin(slice.mid) >= 0;
+    const [x, y] = point(slice.mid, R + (wide ? 14 : 9));
+    const text = svg('text', { class: 'af-wlabel' + (slice.id === chosen ? ' is-on' : ''), 'font-size': labelSize, 'text-anchor': right ? 'start' : 'end' }, labels);
+    const label = slice.short.toUpperCase(); text.textContent = label;
+    let lines = [label];
+    if (text.getComputedTextLength() > (right ? W - x : x) - 2) {
+      let best = null;
+      for (let i = 1; i < label.length; i++) {
+        if (label[i - 1] !== ' ' && label[i - 1] !== '-') continue;
+        const a = label.slice(0, i).trim(); const b = label.slice(i).trim(); const worst = Math.max(a.length, b.length);
+        if (!best || worst < best.worst) best = { a, b, worst };
+      }
+      if (best) lines = [best.a, best.b];
+    }
+    const blockY = y - Math.cos(slice.mid) * (lines.length * lineH / 2);
+    text.textContent = '';
+    lines.forEach((line, i) => { svg('tspan', { x: fix(x), y: fix(blockY - (lines.length - 1) * lineH / 2 + i * lineH + labelSize * 0.35) }, text).textContent = line; });
+  });
+
+  /* chips sit just past the slice tip or its mark, pushed outward when they would overlap */
+  const placed = [];
+  const overlaps = (a, b) => Math.abs(a.x - b.x) < chipW + 2 && Math.abs(a.y - b.y) < chipH + 2;
+  slices.filter((slice) => slice.own).sort((a, b) => b.value - a.value).forEach((slice) => {
+    const tipR = radius(slice.value); const edge = Math.max(tipR, slice.ref ? radius(slice.ref.pct) : 0);
+    const maxR = R - chipH / 2 - 1;
+    let r = Math.min(maxR, Math.max(r0 + chipH / 2 + 3, edge + chipH / 2 + 5));
+    let spot = point(slice.mid, r);
+    while (r < maxR && placed.some((other) => overlaps({ x: spot[0], y: spot[1] }, other))) { r = Math.min(maxR, r + 2); spot = point(slice.mid, r); }
+    placed.push({ x: spot[0], y: spot[1] });
+    const group = svg('g', { class: slice.group.cls }, chips);
+    if (r - edge > chipH + 6) { const [tx, ty] = point(slice.mid, edge + 4); svg('line', { class: 'af-wlink', x1: fix(tx), y1: fix(ty), x2: fix(spot[0]), y2: fix(spot[1]) }, group); }
+    svg('rect', { class: 'af-wchip', x: fix(spot[0] - chipW / 2), y: fix(spot[1] - chipH / 2), width: chipW, height: chipH, rx: 4 }, group);
+    svg('text', { class: 'af-wchiptext', x: fix(spot[0]), y: fix(spot[1]), dy: '0.36em', 'font-size': chipSize }, group).textContent = whole(slice.own);
+  });
+  if (focused) { const again = el.querySelector('.af-whit[data-tendency="' + focused + '"]'); if (again) again.focus(); }
+});
+
+/* picked slice: number, comparison, history */
+dash.draw('detail', (el) => {
+  const m = model();
+  if (!m) { placeholder(el, 'players', 'teams', 'nfl', 'rates'); return; }
+  const id = picked(m, state.side); const stat = statsOf(state.side).find((item) => item.id === id); const words = wordsFor(id);
+  const own = m.rate(m.scope, m.season, id); const ref = m.rate(m.bench(id), m.season, id);
+  const focused = el.contains(document.activeElement) ? document.activeElement.getAttribute('data-season') : null;
+  const wrap = html('div', 'af-d ' + stat.group.cls); const info = html('div', 'af-d-info');
+  info.append(html('div', 'af-d-group', stat.group.name), html('h2', 'af-d-name', words.name), html('p', 'af-d-def', words.def));
+  if (own) {
+    const where = { scope: m.scope, season: m.season, tendency: id };
+    const figs = html('div', 'af-d-figs');
+    const count = html('span', 'af-small');
+    count.append(mark(html('span', '', own.hits.toLocaleString('en-US')), 'rates', 'hits', where), ' of ', mark(html('span', '', own.chances.toLocaleString('en-US')), 'rates', 'chances', where), ' ' + stat.unit + ' in ' + m.season);
+    figs.append(mark(html('span', 'af-d-big', one(own.pct)), 'rates', 'pct', where), count);
+    info.append(figs);
+  }
+  if (ref) {
+    const line = html('div', 'af-d-line');
+    line.append(({ [LEAGUE]: 'AFFL average: ', [OTHER]: 'The AFFL\u2019s other seasons: ', NFL: 'All of the NFL: ' })[m.bench(id)], mark(html('b', '', one(ref.pct)), 'rates', 'pct', { scope: m.bench(id), season: m.season, tendency: id }));
+    info.append(line);
+  }
+  const plot = html('div', 'af-d-plot'); wrap.append(info, plot); el.replaceChildren(wrap);
+
+  const W = Math.max(240, plot.clientWidth); const H = 190; const top = 26; const bottom = 26;
+  const band = W / m.seasons.length; const barW = Math.min(50, band * 0.64);
+  const mine = m.seasons.map((season) => m.rate(m.scope, season, id)); const theirs = m.seasons.map((season) => (m.bench(id) === OTHER ? undefined : m.rate(m.bench(id), season, id)));
+  const peak = Math.max(1, ...mine.concat(theirs).filter(Boolean).map((row) => row.pct));
+  const scale = (v) => (H - top - bottom) * v / peak; const baseY = H - bottom;
+  const root = svg('svg', { class: 'af-hsvg', viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': words.name + ' by season.' }, plot);
+  m.seasons.forEach((season, i) => {
+    const row = mine[i]; const x = i * band + band / 2; const on = season === m.season;
+    if (row) {
+      const h = Math.max(1, scale(row.pct)); const r = Math.min(4, h / 2); const left = x - barW / 2; const y = baseY - h;
+      svg('path', { class: 'af-hbar' + (on ? ' is-on' : ''), d: 'M' + left + ',' + baseY + 'V' + (y + r) + 'Q' + left + ',' + y + ' ' + (left + r) + ',' + y + 'H' + (left + barW - r) + 'Q' + (left + barW) + ',' + y + ' ' + (left + barW) + ',' + (y + r) + 'V' + baseY + 'Z' }, root);
+      let topY = y;
+      if (theirs[i]) {
+        const ty = baseY - scale(theirs[i].pct); topY = Math.min(y, ty);
+        const d = 'M' + (x - barW / 2 - 3) + ',' + ty + 'H' + (x + barW / 2 + 3);
+        svg('path', { class: 'af-wbench-u', d, style: 'stroke:var(--color-panel)' }, root); svg('path', { class: 'af-wbench', d }, root);
+      }
+      svg('text', { class: 'af-hval' + (on ? ' is-on' : ''), x, y: topY - 8 }, root).textContent = whole(row);
+    }
+    svg('text', { class: 'af-hyear' + (on ? ' is-on' : ''), x, y: H - 7 }, root).textContent = band >= 44 ? String(season) : '\u2019' + String(season).slice(2);
+    if (!row) return;
+    const hit = svg('rect', { class: 'af-hhit', x: i * band + 1, y: 0, width: band - 2, height: H, rx: 4, tabindex: '0', role: 'button', 'data-season': season, 'aria-label': season + ': ' + one(row.pct) + (theirs[i] ? ', compared with ' + one(theirs[i].pct) : '') + '. Show this season.' }, root);
+    pressable(hit, () => { state.season = season; redraw(); });
+  });
+  svg('line', { class: 'af-hbase', x1: 0, x2: W, y1: baseY, y2: baseY }, root);
+  if (focused) { const again = el.querySelector('.af-hhit[data-season="' + focused + '"]'); if (again) again.focus(); }
+});
+
+/* all teams ranked on the picked slice */
+dash.draw('board', (el) => {
+  const m = model();
+  if (!m) { placeholder(el, 'players', 'teams', 'nfl', 'rates'); return; }
+  const id = picked(m, state.side); const stat = statsOf(state.side).find((item) => item.id === id);
+  const focused = el.contains(document.activeElement) ? document.activeElement.getAttribute('data-owner') : null;
+  const list = m.teams.filter((row) => row.season === m.season).map((row) => ({ row, rate: m.rate(row.owner_id, m.season, id) })).filter((item) => item.rate)
+    .sort((a, b) => b.rate.hits / b.rate.chances - a.rate.hits / a.rate.chances || nameOf(m, a.row.owner_id).localeCompare(nameOf(m, b.row.owner_id)));
+  const league = m.rate(LEAGUE, m.season, id);
+  const peak = Math.max(1, ...list.map((item) => item.rate.pct));
+  el.replaceChildren(...list.map((item) => {
+    const owner = item.row.owner_id; const row = html('button', 'af-teamrow ' + stat.group.cls);
+    row.type = 'button'; row.dataset.owner = owner; row.setAttribute('aria-pressed', String(owner === m.scope));
+    const rank = 1 + list.filter((other) => other.rate.pct > item.rate.pct).length;
+    const text = html('span', 'af-teamtext'); const track = html('span', 'af-track'); const fill = html('span', 'af-fill'); const tick = html('span', 'af-tick');
+    fill.style.width = 100 * item.rate.pct / peak + '%'; tick.style.left = 100 * league.pct / peak + '%';
+    track.append(fill, tick); text.append(html('span', 'af-teamname', nameOf(m, owner)), track);
+    row.append(html('span', 'af-rank', String(rank)), logoImg(owner, 'af-logo'), text, mark(html('span', 'af-val', one(item.rate.pct)), 'rates', 'pct', { scope: owner, season: m.season, tendency: id }));
+    row.addEventListener('click', () => setTeam(owner === m.scope ? LEAGUE : owner));
+    return row;
+  }));
+  if (focused) { const again = el.querySelector('[data-owner="' + focused + '"]'); if (again) again.focus(); }
+});
+
+/* players behind the picked slice */
+dash.draw('drivers', (el) => {
+  const m = model(); const id = m ? picked(m, state.side) : null;
+  const league = m && m.scope === LEAGUE; const source = id === 'stack' ? 'stacks' : league ? 'player_totals' : 'players';
+  const data = m && rows(source);
+  if (!data) { placeholder(el, 'players', 'stacks', 'teams', 'nfl'); return; }
+  const stat = statsOf(state.side).find((item) => item.id === id);
+  const mine = data.filter((row) => row.season === m.season && (league || row.owner_id === m.scope));
+  let list;
+  if (id === 'stack') {
+    list = mine.map((row) => ({ name: row.pair, sub: league ? nameOf(m, row.owner_id) : '', hits: row.times, field: 'times', where: { season: row.season, owner_id: row.owner_id, pair: row.pair } }));
+  } else {
+    const [h, n] = COLS[id];
+    list = mine.filter((row) => row[n] && row[h]).map((row) => {
+      const pos = row.position === 'DST' ? '' : row.position;
+      const team = !league ? '' : row.affl_teams > 1 ? row.affl_teams + ' AFFL teams' : nameOf(m, row.owner_id);
+      const where = league ? { season: row.season, player_id: row.player_id } : { season: row.season, owner_id: row.owner_id, player_id: row.player_id };
+      return { name: row.player, sub: [pos, team].filter(Boolean).join(' \u00b7 '), hits: row[h], chances: row[n], field: h, base: n, where };
+    });
+  }
+  list.sort((a, b) => b.hits - a.hits || (a.chances || 0) - (b.chances || 0) || a.name.localeCompare(b.name));
+  list = list.slice(0, 10);
+  if (!list.length) { el.replaceChildren(html('p', 'af-msg', 'No started player did this in ' + m.season + '.')); return; }
+  const unit = stat.unit === 'lineups' ? 'starts' : stat.unit; const peak = list[0].hits;
+  el.replaceChildren(...list.map((item) => {
+    const row = html('div', 'af-player ' + stat.group.cls); const name = html('div', 'af-pname', item.name);
+    if (item.sub) name.append(html('span', 'af-psub', '  ' + item.sub));
+    const count = html('div', 'af-pcount'); count.append(mark(html('b', '', item.hits.toLocaleString('en-US')), source, item.field, item.where));
+    if (item.base) count.append(' of ', mark(html('span', '', item.chances.toLocaleString('en-US')), source, item.base, item.where), ' ' + unit);
+    else count.append(item.hits === 1 ? ' lineup' : ' lineups');
+    const track = html('div', 'af-track'); const fill = html('span', 'af-fill'); fill.style.width = 100 * item.hits / peak + '%'; track.append(fill);
+    row.append(name, count, track); return row;
+  }));
+});
+
+/* list view */
+dash.draw('meter', (el) => {
+  const m = model(); const id = el.dataset.tendency; const own = m && m.rate(m.scope, m.season, id);
+  if (!own) { el.textContent = '\u2014'; return; }
+  const ref = m.rate(m.bench(id), m.season, id);
+  const track = html('span', 'af-track'); const fill = html('span', 'af-fill'); fill.style.width = own.pct + '%'; track.append(fill);
+  if (ref) { const tick = html('span', 'af-tick'); tick.style.left = ref.pct + '%'; track.append(tick); }
+  el.replaceChildren(track, mark(html('span', 'af-val', one(own.pct)), 'rates', 'pct', { scope: m.scope, season: m.season, tendency: id }));
+});
+document.querySelectorAll('.af-row').forEach((row) => pressable(row, () => {
+  state.stat[state.side] = row.dataset.tendency; redraw();
+  const panel = document.querySelector('#history'); if (panel) panel.scrollIntoView({ block: 'nearest' });
+}));
+
+/* tabs and views */
+function openSide(side, link) {
+  state.side = side;
+  document.querySelectorAll('.af-side').forEach((section) => { section.hidden = section.dataset.side !== side; });
+  document.querySelectorAll('.af-tab').forEach((tab) => { const on = tab.dataset.side === side; tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1; });
+  if (link) dash.setLink(side);
+  redraw();
+}
+document.querySelectorAll('.af-tab').forEach((tab) => {
+  tab.addEventListener('click', () => openSide(tab.dataset.side, true));
+  tab.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    const tabs = [...document.querySelectorAll('.af-tab')]; const next = tabs[(tabs.indexOf(tab) + 1) % tabs.length];
+    if (next) { next.focus(); openSide(next.dataset.side, true); }
+  });
+});
+document.querySelectorAll('.af-view').forEach((button) => button.addEventListener('click', () => {
+  const view = button.dataset.view;
+  document.querySelectorAll('.af-chart, .af-list').forEach((block) => { block.hidden = block.dataset.view !== view; });
+  document.querySelectorAll('.af-view').forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.view === view)));
+  redraw();
+}));
+if (location.hash === '#defense') openSide('defense', false);
+</script>
+
+</body>
+</html>
