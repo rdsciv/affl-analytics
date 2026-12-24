@@ -48,7 +48,7 @@ const T = () => need('teams'); const R = () => need('players'); const N = (seaso
 const lost = (...sets) => sets.some((set) => set && set.failed);
 const teamName = (owner) => { if (M.byOwner.has(owner)) return nameOf(owner); const t = T(); return t && t.last.get(owner) ? t.last.get(owner).name : owner; };
 const avg = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : NaN);
-const total = (list, pick) => list.reduce((a, b) => a + pick(b), 0);
+const total = (list, pick) => Math.round(1e6 * list.reduce((a, b) => a + pick(b), 0)) / 1e6;   // so 651.5 rounds the same way whatever order it was added in
 const ratio = (a, b) => (b ? a / b : NaN);
 const p0 = (value) => (Number.isFinite(value) ? Math.round(100 * value) + '%' : '\u2014');
 const n1 = (value, digits = 1) => (Number.isFinite(value) ? num(value, digits) : '\u2014');
@@ -223,74 +223,97 @@ function drawSeason() {
 /* ---------- Points flow ---------- */
 const HOWS = [{ name: 'Drafted', cls: 'af-g4' }, { name: 'Traded for', cls: 'af-g3' }, { name: 'Picked up', cls: 'af-g1' }];
 const LINEUP = ['QB', 'RB', 'WR', 'TE', 'DST', 'K'];
-const flow = { all: false, bars: 'how' };
+const flow = { all: false, bars: 'how', how: null, pos: null, was: null };   // how and pos: what the last column is ranked by
+const flowHit = (item) => (flow.how === null || item.how === flow.how) && (flow.pos === null || item.pos === flow.pos);
+const flowPicked = () => flow.how !== null || flow.pos !== null;
+function sourceName(how, pos) { const who = pos === null ? 'players' : pos === 'DST' ? 'D/STs' : P[pos].many; return how === null ? who : how === 0 ? 'drafted ' + who : how === 1 ? who + ' acquired by trade' : who + ' picked up'; }
+/* picking the same thing again clears it. The last column slides from its old order to the new one. */
+function pickFlow(part, key) {
+  flow[part] = flow[part] === key ? null : key; const was = flow.was; const held = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.node : ''; redraw();
+  if (held) { const node = document.querySelector('.af-sankey [data-node="' + held + '"]'); if (node) { node.focus({ preventScroll: true }); if (flow[part] === null) node.dispatchEvent(new Event('blur')); } }
+  if (!was || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.af-sankey [data-leaf]').forEach((node) => { const y = was.get(node.dataset.leaf); const now = flow.was.get(node.dataset.leaf); if (y !== undefined && Math.abs(y - now) > 1) node.animate([{ transform: 'translateY(' + (y - now) + 'px)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+  document.querySelectorAll('.af-sankey .af-late').forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-in' }));
+}
 /* three columns: how acquired, position, then teams (league) or players (one team). Ribbons keep the acquisition color all the way across. */
 function sankey(cells, leaves, width, line, idle) {
   const streams = cells.filter((cell) => cell.pts > 0);
   const small = width < 640; const drawn = total(streams, (item) => item.pts); const sum = total(cells, (item) => item.pts); const nodeW = small ? 10 : 14; const left = small ? 0 : 128; const right = small ? 128 : 252; const gap = small ? 23 : 12;
-  const cols = [HOWS.map((how, i) => ({ key: i, name: how.name, cls: how.cls, items: streams.filter((item) => item.how === i) })), LINEUP.map((pos) => ({ key: pos, name: posName(pos), items: streams.filter((item) => item.pos === pos) })), leaves.map((leaf) => ({ ...leaf, items: streams.filter((item) => item.leaf === leaf.key) }))].map((col) => col.filter((node) => node.items.length));
+  const cols = [HOWS.map((how, i) => ({ key: i, name: how.name, cls: how.cls, items: streams.filter((item) => item.how === i) })), LINEUP.map((pos) => ({ key: pos, name: posName(pos), items: streams.filter((item) => item.pos === pos) })), leaves.map((leaf) => ({ ...leaf, items: streams.filter((item) => item.leaf === leaf.key && flowHit(item)) }))].map((col, c) => col.filter((node) => node.items.length || (c === 2 && inLeague())));
   const H = Math.max(560, cols[2].length * (small ? 42 : 29)); const k = (H - 16 - gap * (Math.max(...cols.map((col) => col.length)) - 1)) / drawn; const xs = [left, left + (width - left - right - nodeW) * 0.48, width - right - nodeW];
-  cols.forEach((col, c) => { const used = total(col, (node) => total(node.items, (item) => item.pts)) * k; const space = col.length > 1 ? Math.min(34, (H - 16 - used) / (col.length - 1)) : 0; let y = 8 + (H - 16 - used - space * (col.length - 1)) / 2; col.forEach((node) => { node.pts = total(cells.filter((item) => (c === 0 ? item.how : c === 1 ? item.pos : item.leaf) === node.key), (item) => item.pts); node.x = xs[c]; node.y = y; node.h = total(node.items, (item) => item.pts) * k; y += node.h + space; }); });
-  const root = svg('svg', { class: 'af-sankey', viewBox: '0 0 ' + width + ' ' + H, role: 'group', 'aria-label': 'Points by how each player was acquired, his position and ' + (inLeague() ? 'team' : 'name') }); const ribbons = svg('g', {}, root); const nodes = svg('g', {}, root); const labels = svg('g', {}, root);
+  cols.forEach((col, c) => { const used = total(col, (node) => total(node.items, (item) => item.pts)) * k; const space = col.length > 1 ? Math.min(34, (H - 16 - used) / (col.length - 1)) : 0; let y = 8 + (H - 16 - used - space * (col.length - 1)) / 2; col.forEach((node) => { node.pts = total(cells.filter((item) => (c === 0 ? item.how : c === 1 ? item.pos : item.leaf) === node.key && (c < 2 || flowHit(item))), (item) => item.pts); node.x = xs[c]; node.y = y; node.h = total(node.items, (item) => item.pts) * k; y += node.h + space; }); });
+  const root = svg('svg', { class: 'af-sankey', viewBox: '0 0 ' + width + ' ' + H, role: 'group', 'aria-label': 'Points by how each player was acquired, his position and ' + (inLeague() ? 'team' : 'name') }); const ribbons = svg('g', {}, root); const late = svg('g', { class: 'af-late' }, ribbons); const nodes = svg('g', {}, root); const labels = svg('g', {}, root);
   const share = (pts) => num(pts) + ' points, ' + p0(pts / sum); const paths = [];
-  const lit = (test) => paths.forEach(({ el, item }) => { el.classList.toggle('is-on', Boolean(test && test(item))); el.classList.toggle('is-off', Boolean(test && !test(item))); });
+  const picked = flowPicked(); const rankSum = total(cells.filter(flowHit), (item) => item.pts); flow.was = new Map(cols[2].map((node) => [String(node.key), node.y]));
+  const lit = (wanted) => { const test = wanted || (picked ? flowHit : null); paths.forEach(({ el, item }) => { el.classList.toggle('is-on', Boolean(test && test(item))); el.classList.toggle('is-off', Boolean(test && !test(item))); }); };
   const live = (el, text, test, run) => { ['pointerenter', 'focus', 'click'].forEach((type) => el.addEventListener(type, () => { line.textContent = text; lit(test); })); ['pointerleave', 'blur'].forEach((type) => el.addEventListener(type, () => { lit(null); })); if (run) pressable(el, run); };
   root.addEventListener('pointerleave', () => { line.textContent = idle; });
   const from = new Map(); const slot = (col, node, h) => { const id = col + '|' + node.key; const y = from.has(id) ? from.get(id) : node.y; from.set(id, y + h); return y; };
+  if (flow.how !== null) cols[1].forEach((node) => from.set('1out|' + node.key, node.y + total(node.items.filter((item) => item.how < flow.how), (item) => item.pts) * k));
   const ribbon = (a, b, ca, cb, item, text, test) => {
     const h = item.pts * k; const y0 = slot(ca, a, h); const y1 = slot(cb, b, h); const x0 = a.x + nodeW; const x1 = b.x; const mid = (x0 + x1) / 2;
-    const el = svg('path', { class: 'af-ribbon ' + HOWS[item.how].cls, d: 'M' + x0 + ',' + y0 + 'C' + mid + ',' + y0 + ' ' + mid + ',' + y1 + ' ' + x1 + ',' + y1 + 'V' + (y1 + h) + 'C' + mid + ',' + (y1 + h) + ' ' + mid + ',' + (y0 + h) + ' ' + x0 + ',' + (y0 + h) + 'Z', tabindex: '0', role: 'img', 'aria-label': text }, ribbons);
+    const el = svg('path', { class: 'af-ribbon ' + HOWS[item.how].cls, d: 'M' + x0 + ',' + y0 + 'C' + mid + ',' + y0 + ' ' + mid + ',' + y1 + ' ' + x1 + ',' + y1 + 'V' + (y1 + h) + 'C' + mid + ',' + (y1 + h) + ' ' + mid + ',' + (y0 + h) + ' ' + x0 + ',' + (y0 + h) + 'Z', tabindex: '0', role: 'img', 'aria-label': text }, cb === '2' ? late : ribbons);
     paths.push({ el, item }); live(el, text, test);
   };
   cols[0].forEach((a) => cols[1].forEach((b) => { const items = a.items.filter((item) => item.pos === b.key); if (!items.length) return; const pts = total(items, (item) => item.pts); ribbon(a, b, '0', '1in', { how: a.key, pos: b.key, pts }, a.name + ' ' + (b.key === 'DST' ? 'D/STs' : P[b.key].many) + ': ' + share(pts) + ' of the total and ' + p0(pts / b.pts) + ' of the position.', (item) => item.how === a.key && item.pos === b.key); }));
-  cols[1].forEach((a) => cols[2].forEach((b) => HOWS.forEach((how, h) => { const items = a.items.filter((item) => item.leaf === b.key && item.how === h); if (!items.length) return; const pts = total(items, (item) => item.pts); ribbon(a, b, '1out', '2', { how: h, pos: a.key, leaf: b.key, pts }, b.name + ': ' + num(pts) + ' points from ' + (inLeague() ? how.name.toLowerCase() + ' ' + (a.key === 'DST' ? 'D/STs' : P[a.key].many) : a.name + ', ' + how.name.toLowerCase()) + ', ' + p0(pts / b.pts) + ' of ' + (inLeague() ? 'its' : 'his') + ' points.', (item) => item.leaf === b.key || (item.leaf === undefined && item.how === h && item.pos === a.key)); })));
+  cols[1].forEach((a) => cols[2].forEach((b) => HOWS.forEach((how, h) => { const items = b.items.filter((item) => item.pos === a.key && item.how === h); if (!items.length) return; const pts = total(items, (item) => item.pts); ribbon(a, b, '1out', '2', { how: h, pos: a.key, leaf: b.key, pts }, b.name + ': ' + num(pts) + ' points from ' + (inLeague() ? sourceName(h, a.key) : a.name + ', ' + how.name.toLowerCase()) + ', ' + p0(pts / b.full) + ' of ' + (inLeague() ? 'its' : b.run ? 'his' : 'their') + ' points.', (item) => item.leaf === b.key || (item.leaf === undefined && item.how === h && item.pos === a.key)); })));
   cols.forEach((col, c) => col.forEach((node) => {
     const test = (item) => (c === 0 ? item.how === node.key : c === 1 ? item.pos === node.key : item.leaf === node.key || (item.leaf === undefined && node.items.some((own) => own.how === item.how && own.pos === item.pos)));
-    const mix = c === 0 ? '' : ' ' + HOWS.map((how, i) => [how.name.toLowerCase(), total(node.items.filter((item) => item.how === i), (item) => item.pts)]).filter((part) => part[1] > 0).map((part) => p0(part[1] / node.pts) + ' ' + part[0]).join(', ') + '.'; const text = node.name + ': ' + share(node.pts) + ' of the total.' + mix;
-    const end = c === 2; const before = !small && c === 0; const x = before ? node.x - 9 : node.x + nodeW + (small ? 5 : 7); const y = node.y + node.h / 2;
-    const group = svg('g', { class: 'af-snode' + (node.cls ? ' ' + node.cls : '') + (node.run ? ' is-link' : ''), tabindex: '0', role: node.run ? 'button' : 'img', 'aria-label': text }, c === 2 || node.cls ? labels : nodes);
+    const mix = c === 0 || (c === 2 && flow.how !== null) || !(node.pts > 0) ? '' : ' ' + HOWS.map((how, i) => [how.name.toLowerCase(), total(node.items.filter((item) => item.how === i), (item) => item.pts)]).filter((part) => part[1] > 0).map((part) => p0(part[1] / node.pts) + ' ' + part[0]).join(', ') + '.'; const text = node.name + ': ' + (c === 2 && picked ? num(node.pts) + ' points from ' + sourceName(flow.how, flow.pos) + ', ' + p0(ratio(node.pts, rankSum)) + ' of the ' + (inLeague() ? 'league\u2019s' : 'team\u2019s') + (inLeague() ? ' and ' + p0(node.pts / node.full) + ' of its own total.' : '.') : share(node.pts) + ' of the total.') + mix;
+    const end = c === 2; const part = c === 0 ? 'how' : 'pos'; const run = end ? node.run : () => pickFlow(part, node.key); const on = !end && flow[part] === node.key; const before = !small && c === 0; const x = before ? node.x - 9 : node.x + nodeW + (small ? 5 : 7); const y = node.y + node.h / 2;
+    const group = svg('g', { class: 'af-snode' + (node.cls ? ' ' + node.cls : '') + (run ? ' is-link' : '') + (on ? ' is-picked' : ''), tabindex: '0', role: run ? 'button' : 'img', 'aria-label': text, ...(end ? { 'data-leaf': node.key } : { 'data-node': part + node.key, 'aria-pressed': String(on) }) }, c === 2 || node.cls ? labels : nodes);
     svg('rect', { class: 'af-sbar', x: node.x, y: node.y, width: nodeW, height: Math.max(1.5, node.h), rx: 2 }, group);
     const two = small && c !== 1 ? true : !end && node.h > 30; const words = svg('text', { x, y: y + (two ? -3 : 4), 'text-anchor': before ? 'end' : 'start' }, group);
     const name = small && node.name.length > 20 ? node.name.slice(0, 18).trim() + '\u2026' : node.name; svg('tspan', { class: 'af-sname' }, words).textContent = name; svg('tspan', two ? { class: 'af-snum', x, dy: small ? 13 : 16 } : { class: 'af-snum', dx: 6 }, words).textContent = end ? num(node.pts) : small && !two ? p0(node.pts / sum) : num(node.pts) + ', ' + p0(node.pts / sum);
-    live(group, text, test, node.run);
+    live(group, text, test, run);
   }));
+  lit(null);
   return root;
 }
 function drawFlow() {
   const roster = R(); const t = T(); if (waiting('flow-body', roster, t)) { $('take').textContent = '\u2014'; return; }
   const when = flow.all ? 'since 2018' : 'in ' + state.season; const starts = roster.rows.filter((row) => row.status === STARTED && (flow.all || row.season === state.season)); const mine = starts.filter((row) => inLeague() || row.owner === state.team); const sum = total(mine, (row) => row.pts);
+  const picked = flowPicked(); const hitRow = (row) => flowHit({ how: row.how, pos: row.who.pos }); const source = sourceName(flow.how, flow.pos);
   const from = (rows, how) => total(rows.filter((row) => row.how === how), (row) => row.pts) / total(rows, (row) => row.pts);
-  const owners = [...new Set(starts.map((row) => row.owner))].map((owner) => { const rows = starts.filter((row) => row.owner === owner); return { owner, rows, pts: total(rows, (row) => row.pts) }; }).sort((a, b) => b.pts - a.pts);
+  const owners = [...new Set(starts.map((row) => row.owner))].map((owner) => { const rows = starts.filter((row) => row.owner === owner); return { owner, rows, full: total(rows, (row) => row.pts), pts: total(rows.filter(hitRow), (row) => row.pts) }; }).sort((a, b) => b.pts - a.pts);
+  const pool = mine.filter(hitRow); const poolPts = total(pool, (row) => row.pts);
 
   /* leaves: teams, or players with the small ones folded together by position */
   const leaves = []; const leafOf = new Map();
-  if (inLeague()) owners.forEach(({ owner }) => leaves.push({ key: owner, name: teamName(owner), run: M.byOwner.has(owner) ? () => setTeam(owner) : null }));
+  if (inLeague()) owners.forEach(({ owner, full }) => leaves.push({ key: owner, full, name: teamName(owner), run: M.byOwner.has(owner) ? () => setTeam(owner) : null }));
   else LINEUP.forEach((pos) => {
-    const sums = new Map(); mine.filter((row) => row.who.pos === pos).forEach((row) => sums.set(row.who, (sums.get(row.who) || 0) + row.pts)); const ranked = [...sums].sort((a, b) => b[1] - a[1]); const big = ranked.filter(([, pts], i) => pts >= sum * 0.02 || (i === 0 && pts > 0)); const rest = ranked.slice(big.length);
+    const sums = new Map(); pool.filter((row) => row.who.pos === pos).forEach((row) => sums.set(row.who, (sums.get(row.who) || 0) + row.pts)); const ranked = [...sums].sort((a, b) => b[1] - a[1]); const big = ranked.filter(([, pts], i) => pts >= poolPts * 0.02 || (i === 0 && pts > 0)); const rest = ranked.slice(big.length);
     if (rest.length === 1 && rest[0][1] > 0) big.push(rest.pop());
     big.forEach(([player]) => { leaves.push({ key: player.pid, name: player.name, run: () => openProfile(player.pid) }); leafOf.set(player, player.pid); });
     if (rest.length) { leaves.push({ key: 'rest' + pos, name: rest.length + ' other ' + (pos === 'DST' ? 'D/STs' : pos + 's') }); rest.forEach(([player]) => leafOf.set(player, 'rest' + pos)); }
   });
+  if (!inLeague()) leaves.forEach((leaf) => { leaf.full = total(mine.filter((row) => leafOf.get(row.who) === leaf.key), (row) => row.pts); });
   const cells = new Map(); mine.forEach((row) => { const leaf = inLeague() ? row.owner : leafOf.get(row.who); const key = row.how + '|' + row.who.pos + '|' + leaf; const cell = cells.get(key) || { how: row.how, pos: row.who.pos, leaf, pts: 0 }; cell.pts += row.pts; cells.set(key, cell); });
   const all = [...cells.values()]; const streams = all.filter((cell) => cell.pts > 0); const lostPts = sum - total(streams, (cell) => cell.pts);
 
   const pairs = HOWS.flatMap((how, h) => LINEUP.map((pos) => ({ how: h, pos, pts: total(streams.filter((cell) => cell.how === h && cell.pos === pos), (cell) => cell.pts) }))).sort((a, b) => b.pts - a.pts); const top = pairs[0]; const many = HOWS[top.how].name.toLowerCase() + ' ' + (top.pos === 'DST' ? 'D/STs' : P[top.pos].many);
-  if (inLeague()) say('AFFL teams got ', [p0(from(mine, 0))], ' of their starting points ' + when + ' from drafted players, ', [p0(from(mine, 1))], ' from trades and ', [p0(from(mine, 2))], ' from pickups. The biggest stream was ', [many], ', at ' + p0(top.pts / sum) + '.');
+  if (picked && inLeague()) { const best = owners[0]; const worst = owners[owners.length - 1]; if (poolPts > 0) say([teamName(best.owner)], ' got the most points from ', [source], ' ' + when + ', at ', [num(best.pts)], '. The team average was ' + num(poolPts / owners.length) + ', and ' + teamName(worst.owner) + ' got the fewest, ' + num(worst.pts) + '.'); else say('No AFFL team got points from ' + source + ' ' + when + '.'); }
+  else if (picked) { const own = owners.find((item) => item.owner === state.team); const place = 1 + owners.filter((item) => item.pts > own.pts).length; say('This team got ', [num(own.pts) + ' points'], ' from ', [source], ' ' + when + ', ', [ordinal(place)], ' of ' + owners.length + ' teams and ' + p0(own.pts / own.full) + ' of its total.'); }
+  else if (inLeague()) say('AFFL teams got ', [p0(from(mine, 0))], ' of their starting points ' + when + ' from drafted players, ', [p0(from(mine, 1))], ' from trades and ', [p0(from(mine, 2))], ' from pickups. The biggest stream was ', [many], ', at ' + p0(top.pts / sum) + '.');
   else say('This team got ', [p0(from(mine, 0))], ' of its starting points ' + when + ' from players it drafted, against ', [p0(from(starts, 0))], ' league-wide. Its biggest stream was ', [many], ', at ', [num(top.pts) + ' points'], '.');
 
-  const width = Math.max(300, Math.min(1276, document.querySelector('.af').clientWidth - 42)); const idle = 'Point at or tap any ribbon or block for its numbers.'; const line = html('p', 'af-small af-heatline', idle); line.setAttribute('aria-live', 'polite');
-  const key = html('div', 'af-legend'); HOWS.forEach((how) => { const item = html('span', how.cls); item.append(html('i'), how.name); key.append(item); });
-  const chart = panel(inLeague() ? 'Where every point came from' : 'Where this team\u2019s points came from', num(sum) + ' points from starting lineups ' + when + ', playoff and consolation weeks included. Left to right: how the team got the player, his position, ' + (inLeague() ? 'then the team. Pick a team for its own diagram.' : 'then the player. Pick a name for his profile.') + (lostPts < -0.5 ? ' Streams that netted below zero (' + num(lostPts, 1).replace('-', '\u2212') + ') are not drawn.' : ''), key, sankey(all, leaves, width, line, idle), line);
+  const width = Math.max(300, Math.min(1276, document.querySelector('.af').clientWidth - 42)); const idle = picked ? 'Ranked by points from ' + source + ': ' + num(poolPts) + ' in all, ' + p0(poolPts / sum) + ' of ' + (inLeague() ? 'the league\u2019s' : 'this team\u2019s') + ' points.' : 'Pick a position or a source to rank the ' + (inLeague() ? 'teams' : 'players') + ' by it. Point at or tap any ribbon for its numbers.'; const line = html('p', 'af-small af-heatline', idle); line.setAttribute('aria-live', 'polite');
+  const byPos = chips('Rank by position', [[null, 'All positions'], ...LINEUP.map((pos) => [pos, posName(pos)])], flow.pos, (value) => pickFlow('pos', value));
+  const byHow = chips('Rank by how acquired', [[null, 'All sources'], ...HOWS.map((how, i) => [i, how.name])], flow.how, (value) => pickFlow('how', value)); HOWS.forEach((how, i) => { const chip = byHow.children[i + 1]; chip.classList.add('af-swatch', how.cls); chip.prepend(html('i')); });
+  const chart = panel(inLeague() ? 'Where every point came from' : 'Where this team\u2019s points came from', num(sum) + ' points from starting lineups ' + when + ', playoff and consolation weeks included. Left to right: how the team got the player, his position, ' + (inLeague() ? 'then the team. Pick a position or a source to re-rank the teams by it, or a team for its own diagram.' : 'then the player. Pick a position or a source to re-rank the players, or a name for his profile.') + (lostPts < -0.5 ? ' Streams that netted below zero (' + num(lostPts, 1).replace('-', '\u2212') + ') are not drawn.' : ''), byPos, byHow, sankey(all, leaves, width, line, idle), line);
 
-  /* every team side by side */
-  const kinds = flow.bars === 'how' ? HOWS.map((how, i) => ({ name: how.name, cls: how.cls, test: (row) => row.how === i })) : LINEUP.map((pos, i) => ({ name: posName(pos), cls: 'af-s' + i, test: (row) => row.who.pos === pos }));
+  /* every team side by side: shares of its total, or, once something is picked, its points from that */
+  const byHows = picked ? flow.pos !== null : flow.bars === 'how';
+  const kinds = (byHows ? HOWS.map((how, i) => ({ name: how.name, cls: how.cls, i, test: (row) => row.how === i })) : LINEUP.map((pos, i) => ({ name: posName(pos), cls: 'af-s' + i, test: (row) => row.who.pos === pos }))).filter((kind) => !byHows || !picked || flow.how === null || flow.how === kind.i);
   const legend = html('div', 'af-legend'); kinds.forEach((kind) => { const item = html('span', kind.cls); item.append(html('i'), kind.name); legend.append(item); }); const list = html('div', 'af-board');
-  owners.map((item) => ({ ...item, parts: kinds.map((kind) => total(item.rows.filter(kind.test), (row) => row.pts) / item.pts) })).sort((a, b) => b.parts[flow.bars === 'how' ? 0 : 1] - a.parts[flow.bars === 'how' ? 0 : 1]).forEach((item) => {
-    const row = html('button', 'af-mixrow'); row.type = 'button'; row.setAttribute('aria-pressed', String(item.owner === state.team)); row.setAttribute('aria-label', teamName(item.owner) + ': ' + kinds.map((kind, i) => kind.name + ' ' + p0(item.parts[i])).join(', ')); const bar = html('span', 'af-mix');
-    kinds.forEach((kind, i) => { const part = html('span', kind.cls, item.parts[i] >= 0.07 ? p0(item.parts[i]) : ''); part.style.flexGrow = Math.max(0, item.parts[i]); bar.append(part); });
+  const first = flow.bars === 'how' ? 0 : 1; const most = Math.max(1, ...owners.map((item) => item.pts));
+  owners.map((item) => ({ ...item, parts: kinds.map((kind) => total(item.rows.filter((row) => kind.test(row) && hitRow(row)), (row) => row.pts) / (picked ? most : item.full)) })).sort((a, b) => (picked ? b.pts - a.pts : b.parts[first] - a.parts[first])).forEach((item) => {
+    const label = (part) => (picked ? num(part * most) : p0(part)); const row = html('button', 'af-mixrow'); row.type = 'button'; row.setAttribute('aria-pressed', String(item.owner === state.team)); row.setAttribute('aria-label', teamName(item.owner) + ', ' + num(item.pts) + ' points: ' + kinds.map((kind, i) => kind.name + ' ' + label(item.parts[i])).join(', ')); const bar = html('span', 'af-mix');
+    kinds.forEach((kind, i) => { if (!(item.parts[i] > 0)) return; const part = html('span', kind.cls, item.parts[i] >= (picked ? 0.1 : 0.07) ? label(item.parts[i]) : ''); part.style.flexGrow = item.parts[i]; bar.append(part); }); if (picked) bar.style.width = 100 * Math.min(1, total(item.parts, (part) => Math.max(0, part))) + '%';
     row.append(html('span', 'af-teamname', teamName(item.owner)), html('span', 'af-small', num(item.pts) + ' points'), bar); row.addEventListener('click', () => { if (M.byOwner.has(item.owner)) setTeam(item.owner === state.team ? LEAGUE : item.owner); }); list.append(row);
   });
-  const mix = panel('Every team\u2019s mix', 'Share of starting points ' + when + '. ' + (flow.bars === 'how' ? 'Most reliant on the draft first.' : 'Most reliant on running backs first.') + ' Pick a team to load its diagram.', chips('Split by', [['how', 'How acquired'], ['pos', 'Position']], flow.bars, (value) => { flow.bars = value; redraw(); }), legend, list);
+  const mix = picked ? panel('Points from ' + source + ', by team', 'Most to least ' + when + ', split by ' + (byHows ? 'how the team got the player' : 'position') + '.' + (flow.all ? ' These are totals, so teams with more seasons tend to rank higher.' : '') + ' Pick a team to load its diagram.', legend, list)
+    : panel('Every team\u2019s mix', 'Share of starting points ' + when + '. ' + (flow.bars === 'how' ? 'Most reliant on the draft first.' : 'Most reliant on running backs first.') + ' Pick a team to load its diagram.', chips('Split by', [['how', 'How acquired'], ['pos', 'Position']], flow.bars, (value) => { flow.bars = value; redraw(); }), legend, list);
   $('flow-body').replaceChildren(chips('Period', [['one', String(state.season)], ['all', 'All seasons']], flow.all ? 'all' : 'one', (value) => { flow.all = value === 'all'; redraw(); }), chart, mix);
 }
 

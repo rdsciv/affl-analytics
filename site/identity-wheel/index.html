@@ -276,6 +276,8 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-ribbon { fill: color-mix(in srgb, var(--af-c) 46%, transparent); outline: none; transition: opacity 120ms; }
 .af-ribbon.is-on, .af-ribbon:focus-visible { fill: color-mix(in srgb, var(--af-c) 78%, transparent); }
 .af-ribbon.is-off { opacity: 0.22; }
+.af-swatch { display: inline-flex; gap: 0.45rem; align-items: center; } .af-swatch i { width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--af-c); }
+.af-snode.is-picked .af-sname { text-decoration: underline; text-underline-offset: 3px; }
 .af-snode { outline: none; } .af-snode.is-link { cursor: pointer; }
 .af-sbar { fill: var(--color-fg); } .af-snode[class*="af-g"] .af-sbar { fill: var(--af-c); }
 .af-snode text { font-size: 13px; fill: var(--color-fg); paint-order: stroke; stroke: var(--color-panel); stroke-width: 3.5; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
@@ -401,8 +403,8 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js?v=456af2d7"></script>
-<script src="wheel.js?v=456af2d7"></script>
-<script src="league.js?v=456af2d7"></script>
+<script src="logos.js?v=fb943270"></script>
+<script src="wheel.js?v=fb943270"></script>
+<script src="league.js?v=fb943270"></script>
 </body>
 </html>
