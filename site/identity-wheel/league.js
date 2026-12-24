@@ -25,7 +25,7 @@ const SHAPE = {
   },
   players: (raw) => {
     const players = raw.players.map(([pid, name, pos, gsis, college, photo, pfr, born]) => ({ pid, name, pos, gsis, college, photo, pfr, born }));
-    const rows = raw.rows.map(([who, season, week, owner, status, pts, ideal, opp, club]) => ({ who: players[who], season, week, owner, status, pts, ideal, opp, club }));
+    const rows = raw.rows.map(([who, season, week, owner, status, pts, ideal, opp, club, how]) => ({ who: players[who], season, week, owner, status, pts, ideal, opp, club, how }));
     const byPid = new Map(players.map((player) => [player.pid, player])); const byGsis = new Map(players.filter((player) => player.gsis).map((player) => [player.gsis, player]));
     const log = new Map(); rows.forEach((row) => { if (!log.has(row.who)) log.set(row.who, []); log.get(row.who).push(row); });
     return { players, rows, byPid, byGsis, log };
@@ -217,6 +217,80 @@ function drawSeason() {
   const radarPanel = panel('Skill radar', 'Each spoke is a rank among the ' + data.size + ' teams, and the rim is first place. ' + (kind === 'nfl' ? 'Real NFL stats from started players, regular season.' : 'Points a week from each lineup spot, regular season.') + (inLeague() ? ' Clockwise from the top: ' + axes.map((axis) => axis[0]).join(', ') + '. Pick a team for the numbers.' : ''),
     chips('Radar', [['nfl', 'NFL stats'], ['spots', 'Lineup spots']], kind, (key) => { seasonState.radar = key; redraw(); }), ...content);
   $('season-body').replaceChildren(power, heatPanel, radarPanel);
+}
+
+/* ---------- Points flow ---------- */
+const HOWS = [{ name: 'Drafted', cls: 'af-g4' }, { name: 'Traded for', cls: 'af-g3' }, { name: 'Picked up', cls: 'af-g1' }];
+const LINEUP = ['QB', 'RB', 'WR', 'TE', 'DST', 'K'];
+const flow = { all: false, bars: 'how' };
+/* three columns: how acquired, position, then teams (league) or players (one team). Ribbons keep the acquisition color all the way across. */
+function sankey(cells, leaves, width, line, idle) {
+  const streams = cells.filter((cell) => cell.pts > 0);
+  const small = width < 640; const drawn = total(streams, (item) => item.pts); const sum = total(cells, (item) => item.pts); const nodeW = small ? 10 : 14; const left = small ? 0 : 128; const right = small ? 128 : 252; const gap = small ? 23 : 12;
+  const cols = [HOWS.map((how, i) => ({ key: i, name: how.name, cls: how.cls, items: streams.filter((item) => item.how === i) })), LINEUP.map((pos) => ({ key: pos, name: posName(pos), items: streams.filter((item) => item.pos === pos) })), leaves.map((leaf) => ({ ...leaf, items: streams.filter((item) => item.leaf === leaf.key) }))].map((col) => col.filter((node) => node.items.length));
+  const H = Math.max(560, cols[2].length * (small ? 42 : 29)); const k = (H - 16 - gap * (Math.max(...cols.map((col) => col.length)) - 1)) / drawn; const xs = [left, left + (width - left - right - nodeW) * 0.48, width - right - nodeW];
+  cols.forEach((col, c) => { const used = total(col, (node) => total(node.items, (item) => item.pts)) * k; const space = col.length > 1 ? Math.min(34, (H - 16 - used) / (col.length - 1)) : 0; let y = 8 + (H - 16 - used - space * (col.length - 1)) / 2; col.forEach((node) => { node.pts = total(cells.filter((item) => (c === 0 ? item.how : c === 1 ? item.pos : item.leaf) === node.key), (item) => item.pts); node.x = xs[c]; node.y = y; node.h = total(node.items, (item) => item.pts) * k; y += node.h + space; }); });
+  const root = svg('svg', { class: 'af-sankey', viewBox: '0 0 ' + width + ' ' + H, role: 'group', 'aria-label': 'Points by how each player was acquired, his position and ' + (inLeague() ? 'team' : 'name') }); const ribbons = svg('g', {}, root); const nodes = svg('g', {}, root); const labels = svg('g', {}, root);
+  const share = (pts) => num(pts) + ' points, ' + p0(pts / sum); const paths = [];
+  const lit = (test) => paths.forEach(({ el, item }) => { el.classList.toggle('is-on', Boolean(test && test(item))); el.classList.toggle('is-off', Boolean(test && !test(item))); });
+  const live = (el, text, test, run) => { ['pointerenter', 'focus', 'click'].forEach((type) => el.addEventListener(type, () => { line.textContent = text; lit(test); })); ['pointerleave', 'blur'].forEach((type) => el.addEventListener(type, () => { lit(null); })); if (run) pressable(el, run); };
+  root.addEventListener('pointerleave', () => { line.textContent = idle; });
+  const from = new Map(); const slot = (col, node, h) => { const id = col + '|' + node.key; const y = from.has(id) ? from.get(id) : node.y; from.set(id, y + h); return y; };
+  const ribbon = (a, b, ca, cb, item, text, test) => {
+    const h = item.pts * k; const y0 = slot(ca, a, h); const y1 = slot(cb, b, h); const x0 = a.x + nodeW; const x1 = b.x; const mid = (x0 + x1) / 2;
+    const el = svg('path', { class: 'af-ribbon ' + HOWS[item.how].cls, d: 'M' + x0 + ',' + y0 + 'C' + mid + ',' + y0 + ' ' + mid + ',' + y1 + ' ' + x1 + ',' + y1 + 'V' + (y1 + h) + 'C' + mid + ',' + (y1 + h) + ' ' + mid + ',' + (y0 + h) + ' ' + x0 + ',' + (y0 + h) + 'Z', tabindex: '0', role: 'img', 'aria-label': text }, ribbons);
+    paths.push({ el, item }); live(el, text, test);
+  };
+  cols[0].forEach((a) => cols[1].forEach((b) => { const items = a.items.filter((item) => item.pos === b.key); if (!items.length) return; const pts = total(items, (item) => item.pts); ribbon(a, b, '0', '1in', { how: a.key, pos: b.key, pts }, a.name + ' ' + (b.key === 'DST' ? 'D/STs' : P[b.key].many) + ': ' + share(pts) + ' of the total and ' + p0(pts / b.pts) + ' of the position.', (item) => item.how === a.key && item.pos === b.key); }));
+  cols[1].forEach((a) => cols[2].forEach((b) => HOWS.forEach((how, h) => { const items = a.items.filter((item) => item.leaf === b.key && item.how === h); if (!items.length) return; const pts = total(items, (item) => item.pts); ribbon(a, b, '1out', '2', { how: h, pos: a.key, leaf: b.key, pts }, b.name + ': ' + num(pts) + ' points from ' + (inLeague() ? how.name.toLowerCase() + ' ' + (a.key === 'DST' ? 'D/STs' : P[a.key].many) : a.name + ', ' + how.name.toLowerCase()) + ', ' + p0(pts / b.pts) + ' of ' + (inLeague() ? 'its' : 'his') + ' points.', (item) => item.leaf === b.key || (item.leaf === undefined && item.how === h && item.pos === a.key)); })));
+  cols.forEach((col, c) => col.forEach((node) => {
+    const test = (item) => (c === 0 ? item.how === node.key : c === 1 ? item.pos === node.key : item.leaf === node.key || (item.leaf === undefined && node.items.some((own) => own.how === item.how && own.pos === item.pos)));
+    const mix = c === 0 ? '' : ' ' + HOWS.map((how, i) => [how.name.toLowerCase(), total(node.items.filter((item) => item.how === i), (item) => item.pts)]).filter((part) => part[1] > 0).map((part) => p0(part[1] / node.pts) + ' ' + part[0]).join(', ') + '.'; const text = node.name + ': ' + share(node.pts) + ' of the total.' + mix;
+    const end = c === 2; const before = !small && c === 0; const x = before ? node.x - 9 : node.x + nodeW + (small ? 5 : 7); const y = node.y + node.h / 2;
+    const group = svg('g', { class: 'af-snode' + (node.cls ? ' ' + node.cls : '') + (node.run ? ' is-link' : ''), tabindex: '0', role: node.run ? 'button' : 'img', 'aria-label': text }, c === 2 || node.cls ? labels : nodes);
+    svg('rect', { class: 'af-sbar', x: node.x, y: node.y, width: nodeW, height: Math.max(1.5, node.h), rx: 2 }, group);
+    const two = small && c !== 1 ? true : !end && node.h > 30; const words = svg('text', { x, y: y + (two ? -3 : 4), 'text-anchor': before ? 'end' : 'start' }, group);
+    const name = small && node.name.length > 20 ? node.name.slice(0, 18).trim() + '\u2026' : node.name; svg('tspan', { class: 'af-sname' }, words).textContent = name; svg('tspan', two ? { class: 'af-snum', x, dy: small ? 13 : 16 } : { class: 'af-snum', dx: 6 }, words).textContent = end ? num(node.pts) : small && !two ? p0(node.pts / sum) : num(node.pts) + ', ' + p0(node.pts / sum);
+    live(group, text, test, node.run);
+  }));
+  return root;
+}
+function drawFlow() {
+  const roster = R(); const t = T(); if (waiting('flow-body', roster, t)) { $('take').textContent = '\u2014'; return; }
+  const when = flow.all ? 'since 2018' : 'in ' + state.season; const starts = roster.rows.filter((row) => row.status === STARTED && (flow.all || row.season === state.season)); const mine = starts.filter((row) => inLeague() || row.owner === state.team); const sum = total(mine, (row) => row.pts);
+  const from = (rows, how) => total(rows.filter((row) => row.how === how), (row) => row.pts) / total(rows, (row) => row.pts);
+  const owners = [...new Set(starts.map((row) => row.owner))].map((owner) => { const rows = starts.filter((row) => row.owner === owner); return { owner, rows, pts: total(rows, (row) => row.pts) }; }).sort((a, b) => b.pts - a.pts);
+
+  /* leaves: teams, or players with the small ones folded together by position */
+  const leaves = []; const leafOf = new Map();
+  if (inLeague()) owners.forEach(({ owner }) => leaves.push({ key: owner, name: teamName(owner), run: M.byOwner.has(owner) ? () => setTeam(owner) : null }));
+  else LINEUP.forEach((pos) => {
+    const sums = new Map(); mine.filter((row) => row.who.pos === pos).forEach((row) => sums.set(row.who, (sums.get(row.who) || 0) + row.pts)); const ranked = [...sums].sort((a, b) => b[1] - a[1]); const big = ranked.filter(([, pts], i) => pts >= sum * 0.02 || (i === 0 && pts > 0)); const rest = ranked.slice(big.length);
+    if (rest.length === 1 && rest[0][1] > 0) big.push(rest.pop());
+    big.forEach(([player]) => { leaves.push({ key: player.pid, name: player.name, run: () => openProfile(player.pid) }); leafOf.set(player, player.pid); });
+    if (rest.length) { leaves.push({ key: 'rest' + pos, name: rest.length + ' other ' + (pos === 'DST' ? 'D/STs' : pos + 's') }); rest.forEach(([player]) => leafOf.set(player, 'rest' + pos)); }
+  });
+  const cells = new Map(); mine.forEach((row) => { const leaf = inLeague() ? row.owner : leafOf.get(row.who); const key = row.how + '|' + row.who.pos + '|' + leaf; const cell = cells.get(key) || { how: row.how, pos: row.who.pos, leaf, pts: 0 }; cell.pts += row.pts; cells.set(key, cell); });
+  const all = [...cells.values()]; const streams = all.filter((cell) => cell.pts > 0); const lostPts = sum - total(streams, (cell) => cell.pts);
+
+  const pairs = HOWS.flatMap((how, h) => LINEUP.map((pos) => ({ how: h, pos, pts: total(streams.filter((cell) => cell.how === h && cell.pos === pos), (cell) => cell.pts) }))).sort((a, b) => b.pts - a.pts); const top = pairs[0]; const many = HOWS[top.how].name.toLowerCase() + ' ' + (top.pos === 'DST' ? 'D/STs' : P[top.pos].many);
+  if (inLeague()) say('AFFL teams got ', [p0(from(mine, 0))], ' of their starting points ' + when + ' from drafted players, ', [p0(from(mine, 1))], ' from trades and ', [p0(from(mine, 2))], ' from pickups. The biggest stream was ', [many], ', at ' + p0(top.pts / sum) + '.');
+  else say('This team got ', [p0(from(mine, 0))], ' of its starting points ' + when + ' from players it drafted, against ', [p0(from(starts, 0))], ' league-wide. Its biggest stream was ', [many], ', at ', [num(top.pts) + ' points'], '.');
+
+  const width = Math.max(300, Math.min(1276, document.querySelector('.af').clientWidth - 42)); const idle = 'Point at or tap any ribbon or block for its numbers.'; const line = html('p', 'af-small af-heatline', idle); line.setAttribute('aria-live', 'polite');
+  const key = html('div', 'af-legend'); HOWS.forEach((how) => { const item = html('span', how.cls); item.append(html('i'), how.name); key.append(item); });
+  const chart = panel(inLeague() ? 'Where every point came from' : 'Where this team\u2019s points came from', num(sum) + ' points from starting lineups ' + when + ', playoff and consolation weeks included. Left to right: how the team got the player, his position, ' + (inLeague() ? 'then the team. Pick a team for its own diagram.' : 'then the player. Pick a name for his profile.') + (lostPts < -0.5 ? ' Streams that netted below zero (' + num(lostPts, 1).replace('-', '\u2212') + ') are not drawn.' : ''), key, sankey(all, leaves, width, line, idle), line);
+
+  /* every team side by side */
+  const kinds = flow.bars === 'how' ? HOWS.map((how, i) => ({ name: how.name, cls: how.cls, test: (row) => row.how === i })) : LINEUP.map((pos, i) => ({ name: posName(pos), cls: 'af-s' + i, test: (row) => row.who.pos === pos }));
+  const legend = html('div', 'af-legend'); kinds.forEach((kind) => { const item = html('span', kind.cls); item.append(html('i'), kind.name); legend.append(item); }); const list = html('div', 'af-board');
+  owners.map((item) => ({ ...item, parts: kinds.map((kind) => total(item.rows.filter(kind.test), (row) => row.pts) / item.pts) })).sort((a, b) => b.parts[flow.bars === 'how' ? 0 : 1] - a.parts[flow.bars === 'how' ? 0 : 1]).forEach((item) => {
+    const row = html('button', 'af-mixrow'); row.type = 'button'; row.setAttribute('aria-pressed', String(item.owner === state.team)); row.setAttribute('aria-label', teamName(item.owner) + ': ' + kinds.map((kind, i) => kind.name + ' ' + p0(item.parts[i])).join(', ')); const bar = html('span', 'af-mix');
+    kinds.forEach((kind, i) => { const part = html('span', kind.cls, item.parts[i] >= 0.07 ? p0(item.parts[i]) : ''); part.style.flexGrow = Math.max(0, item.parts[i]); bar.append(part); });
+    row.append(html('span', 'af-teamname', teamName(item.owner)), html('span', 'af-small', num(item.pts) + ' points'), bar); row.addEventListener('click', () => { if (M.byOwner.has(item.owner)) setTeam(item.owner === state.team ? LEAGUE : item.owner); }); list.append(row);
+  });
+  const mix = panel('Every team\u2019s mix', 'Share of starting points ' + when + '. ' + (flow.bars === 'how' ? 'Most reliant on the draft first.' : 'Most reliant on running backs first.') + ' Pick a team to load its diagram.', chips('Split by', [['how', 'How acquired'], ['pos', 'Position']], flow.bars, (value) => { flow.bars = value; redraw(); }), legend, list);
+  $('flow-body').replaceChildren(chips('Period', [['one', String(state.season)], ['all', 'All seasons']], flow.all ? 'all' : 'one', (value) => { flow.all = value === 'all'; redraw(); }), chart, mix);
 }
 
 /* ---------- Rivalry ---------- */
@@ -486,7 +560,7 @@ function drawFinder() {
   $('finder-body').replaceChildren(chips('Search', [['players', 'Player weeks'], ['teams', 'Team weeks']], find.mode, (key) => { find.mode = key; find.season = ''; find.more = 40; redraw(); }), form, panel(players ? 'Player weeks' : 'Team weeks', null, hits.length ? grid(cols, hits.slice(0, find.more), {}, null) : html('p', 'af-msg', 'Nothing matches. Loosen a filter.'), ...(hits.length > find.more ? [more] : [])));
 }
 
-const PAGES = { season: drawSeason, rivalry: drawRivalry, players: drawPlayers, lab: drawLab, finder: drawFinder };
+const PAGES = { flow: drawFlow, season: drawSeason, rivalry: drawRivalry, players: drawPlayers, lab: drawLab, finder: drawFinder };
 $('profile-close').addEventListener('click', () => $('profile').close());
 $('profile').addEventListener('click', (event) => { if (event.target === $('profile')) $('profile').close(); });
 $('profile').addEventListener('close', () => { profile.pid = null; });

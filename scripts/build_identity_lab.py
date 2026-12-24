@@ -8,6 +8,7 @@ nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by 
 usage: python3 scripts/build_identity_lab.py [--refresh]     (run build_identity_wheel.py too)
 """
 import json
+import sqlite3
 from collections import Counter, defaultdict
 
 import identity_nfl as nfl
@@ -17,6 +18,49 @@ OUT = SITE / "identity-wheel"
 SPOTS = ("QB", "RB", "WR", "TE", "FLEX", "DST", "K")
 CLUB = {"WSH": "WAS", "OAK": "LV", "LAR": "LA", "FA": ""}      # ESPN names to nflverse names
 TIER = {"NONE": 0, "WINNERS_BRACKET": 1}     # everything else is a consolation game
+
+
+HOW = {"Drafted": 0, "Traded in": 1, "Waiver": 2, "FA": 2}    # latest way the team got him
+
+
+def acquisitions(season, year):
+    """(week, player, team) -> 0 drafted, 1 traded for, 2 picked up.
+
+    The league database holds this week by week. A season it does not have yet is rebuilt from the
+    draft, the trades and the weekly rosters; on 2018-2025 that agrees on 99.8% of starts. Waiver
+    claims and free agents cannot be told apart that way, so both count as picked up.
+    """
+    db = sqlite3.connect(f"file:{ROOT / 'affl_datalab.db'}?mode=ro&immutable=1", uri=True)
+    known = db.execute("select week, player_id, team_id, acquisition from fact_player_week_par where season=?", (season,)).fetchall()
+    db.close()
+    if known:
+        return {(w, p, t): HOW[a] for w, p, t, a in known}
+    drafted = {(p["tid"], p["pid"]) for p in year["draft"]["board"]}
+    deals = defaultdict(list)
+    for trade in year["trades"]:
+        for side in trade["sides"]:
+            for got in side["got"]:
+                deals[(side["tid"], got["pid"])].append(trade["wk"])
+    held, played = defaultdict(list), defaultdict(set)
+    for week, games in year["weeks"].items():
+        for side in (g[s] for g in games for s in ("home", "away") if g.get(s)):
+            played[side["tid"]].add(int(week))
+            for pid, _, _ in side["roster"]:
+                held[(side["tid"], pid)].append(int(week))
+    out = {}
+    for (tid, pid), weeks in held.items():
+        calendar, last, how = sorted(played[tid]), None, None
+        for week in sorted(weeks):
+            i = calendar.index(week)
+            if any((last or 0) < wk <= week for wk in deals[(tid, pid)]):
+                how = 1
+            elif last is None:
+                how = 0 if i == 0 and (tid, pid) in drafted else 2
+            elif calendar[i - 1] != last:      # gone for a week, then back
+                how = 2
+            out[(week, pid, tid)] = how
+            last = week
+    return out
 
 
 def tidy(x, digits=1):
@@ -65,6 +109,7 @@ def main():
                            if g.get("home") and g.get("away") for a, b in ((g["home"], g["away"]), (g["away"], g["home"])) if a["pts"] > b["pts"])
         meta = year["pmeta"]
         usage = nfl.weekly(season, pfr) if season >= FIRST else {}
+        how = acquisitions(season, year) if season >= FIRST else {}
         club = {}
         for (g, _), row in usage.items():
             club.setdefault(g, Counter())[row["team"]] += 1
@@ -98,7 +143,7 @@ def main():
                             players[who] = [str(pid), meta[str(pid)][0], pos, g if g in bio else ""]
                             if pos in SKILL:
                                 scored[(g, week)] = pts
-                            roster_rows.append([who, season, week, me, 1 if started else 2 if slot == "IR" else 0, tidy(pts, 2), int(pid in ideal), them, nfl_team])
+                            roster_rows.append([who, season, week, me, 1 if started else 2 if slot == "IR" else 0, tidy(pts, 2), int(pid in ideal), them, nfl_team, how.get((week, pid, side["tid"]), 2)])
                             if started:
                                 starters[slot if slot in UNIT else pos].append(pts)
                                 if u and week <= year["regWeeks"]:

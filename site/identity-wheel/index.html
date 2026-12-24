@@ -210,7 +210,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-cell.is-won { font-weight: 800; }
 .af-heatline { margin: 0.8rem 0 0; min-height: 2.6em; }
 @container (max-width: 620px) {
-  .af-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .af-navb { padding-inline: 0.4rem; }
+  .af-navb { flex: 1 1 auto; padding-inline: 0.7rem; }
   .af-table .af-logo-s { display: none; } .af-table th, .af-table td { padding-inline: 0.4rem; } .af-heat th, .af-heat td { padding-inline: 0.1rem; }
   .af-table .af-teamlink span, .af-table .af-psub { display: block; max-width: 7.4rem; overflow: hidden; text-overflow: ellipsis; }
   .af-table .af-who2 { width: 7.6rem; }
@@ -272,6 +272,30 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-slide { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; } .af-slide input { width: 100%; accent-color: var(--af-c4); min-height: 28px; }
 .af-form { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .af-field { display: grid; gap: 0.3rem; min-width: 0; } .af-field .dash-select { width: 100%; }
+
+.af-sankey { display: block; width: 100%; height: auto; overflow: visible; }
+.af-ribbon { fill: color-mix(in srgb, var(--af-c) 46%, transparent); outline: none; transition: opacity 120ms; }
+.af-ribbon.is-on, .af-ribbon:focus-visible { fill: color-mix(in srgb, var(--af-c) 78%, transparent); }
+.af-ribbon.is-off { opacity: 0.22; }
+.af-snode { outline: none; } .af-snode.is-link { cursor: pointer; }
+.af-sbar { fill: var(--color-fg); } .af-snode[class*="af-g"] .af-sbar { fill: var(--af-c); }
+.af-snode text { font-size: 13px; fill: var(--color-fg); paint-order: stroke; stroke: var(--color-panel); stroke-width: 3.5; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.af-sname { font-weight: 700; } .af-snum { fill: var(--color-fg-muted); }
+.af-snode.is-link:hover .af-sname, .af-snode:focus-visible .af-sname { text-decoration: underline; }
+.af-snode:focus-visible .af-sbar { stroke: var(--color-fg); stroke-width: 3; }
+.af-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin-bottom: 0.9rem; font-weight: 600; }
+.af-legend span { display: inline-flex; gap: 0.45rem; align-items: center; } .af-legend i { width: 0.85rem; height: 0.85rem; border-radius: 3px; background: var(--af-c); }
+.af-s0 { --af-c: var(--af-c1); } .af-s1 { --af-c: var(--af-c2); } .af-s2 { --af-c: var(--af-c3); } .af-s3 { --af-c: var(--af-c4); }
+.af-s4 { --af-c: #5f6b7a; } .af-s5 { --af-c: #9aa3ad; }
+.af-mixrow { appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1rem; align-items: baseline; width: 100%; padding: 0.55rem 0.5rem; border-radius: 8px; }
+.af-mixrow:hover, .af-mixrow[aria-pressed="true"] { background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+.af-mixrow:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.af-mix { grid-column: 1 / -1; display: flex; gap: 2px; height: 1.55rem; }
+.af-mix span { flex-basis: 0; min-width: 0; display: grid; place-items: center; overflow: hidden; border-radius: 3px; font-size: 0.84rem; font-weight: 700; color: #fff; background: var(--af-c); }
+.af-mix .af-s1, .af-mix .af-s2, .af-mix .af-s5, .af-mix .af-g3 { color: #16181b; }
+@container (max-width: 620px) { .af-snode text { font-size: 11.5px; } }
+@container (min-width: 621px) { .af-snode text { font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { .af-ribbon { transition: none; } }
 </style>
 </head>
 <body>
@@ -284,6 +308,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 
   <nav class="af-nav" aria-label="Pages">
     <button class="af-navb" type="button" data-go="wheel">Wheel</button>
+    <button class="af-navb" type="button" data-go="flow">Points flow</button>
     <button class="af-navb" type="button" data-go="season">Season</button>
     <button class="af-navb" type="button" data-go="rivalry">Rivalry</button>
     <button class="af-navb" type="button" data-go="players">Players</button>
@@ -345,6 +370,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
   </div>
 
   </div>
+  <div class="af-page" data-page="flow" id="flow-body" hidden></div>
   <div class="af-page" data-page="season" id="season-body" hidden></div>
   <div class="af-page" data-page="rivalry" id="rivalry-body" hidden></div>
   <div class="af-page" data-page="players" id="players-body" hidden></div>
@@ -360,6 +386,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
       <li>Top-12 weeks rank a starter against every NFL player at his position that week, not just the ones on AFFL rosters.</li>
       <li>Start/sit calls compare the players started with the best the roster could have started in the same spots, with hindsight. Players on injured reserve are left out.</li>
       <li>NFL usage counts only the weeks a player was in an AFFL lineup. Shares add up his chances and his NFL team&rsquo;s across those weeks, then divide. Success and EPA are nflverse&rsquo;s play-by-play measures.</li>
+      <li>Points flow uses the latest way a team got each player: drafted, traded for, or picked up from waivers or free agency. A drafted player who is dropped and claimed again counts as a pickup from then on. In Week 17 of 2022, five team scores include 96 points that belong to no player, from the week the Bills and Bengals game was canceled; those are left out.</li>
       <li>Power, luck and lineup scores follow the definitions Fantasy Genius publishes and match the rest of the AFFL site. Tied scores went to ESPN&rsquo;s tiebreak.</li>
       <li>One team has about 15 lineups a season, so one week moves a quarterback, tight end, flex, D/ST or kicker slice about 7 points. The league view is much steadier.</li>
       <li>Teams follow the manager and carry their current name in every season.</li>
