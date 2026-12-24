@@ -1,5 +1,5 @@
 /* The identity wheel, shared state and helpers. league.js holds the other pages and starts the app. */
-const LEAGUE = 'AFFL', OTHER = 'OTHER';
+const LEAGUE = 'AFFL', OTHER = 'OTHER', ALL = 'all';   // ALL is the season value for every season together
 const P = {
   QB: { one: 'quarterback', many: 'quarterbacks', tag: 'QB' }, RB: { one: 'running back', many: 'running backs', tag: 'RB' },
   WR: { one: 'wide receiver', many: 'wide receivers', tag: 'WR' }, TE: { one: 'tight end', many: 'tight ends', tag: 'TE' },
@@ -76,7 +76,8 @@ function load(data) {
     const key = who + '|' + season + '|' + metric; const row = rates.get(key) || { hits: 0, chances: 0 };
     row.hits += hits; row.chances += chances; rates.set(key, row);
   };
-  data.rates.forEach(([owner, season, metric, hits, chances]) => { add(owner, season, metric, hits, chances); add(LEAGUE, season, metric, hits, chances); });
+  const both = (who, season, metric, hits, chances) => { add(who, season, metric, hits, chances); add(who, ALL, metric, hits, chances); };
+  data.rates.forEach(([owner, season, metric, hits, chances]) => { both(owner, season, metric, hits, chances); both(LEAGUE, season, metric, hits, chances); });
   const teams = data.teams.map(([season, owner, manager, name, wins, losses, ties]) => ({ season, owner, manager, name, wins, losses, ties }));
   const seasons = [...new Set(teams.map((row) => row.season))].sort((a, b) => a - b);
   const metrics = [...new Set(data.rates.map((row) => row[2]))];
@@ -84,6 +85,7 @@ function load(data) {
     const row = rates.get(LEAGUE + '|' + other + '|' + metric);
     if (other !== season && row) add(OTHER, season, metric, row.hits, row.chances);
   })));
+  metrics.forEach((metric) => { const row = rates.get(LEAGUE + '|' + seasons[seasons.length - 1] + '|' + metric); if (row) rates.set(OTHER + '|' + ALL + '|' + metric, row); });   /* all seasons together are held up against the latest one */
   const byOwner = new Map();
   teams.forEach((row) => { if (!byOwner.has(row.owner)) byOwner.set(row.owner, []); byOwner.get(row.owner).push(row); });
   M = { rates, teams, seasons, byOwner, latest: seasons[seasons.length - 1] };
@@ -92,9 +94,12 @@ function load(data) {
 const inLeague = () => state.team === LEAGUE;
 const rate = (who, season, metric) => M.rates.get(who + '|' + season + '|' + metric);
 const benchOf = () => (inLeague() ? OTHER : LEAGUE);
-const benchName = () => (inLeague() ? 'Other AFFL seasons' : 'AFFL average');
+const benchName = () => (inLeague() ? (everySeason() ? M.latest + ' season' : 'Other AFFL seasons') : 'AFFL average');
 const nameOf = (owner) => { const list = M.byOwner.get(owner); return list[list.length - 1].name; };
-const teamsIn = (season) => M.teams.filter((row) => row.season === season).map((row) => row.owner);
+const everySeason = () => state.season === ALL;
+const inSpan = (season, span = state.season) => (span === ALL ? season >= M.seasons[0] : season === span);
+const spanIn = (span = state.season) => (span === ALL ? 'since ' + M.seasons[0] : 'in ' + span);
+const teamsIn = (span) => (span === ALL ? [...M.byOwner.keys()] : M.teams.filter((row) => row.season === span).map((row) => row.owner));
 
 /* the slices of the wheel in view. Across the whole league an edge is always half, so there it becomes how often the edge decides the game. */
 function slicesOf() {
@@ -138,14 +143,15 @@ function drawTake(slices) {
   if (inLeague() && state.side === 'scoring') {
     const top = slices.filter((slice) => slice.kind === 'decides').sort((x, y) => pct(rate(LEAGUE, state.season, y.id)) - pct(rate(LEAGUE, state.season, x.id)));
     const first = top[0]; const last = top[top.length - 1];
-    t('In ' + state.season + ', teams that won the '); b(P[first.pos].one); t(' matchup won '); b(whole(rate(LEAGUE, state.season, first.id))); t(' of those games, the most of these four positions. The least telling was ' + P[last.pos].one + ', at '); b(whole(rate(LEAGUE, state.season, last.id))); t('.');
+    t(cap(spanIn()) + ', teams that won the '); b(P[first.pos].one); t(' matchup won '); b(whole(rate(LEAGUE, state.season, first.id))); t(' of those games, the most of these four positions. The least telling was ' + P[last.pos].one + ', at '); b(whole(rate(LEAGUE, state.season, last.id))); t('.');
   } else if (inLeague() && state.side === 'build') {
     const top = slices.filter((slice) => slice.kind === 'spend').sort((x, y) => pct(rate(LEAGUE, state.season, y.id)) - pct(rate(LEAGUE, state.season, x.id)))[0];
-    t(cap(P[top.pos].many) + ' took '); b(whole(rate(LEAGUE, state.season, top.id))); t(' of the ' + state.season + ' auction money and scored '); b(whole(rate(LEAGUE, state.season, 'share_' + top.pos))); t(' of the starting points.');
+    t(cap(P[top.pos].many) + ' took '); b(whole(rate(LEAGUE, state.season, top.id))); t(' of the auction money ' + spanIn() + ' and scored '); b(whole(rate(LEAGUE, state.season, 'share_' + top.pos))); t(' of the starting points.');
   } else {
     const top = standout(slices);
-    t(inLeague() ? 'The biggest shift in ' + state.season + ' is ' : 'What sets this team apart in ' + state.season + ' is ');
-    b(top.slice.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())); t(': '); b(whole(top.own)); t(inLeague() ? ' against ' : ' against an AFFL average of '); b(whole(top.ref)); t(inLeague() ? ' across other seasons since 2018.' : '.');
+    const small = top.slice.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
+    if (inLeague() && everySeason()) { t('Since ' + M.seasons[0] + ', the number ' + M.latest + ' has moved furthest from is '); b(small); t(': '); b(whole(top.own)); t(' over all seasons, '); b(whole(top.ref)); t(' in ' + M.latest + '.'); }
+    else { t((inLeague() ? 'The biggest shift ' : 'What sets this team apart ') + spanIn() + ' is '); b(small); t(': '); b(whole(top.own)); t(inLeague() ? ' against ' : ' against an AFFL average of '); b(whole(top.ref)); t(inLeague() ? ' across other seasons since 2018.' : '.'); }
   }
   $('take').replaceChildren(...parts);
 }
@@ -157,17 +163,16 @@ function drawPickers() {
   const sel = $('team-picker');
   sel.replaceChildren(new Option('Whole league', LEAGUE), group(M.latest + ' teams', current), ...(former.length ? [group('Former teams', former)] : []));
   sel.onchange = () => setTeam(sel.value);
-  $('season-picker').replaceChildren(...M.seasons.map((season) => {
-    const button = html('button', 'af-season', String(season)); button.type = 'button'; button.dataset.season = season;
+  $('season-picker').replaceChildren(...[...M.seasons, ALL].map((season) => {
+    const button = html('button', 'af-season', season === ALL ? 'All seasons' : String(season)); button.type = 'button'; button.dataset.season = season;
     button.addEventListener('click', () => { state.season = season; redraw(); });
     return button;
   }));
-  $('through').textContent = M.latest + ' runs through Week ' + DATA.through[M.latest] + '.';
 }
 function setTeam(owner) {
   state.team = owner;
   if (owner !== LEAGUE) { rival.a = owner; rival.b = null; }
-  if (owner !== LEAGUE) { const list = M.byOwner.get(owner); if (!list.some((row) => row.season === state.season)) state.season = list[list.length - 1].season; }
+  if (owner !== LEAGUE && !everySeason()) { const list = M.byOwner.get(owner); if (!list.some((row) => row.season === state.season)) state.season = list[list.length - 1].season; }
   redraw();
 }
 
@@ -175,19 +180,20 @@ function drawHeader() {
   $('team-picker').value = state.team;
   const played = inLeague() ? null : new Set(M.byOwner.get(state.team).map((row) => row.season));
   document.querySelectorAll('.af-season').forEach((button) => {
-    const season = Number(button.dataset.season);
-    button.setAttribute('aria-pressed', String(season === state.season)); button.disabled = Boolean(played && !played.has(season));
+    const season = button.dataset.season;
+    button.setAttribute('aria-pressed', String(season === String(state.season))); button.disabled = Boolean(played && season !== ALL && !played.has(Number(season)));
   });
+  $('through').textContent = (everySeason() ? 'Everything since ' + M.seasons[0] + ' added together. ' : '') + M.latest + ' runs through Week ' + DATA.through[M.latest] + '.';
   const text = html('div');
   if (inLeague()) {
-    text.append(html('h2', 'af-who-name', 'The whole league'), html('p', 'af-who-sub', teamsIn(state.season).length + ' teams, every starting lineup of ' + state.season));
+    text.append(html('h2', 'af-who-name', 'The whole league'), html('p', 'af-who-sub', teamsIn(state.season).length + ' teams, every starting lineup ' + (everySeason() ? 'since ' : 'of ') + (everySeason() ? M.seasons[0] : state.season)));
   } else {
-    const row = M.byOwner.get(state.team).find((item) => item.season === state.season);
-    text.append(html('h2', 'af-who-name', nameOf(state.team)), html('p', 'af-who-sub', row.manager + ' \u00b7 ' + row.wins + '-' + row.losses + (row.ties ? '-' + row.ties : '') + ' in the ' + state.season + ' regular season'));
+    const list = M.byOwner.get(state.team).filter((item) => inSpan(item.season)); const sum = (key) => list.reduce((a, item) => a + item[key], 0); const row = { manager: list[list.length - 1].manager, wins: sum('wins'), losses: sum('losses'), ties: sum('ties') };
+    text.append(html('h2', 'af-who-name', nameOf(state.team)), html('p', 'af-who-sub', row.manager + ' \u00b7 ' + row.wins + '-' + row.losses + (row.ties ? '-' + row.ties : '') + (everySeason() ? ' over ' + list.length + ' regular season' + (list.length === 1 ? '' : 's') + ' since ' + M.seasons[0] : ' in the ' + state.season + ' regular season')));
   }
   $('who').replaceChildren(logoImg(state.team, 'af-who-logo'), text);
   $('desc').textContent = SIDES[state.side].desc;
-  $('caption').textContent = 'The solid mark is ' + (inLeague() ? 'the AFFL\u2019s other seasons since 2018.' : 'the AFFL average that season.') + (state.view === 'chart' ? ' Slice area is true to scale, so the dashed 25%, 50% and 75% rings are not evenly spaced.' : '') + ' Pick any slice.';
+  $('caption').textContent = 'The solid mark is ' + (inLeague() ? (everySeason() ? 'the ' + M.latest + ' season alone.' : 'the AFFL\u2019s other seasons since 2018.') : 'the AFFL average ' + (everySeason() ? 'since ' + M.seasons[0] + '.' : 'that season.')) + (state.view === 'chart' ? ' Slice area is true to scale, so the dashed 25%, 50% and 75% rings are not evenly spaced.' : '') + ' Pick any slice.';
   document.querySelectorAll('.af-tab').forEach((tab) => { const on = tab.dataset.side === state.side; tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1; });
 }
 
@@ -202,7 +208,7 @@ function drawCards() {
     if (own) {
       big.append(num(per(own), 1), ' ', html('small', '', 'pts a start'));
       let line;
-      if (inLeague()) line = num(per(rate(OTHER, state.season, id)), 1) + ' in other seasons';
+      if (inLeague()) line = num(per(rate(OTHER, state.season, id)), 1) + (everySeason() ? ' in ' + M.latest : ' in other seasons');
       else {
         const field = teamsIn(state.season).map((owner) => per(rate(owner, state.season, id)));
         line = ordinal(1 + field.filter((value) => value > per(own) + 1e-9).length) + ' of ' + field.length + '. AFFL average ' + num(per(rate(LEAGUE, state.season, id)), 1);
@@ -235,7 +241,7 @@ function drawWheel(slicesIn, chosen) {
     const a0 = -Math.PI / 2 + i * step; const own = rate(state.team, state.season, slice.id); const ref = rate(benchOf(), state.season, slice.id);
     return { ...slice, a0, a1: a0 + step, mid: a0 + step / 2, own, ref, value: own ? pct(own) : 0 };
   });
-  const root = svg('svg', { class: 'af-wsvg', viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': (inLeague() ? 'Whole league' : nameOf(state.team)) + ', ' + state.season + ', identity wheel by position.' });
+  const root = svg('svg', { class: 'af-wsvg', viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': (inLeague() ? 'Whole league' : nameOf(state.team)) + ', ' + spanIn() + ', identity wheel by position.' });
   const layer = () => svg('g', {}, root);
   const tracks = layer(); const fills = layer(); const rings = layer(); const benches = layer(); const marks = layer(); const hits = layer(); const labels = layer(); const chips = layer();
   slices.forEach((slice) => {
@@ -336,7 +342,7 @@ function drawDetail(slice) {
   const focused = el.contains(document.activeElement) ? document.activeElement.getAttribute('data-season') : null;
   const wrap = html('div', 'af-d ' + slice.cls); const info = html('div', 'af-d-info');
   info.append(html('div', 'af-d-group', slice.pos === 'DST' ? 'D/ST' : P[slice.pos].one), html('h2', 'af-d-name', slice.name), html('p', 'af-d-def', slice.def));
-  if (own) { const figs = html('div', 'af-d-figs'); figs.append(html('span', 'af-d-big', whole(own)), html('span', 'af-small', counted(slice, own) + ' in ' + state.season)); info.append(figs); }
+  if (own) { const figs = html('div', 'af-d-figs'); figs.append(html('span', 'af-d-big', whole(own)), html('span', 'af-small', counted(slice, own) + ' ' + spanIn())); info.append(figs); }
   if (ref) { const line = html('div', 'af-d-line', benchName() + ': '); line.append(html('b', '', whole(ref))); info.append(line); }
   const plot = html('div', 'af-d-plot'); wrap.append(info, plot); el.replaceChildren(wrap);
 
@@ -370,6 +376,7 @@ function drawDetail(slice) {
 function drawBoard(slice) {
   const el = $('board'); const id = slice.rankId; const edge = slice.kind === 'decides';
   const focused = el.contains(document.activeElement) ? document.activeElement.getAttribute('data-owner') : null;
+  $('board-title').textContent = 'All ' + teamsIn(state.season).length + ' teams' + (everySeason() ? ' since ' + M.seasons[0] : '');
   $('board-note').textContent = (edge ? 'How often each team won the ' + P[slice.pos].one + ' matchup.' : slice.low ? 'Fewest ' + P[slice.pos].one + ' busts first.' : 'Ranked on the picked slice.') + ' The solid mark is the AFFL average. Pick a team to load its wheel.';
   const list = teamsIn(state.season).map((owner) => ({ owner, row: rate(owner, state.season, id) })).filter((item) => item.row).sort((a, b) => better(slice, a.row, b.row) || nameOf(a.owner).localeCompare(nameOf(b.owner)));
   const league = rate(LEAGUE, state.season, id); const peak = Math.max(1, ...list.map((item) => pct(item.row)));
@@ -391,11 +398,11 @@ function drawPeople(slice) {
   const el = $('people'); $('people-note').textContent = slice.usage ? 'Most ' + slice.unit + ' while in a starting lineup. Pick a name for his full profile.' : PEOPLE_NOTE[slice.kind] || 'Counts only the weeks each player was in a starting lineup.';
   const sums = new Map();
   DATA.people.forEach(([owner, season, metric, who, hits, chances]) => {
-    if (metric !== slice.rankId || season !== state.season || !(inLeague() || owner === state.team)) return;
-    const row = sums.get(who) || { who, hits: 0, chances: 0, owners: [] }; row.hits += hits; row.chances += chances; row.owners.push(owner); sums.set(who, row);
+    if (metric !== slice.rankId || !inSpan(season) || !(inLeague() || owner === state.team)) return;
+    const row = sums.get(who) || { who, hits: 0, chances: 0, owners: [] }; row.hits += hits; row.chances += chances; if (!row.owners.includes(owner)) row.owners.push(owner); sums.set(who, row);
   });
   const list = [...sums.values()].sort((a, b) => b.hits - a.hits || a.chances - b.chances || DATA.names[a.who][0].localeCompare(DATA.names[b.who][0])).slice(0, 10);
-  if (!list.length) { el.replaceChildren(html('p', 'af-msg', 'Nobody to list for ' + state.season + '.')); return; }
+  if (!list.length) { el.replaceChildren(html('p', 'af-msg', 'Nobody to list ' + spanIn() + '.')); return; }
   const peak = list[0].hits;
   el.replaceChildren(...list.map((item) => {
     const [name, pos] = DATA.names[item.who]; const row = html('div', 'af-player ' + slice.cls); const label = html('div', 'af-pname'); label.append(playerButton(DATA.names[item.who][2], name));
