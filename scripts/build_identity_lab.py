@@ -7,8 +7,11 @@ nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by 
 
 usage: python3 scripts/build_identity_lab.py [--refresh]     (run build_identity_wheel.py too)
 """
+import hashlib
 import json
+import re
 import sqlite3
+import sys
 from collections import Counter, defaultdict
 
 import identity_nfl as nfl
@@ -85,7 +88,17 @@ def write(name, data):
     print(f"{path.relative_to(ROOT)}: {path.stat().st_size // 1024} KB")
 
 
+def stamp():
+    """Tag the page's scripts with a hash of its code and data, so a browser never mixes old and new files."""
+    files = sorted(f for f in OUT.rglob("*") if f.suffix in (".js", ".json"))
+    version = hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:8]
+    page = OUT / "index.html"
+    page.write_text(re.sub(r"\.js\?v=\w+", f".js?v={version}", page.read_text()))
+
+
 def main():
+    if "--stamp" in sys.argv:       # after editing only the page's code
+        return stamp()
     league = json.loads((SITE / "data.json").read_text())
     years = {int(y): json.loads((SITE / "years" / f"{y}.json").read_text()) for y in league["seasons"]}
     bios = nfl.bios()
@@ -188,6 +201,7 @@ def main():
     write("teams.json", {"regWeeks": {y: d["regWeeks"] for y, d in years.items()}, "spots": SPOTS, "rows": team_rows, "stats": tricks,
                          "names": sorted({(t["owner"], league["members"][t["owner"]]) for s in league["seasons"].values() for t in s["teams"] if t["owner"] not in SAME_OWNER}),
                          "teams": [[int(y), SAME_OWNER.get(t["owner"], t["owner"]), t["name"], t["finalRank"]] for y, s in league["seasons"].items() for t in s["teams"]]})
+    stamp()
 
 
 if __name__ == "__main__":

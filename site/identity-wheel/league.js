@@ -1,3 +1,4 @@
+const STAMP = new URL(document.currentScript.src).search;   // same version as the page, so data and code always match
 /* Season, Rivalry, Players, Lab and Finder pages, and the player profile. Loads after wheel.js. */
 const SPOTS = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'DST', 'K'];
 const TONE = { QB: 'af-g1', RB: 'af-g2', WR: 'af-g3', TE: 'af-g4', FLEX: 'af-g1', DST: 'af-g2', K: 'af-g3' };
@@ -9,7 +10,7 @@ function need(name) {
   const hit = files.get(name);
   if (hit) return hit.data;
   const entry = { data: null }; files.set(name, entry);
-  fetch(name + '.json').then((response) => { if (!response.ok) throw new Error(name + ' ' + response.status); return response.json(); })
+  fetch(name + '.json' + STAMP).then((response) => { if (!response.ok) throw new Error(name + ' ' + response.status); return response.json(); })
     .then((data) => { entry.data = (SHAPE[name.split('/')[0]] || ((x) => x))(data); })
     .catch((error) => { console.error(error); entry.data = { failed: true }; })
     .then(() => { redraw(); if (profile.pid) drawProfile(); });
@@ -569,6 +570,6 @@ const route = location.hash.slice(1).split('/');
 if (SIDES[route[0]]) state.side = route[0]; else if (PAGES[route[0]]) state.page = route[0];
 let width = document.documentElement.clientWidth;
 window.addEventListener('resize', () => { const now = document.documentElement.clientWidth; if (now !== width) { width = now; redraw(); } });
-fetch('identity.json').then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })
+fetch('identity.json' + STAMP).then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })
   .then((data) => { load(data); drawPickers(); redraw(); if (route[0] === 'players' && route[1]) openProfile(route[1]); })
   .catch((error) => { console.error(error); $('wheel').classList.remove('dash-skeleton'); $('wheel').replaceChildren(html('p', 'af-msg', 'Failed to load')); });

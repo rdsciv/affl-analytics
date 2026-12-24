@@ -210,7 +210,6 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-cell.is-won { font-weight: 800; }
 .af-heatline { margin: 0.8rem 0 0; min-height: 2.6em; }
 @container (max-width: 620px) {
-  .af-navb { flex: 1 1 auto; padding-inline: 0.7rem; }
   .af-table .af-logo-s { display: none; } .af-table th, .af-table td { padding-inline: 0.4rem; } .af-heat th, .af-heat td { padding-inline: 0.1rem; }
   .af-table .af-teamlink span, .af-table .af-psub { display: block; max-width: 7.4rem; overflow: hidden; text-overflow: ellipsis; }
   .af-table .af-who2 { width: 7.6rem; }
@@ -295,6 +294,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-mix .af-s1, .af-mix .af-s2, .af-mix .af-s5, .af-mix .af-g3 { color: #16181b; }
 @container (max-width: 620px) { .af-snode text { font-size: 11.5px; } }
 @container (min-width: 621px) { .af-snode text { font-size: 13.5px; } }
+@container (max-width: 460px) { .af-navb { flex: 1 1 auto; padding-inline: 0.7rem; } }
 @media (prefers-reduced-motion: reduce) { .af-ribbon { transition: none; } }
 </style>
 </head>
@@ -401,8 +401,8 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js"></script>
-<script src="wheel.js"></script>
-<script src="league.js"></script>
+<script src="logos.js?v=456af2d7"></script>
+<script src="wheel.js?v=456af2d7"></script>
+<script src="league.js?v=456af2d7"></script>
 </body>
 </html>
