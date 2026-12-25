@@ -4,6 +4,7 @@
 teams.json         every team-week since 2014: score, opponent, best possible lineup, points by spot
 players.json       every AFFL roster week since 2018, and who each player is
 playoffs.json      every winners bracket since 2014, round by round, and what is still to play
+                   (playoff rounds ran two weeks in 2014-2016; both files keep the round and say so)
 draft.json         every auction pick since 2018, its points, and what that price usually buys
 nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse)
 
@@ -24,6 +25,11 @@ OUT = SITE / "identity-wheel"
 SPOTS = ("QB", "RB", "WR", "TE", "FLEX", "DST", "K")
 CLUB = {"WSH": "WAS", "OAK": "LV", "LAR": "LA", "FA": ""}      # ESPN names to nflverse names
 TIER = {"NONE": 0, "WINNERS_BRACKET": 1}     # everything else is a consolation game
+
+# The season files file a two-week playoff round (2014-2016) under one week number, as one doubled score,
+# and leave the 2014-2017 brackets unlabelled. ESPN's own record has both: (season, week, team id) ->
+# (bracket, first NFL week, points in each week).
+EARLY = {(s, m, t): (tier, first, pts) for s, m, t, tier, first, pts in json.loads((ROOT / "scripts" / "identity_early_playoffs.json").read_text())["rows"]}
 
 
 HOW = {"Drafted": 0, "Traded in": 1, "Waiver": 2, "FA": 2}    # latest way the team got him
@@ -101,7 +107,9 @@ def brackets(league, years):
                     third = [a[0], a[1], b[0], b[1], a[0] if a[1] > b[1] else b[0]]
             alive -= out_now
             played = {x for m in games for x in (m[0], m[2])}
-            rounds.append({"week": week, "name": ROUNDS[total - i], "games": sorted(games, key=lambda m: (half(m[0]), seed[m[0]])), "bye": sorted(before - played, key=seed.get)})
+            early = [EARLY[season, week, g["home"]["tid"]] for g in year["weeks"][str(week)] if (season, week, g["home"]["tid"]) in EARLY]
+            long = {"week": early[0][1], "weeks": len(early[0][2])} if early and len(early[0][2]) > 1 else {"week": week}
+            rounds.append({**long, "name": ROUNDS[total - i], "games": sorted(games, key=lambda m: (half(m[0]), seed[m[0]])), "bye": sorted(before - played, key=seed.get)})
         entry = {"size": size, "seeds": sorted(([o, n, next(t["finalRank"] for t in info["teams"] if owner[t["id"]] == o)] for o, n in seed.items()), key=lambda r: r[1]), "rounds": rounds, "third": third}
         if len(alive) == 1:
             champ = next(iter(alive))
@@ -194,7 +202,7 @@ def main():
             gsis[str(r["player_id"])] = r["gsis_id"]
     tracking = nfl.tracking()
 
-    team_rows, roster_rows, players, order, tricks, picks = [], [], {}, {}, {}, []
+    team_rows, doubles, roster_rows, players, order, tricks, picks = [], [], [], {}, {}, {}, []
 
     def index_of(key):
         return order.setdefault(key, len(order))
@@ -225,7 +233,11 @@ def main():
                         gap = side["pts"] - foe["pts"]
                         won = gap > 0 or (gap == 0 and official[side["tid"]] > outright[side["tid"]])
                         result = 1 if won else 0     # level scores: ESPN's tiebreak shows only in its season record
-                    row = [season, week, TIER.get(game["tier"], 2), me, them, side["pts"], foe["pts"] if foe else None, result]
+                    label, nfl_week, parts = EARLY.get((season, week, side["tid"]), (game["tier"], week, [side["pts"]]))
+                    assert abs(sum(parts) - side["pts"]) < 0.06, f"{season} week {week}: the weeks of a round do not add up"
+                    row = [season, nfl_week, TIER.get(label, 2), me, them, side["pts"], foe["pts"] if foe else None, result]
+                    if len(parts) > 1:
+                        doubles.append([season, nfl_week, me, *parts])
                     if side["roster"]:
                         pos_of = lambda pid: meta[str(pid)][1]
                         best = best_lineup([(pts, pid, pos_of(pid)) for pid, _, pts in side["roster"]])
@@ -321,7 +333,7 @@ def main():
         b = bio.get(g, {})
         cards.append([pid, name, pos, g, (b.get("college_name") or "").split(";")[0].strip(), b.get("headshot") or "", b.get("pfr_id") or "", b.get("birth_date") or ""])
     write("players.json", {"players": cards, "rows": roster_rows})
-    write("teams.json", {"regWeeks": {y: d["regWeeks"] for y, d in years.items()}, "spots": SPOTS, "rows": team_rows, "stats": tricks,
+    write("teams.json", {"regWeeks": {y: d["regWeeks"] for y, d in years.items()}, "spots": SPOTS, "rows": team_rows, "doubles": doubles, "stats": tricks,
                          "names": sorted({(t["owner"], league["members"][t["owner"]]) for s in league["seasons"].values() for t in s["teams"] if t["owner"] not in SAME_OWNER}),
                          "teams": [[int(y), SAME_OWNER.get(t["owner"], t["owner"]), t["name"], t["finalRank"]] for y, s in league["seasons"].items() for t in s["teams"]]})
     stamp()

@@ -255,7 +255,7 @@ body { --pad: 2rem; margin: 0; padding: var(--pad); -webkit-text-size-adjust: 10
 .af-edge-n.is-up { color: var(--color-fg); font-weight: 700; }
 .af-edgebar { grid-column: 1 / -1; display: flex; gap: 2px; height: 0.8rem; }
 .af-edgebar span { flex-basis: 0; min-width: 0; border-radius: 3px; } .af-edge-a { background: var(--af-c1); } .af-edge-b { background: var(--af-c4); }
-.af-margin { fill: var(--af-c); }
+.af-margin { fill: var(--af-c); } .af-margin.is-long { fill: color-mix(in srgb, var(--af-c) 42%, transparent); }
 
 .af-tools { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center; }
 .af-search { min-width: 0; width: 15rem; max-width: 100%; }
@@ -456,6 +456,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
       <li>NFL usage counts only the weeks a player was in an AFFL lineup. Shares add up his chances and his NFL team&rsquo;s across those weeks, then divide. Success and EPA are nflverse&rsquo;s play-by-play measures.</li>
       <li>All seasons adds up every week since 2018, so teams with more seasons have bigger totals. Percentages divide the added-up counts, so a long season weighs more than a short one. Rivalry always covers every meeting since 2014.</li>
       <li>Points flow uses the latest way a team got each player: drafted, traded for, or picked up from waivers or free agency. A drafted player who is dropped and claimed again counts as a pickup from then on. In Week 17 of 2022, five team scores include 96 points that belong to no player, from the week the Bills and Bengals game was canceled; those are left out.</li>
+      <li>Playoff rounds in 2014, 2015 and 2016 ran two weeks. Weekly counts, averages and bests use ESPN&rsquo;s score for each week on its own, and a round is still one win or one loss.</li>
       <li>Playoffs cover the winners bracket only, unless a table says consolation games are included. Win chances compare the two teams&rsquo; average scores this season, scaled by how much such gaps have mattered in games from Week 8 on since 2014.</li>
       <li>Draft value counts every point a player scored in weeks the AFFL played, whoever had him by then. A freely available player is the 12th best quarterback, tight end, D/ST or kicker, or the 36th best back or receiver, that season; finishing below that counts as zero, since he could be replaced. The usual return for a price comes from all nine auctions since 2018, with similar prices counting most. Kickers and D/STs score only while on an AFFL roster.</li>
       <li>Power, luck and lineup scores follow the definitions Fantasy Genius publishes and match the rest of the AFFL site. Tied scores went to ESPN&rsquo;s tiebreak.</li>
@@ -472,8 +473,8 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js?v=775c8c93"></script>
-<script src="wheel.js?v=775c8c93"></script>
-<script src="league.js?v=775c8c93"></script>
+<script src="logos.js?v=b1d45f0b"></script>
+<script src="wheel.js?v=b1d45f0b"></script>
+<script src="league.js?v=b1d45f0b"></script>
 </body>
 </html>
