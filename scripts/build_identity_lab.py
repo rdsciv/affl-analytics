@@ -3,6 +3,7 @@
 
 teams.json         every team-week since 2014: score, opponent, best possible lineup, points by spot
 players.json       every AFFL roster week since 2018, and who each player is
+playoffs.json      every winners bracket since 2014, round by round, and what is still to play
 draft.json         every auction pick since 2018, its points, and what that price usually buys
 nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse)
 
@@ -65,6 +66,68 @@ def acquisitions(season, year):
                 how = 2
             out[(week, pid, tid)] = how
             last = week
+    return out
+
+
+ROUNDS = {1: "Final", 2: "Semifinals", 3: "Quarterfinals"}
+PULL = 0.8      # how far a gap in season scoring moves the odds, fitted on every game from Week 8 on since 2014
+
+
+def brackets(league, years):
+    """Replay each winners bracket from the seeds: a loss puts a team out, a week without a game is a bye."""
+    out = {}
+    for season, year in sorted(years.items()):
+        info = league["seasons"][str(season)]
+        owner = {t["id"]: SAME_OWNER.get(t["owner"], t["owner"]) for t in info["teams"]}
+        seed = {owner[t["id"]]: t["playoffSeed"] for t in info["teams"]}
+        size = info.get("playoffTeams") or 4
+        alive = {o for o, n in seed.items() if n <= size}
+        total = 2 if size <= 4 else 3
+        half = lambda o: 0 if seed[o] in (1, 4, 5, 8) else 1      # side of the bracket; ESPN does not reseed
+        rounds, third = [], None
+        weeks = sorted(int(w) for w in year["weeks"] if int(w) > year["regWeeks"])
+        for i, week in enumerate(weeks[:total]):
+            games, out_now, before = [], set(), set(alive)
+            for g in year["weeks"][str(week)]:
+                if not (g.get("home") and g.get("away")):
+                    continue
+                a, b = sorted(((owner[g[s]["tid"]], g[s]["pts"]) for s in ("home", "away")), key=lambda x: seed[x[0]])
+                if a[0] in before and b[0] in before:
+                    assert a[1] != b[1], f"{season} week {week}: level playoff score"
+                    won = a if a[1] > b[1] else b
+                    out_now.add(b[0] if won is a else a[0])
+                    games.append([a[0], a[1], b[0], b[1], won[0]])
+                elif i == total - 1 and rounds and {a[0], b[0]} == {x for m in rounds[-1]["games"] for x in (m[0], m[2]) if x != m[4]}:
+                    third = [a[0], a[1], b[0], b[1], a[0] if a[1] > b[1] else b[0]]
+            alive -= out_now
+            played = {x for m in games for x in (m[0], m[2])}
+            rounds.append({"week": week, "name": ROUNDS[total - i], "games": sorted(games, key=lambda m: (half(m[0]), seed[m[0]])), "bye": sorted(before - played, key=seed.get)})
+        entry = {"size": size, "seeds": sorted(([o, n, next(t["finalRank"] for t in info["teams"] if owner[t["id"]] == o)] for o, n in seed.items()), key=lambda r: r[1]), "rounds": rounds, "third": third}
+        if len(alive) == 1:
+            champ = next(iter(alive))
+            assert info["champion"] is None or champ == next(r[0] for r in entry["seeds"] if r[2] == 1), f"{season}: champion does not match"
+        else:
+            scores = defaultdict(list)
+            for games in year["weeks"].values():
+                for g in games:
+                    for s in ("home", "away"):
+                        if g.get(s):
+                            scores[owner[g[s]["tid"]]].append(g[s]["pts"])
+            mean = {o: sum(v) / len(v) for o, v in scores.items()}
+            every = [x for v in scores.values() for x in v]; mid = sum(every) / len(every)
+            spread = (sum((x - mid) ** 2 for x in every) / len(every)) ** 0.5
+            beat = lambda a, b: 1 / (1 + math.exp(-PULL * (mean[a] - mean[b]) / spread))
+            sides = [sorted((o for o in alive if half(o) == h), key=seed.get) for h in (0, 1)]
+            left = total - len(rounds)
+            if left == 2 and all(len(x) == 2 for x in sides):
+                entry["next"] = {"week": weeks[-1] + 1, "name": ROUNDS[2], "games": [[a, b, round(beat(a, b), 3)] for a, b in sides]}
+                reach = {o: beat(o, next(x for x in side if x != o)) for side in sides for o in side}
+                entry["title"] = [[o, round(reach[o] * sum(reach[x] * beat(o, x) for x in sides[1 - half(o)]), 3)] for o in sorted(alive, key=seed.get)]
+            elif left == 1:
+                a, b = sorted(alive, key=seed.get)
+                entry["next"] = {"week": weeks[-1] + 1, "name": ROUNDS[1], "games": [[a, b, round(beat(a, b), 3)]]}
+                entry["title"] = [[a, round(beat(a, b), 3)], [b, round(beat(b, a), 3)]]
+        out[season] = entry
     return out
 
 
@@ -249,6 +312,8 @@ def main():
                          "rate": {pos: [round(rate(pos, b), 3) for b in range(1, high + 1)] for pos, high in sorted(top.items())},
                          "rows": [[p["season"], p["owner"], p["pid"], p["name"], p["pos"], p["club"], p["order"], p["bid"], tidy(p["pts"]), tidy(p["above"]),
                                    tidy(rate(p["pos"], p["bid"]) * p["weeks"]), tidy(p["kept"])] for p in picks]})
+
+    write("playoffs.json", brackets(league, years))
 
     cards = []
     for i in range(len(order)):

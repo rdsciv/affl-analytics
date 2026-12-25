@@ -32,6 +32,14 @@ const SHAPE = {
     return { players, rows, byPid, byGsis, log };
   },
   draft: (raw) => ({ weeks: raw.weeks, rate: raw.rate, rows: raw.rows.map(([season, owner, pid, name, pos, club, order, bid, pts, above, usual, kept]) => ({ season, owner, pid, name, pos, club, order, bid, pts, above, usual, kept, value: above - usual })) }),
+  playoffs: (raw) => {
+    const seasons = Object.entries(raw).map(([season, item]) => ({ ...item, season: Number(season), seed: new Map(item.seeds.map(([owner, seed]) => [owner, seed])), finish: new Map(item.seeds.map(([owner, , finish]) => [owner, finish])) })); const games = [];
+    seasons.forEach((item) => {
+      item.rounds.forEach((round) => { round.games = round.games.map(([a, pa, b, pb, won]) => ({ season: item.season, week: round.week, round: round.name, a, pa, b, pb, won, lost: won === a ? b : a, high: Math.max(pa, pb), low: Math.min(pa, pb) })); games.push(...round.games); });
+      const last = item.rounds[item.rounds.length - 1]; item.final = last && last.name === 'Final' ? last.games[0] : null;
+    });
+    return { seasons, games, bySeason: new Map(seasons.map((item) => [item.season, item])) };
+  },
   nfl: (raw) => {
     const players = raw.players.map(([gsis, name, pos, club, ngs]) => ({ gsis, name, pos, club, ngs, weeks: [], sum: {} }));
     raw.rows.forEach((values) => {
@@ -46,7 +54,7 @@ const SHAPE = {
 };
 const SKILLS = ['QB', 'RB', 'WR', 'TE'];
 const rankAll = (players) => SKILLS.forEach((pos) => players.filter((player) => player.pos === pos).sort((a, b) => b.sum.pts - a.sum.pts).forEach((player, i) => { player.rank = i + 1; }));
-const T = () => need('teams'); const D = () => need('draft'); const R = () => need('players'); const N = (span) => (span === ALL ? career() : need('nfl/' + span));
+const T = () => need('teams'); const D = () => need('draft'); const B = () => need('playoffs'); const R = () => need('players'); const N = (span) => (span === ALL ? career() : need('nfl/' + span));
 /* every season's NFL file added together, one row per player */
 let careers = null;
 function career() {
@@ -351,6 +359,105 @@ function drawFlow() {
     : panel('Every team\u2019s mix', 'Share of starting points ' + when + '. ' + (flow.bars === 'how' ? 'Most reliant on the draft first.' : 'Most reliant on running backs first.') + ' Pick a team to load its diagram.', chips('Split by', [['how', 'How acquired'], ['pos', 'Position']], flow.bars, (value) => { flow.bars = value; redraw(); }), legend, list);
   $('flow-body').replaceChildren(chart, mix);
 }
+
+/* ---------- Playoffs ---------- */
+const about = (p) => Math.round(p * 20) * 5 + '%';   // to the nearest 5%: the odds are no sharper than that
+const score = (v) => num(v, 1);
+function matchCard(item, a, b, right, won) {
+  const card = html('div', 'af-match'); [a, b].forEach((owner, i) => { const row = html('div', 'af-side2' + (won ? (won === owner ? ' is-won' : ' is-lost') : '') + (owner === state.team ? ' is-mine' : '')); row.append(html('span', 'af-seed', String(item.seed.get(owner))), M.byOwner.has(owner) ? teamCell(owner) : html('span', 'af-teamname', teamName(owner)), html('b', '', right[i])); card.append(row); });
+  return card;
+}
+/* best started scores in bracket games */
+function playoffStars(games, limit) {
+  const roster = R(); if (!roster || roster.failed) return null;
+  const inGame = new Set(games.flatMap((game) => [game.season + '|' + game.week + '|' + game.a, game.season + '|' + game.week + '|' + game.b])); const by = new Map();
+  roster.rows.forEach((row) => { if (row.status !== STARTED || !inGame.has(row.season + '|' + row.week + '|' + row.owner) || !(inLeague() || row.owner === state.team)) return; const item = by.get(row.who) || { who: row.who, pts: 0, n: 0, best: 0, owners: new Set() }; item.pts += row.pts; item.n += 1; item.best = Math.max(item.best, row.pts); item.owners.add(row.owner); by.set(row.who, item); });
+  return [...by.values()].sort((x, y) => y.pts - x.pts).slice(0, limit);
+}
+function starsPanel(title, note, games, limit) {
+  const list = playoffStars(games, limit); if (!list) return panel(title, note, html('p', 'af-msg', 'Loading\u2026')); 
+  return panel(title, note, bars(list.map((item) => ({ label: playerButton(item.who.pid, item.who.name), sub: posName(item.who.pos) + (inLeague() ? ' \u00b7 ' + (item.owners.size > 1 ? plural(item.owners.size, 'AFFL team') : teamName([...item.owners][0])) : ''), value: item.pts, text: score(item.pts), more: 'in ' + plural(item.n, 'game'), cls: TONE[item.who.pos] })), 'Nobody to list.'));
+}
+function drawPlayoffs() {
+  const po = B(); const t = T(); if (waiting('playoffs-body', po, t)) { $('take').textContent = '\u2014'; return; }
+  if (everySeason()) { $('through').textContent = 'Every AFFL playoff since ' + po.seasons[0].season + '.' + (po.bySeason.get(M.latest).final ? '' : ' The ' + M.latest + ' bracket is still being played.'); return drawPlayoffHistory(po, t); }
+  const item = po.bySeason.get(state.season); const next = item.next; const played = item.rounds.flatMap((round) => round.games); const champ = item.final && item.final.won; const out = []; const mine = !inLeague() && state.team;
+  const oddsOf = (game, owner) => (game[0] === owner ? game[2] : 1 - game[2]);
+
+  /* headline */
+  if (mine) {
+    const seed = item.seed.get(mine); const lost = played.find((game) => game.lost === mine); const coming = next && next.games.find((game) => game.includes(mine));
+    if (coming) { const foe = coming[0] === mine ? coming[1] : coming[0]; say('The ' + ordinal(seed) + ' seed ', ['plays ' + teamName(foe)], ' in the ' + next.name.toLowerCase() + ', Week ' + next.week + ', with about a ', [about(oddsOf(coming, mine))], ' chance on season scoring.'); }
+    else if (champ === mine) say('This team ', ['won the ' + state.season + ' title'], ' from the ' + ordinal(seed) + ' seed, beating ' + teamName(item.final.lost) + ' ', [score(item.final.high) + ' to ' + score(item.final.low)], ' in the final.');
+    else if (lost) say('The ' + ordinal(seed) + ' seed ', ['lost in the ' + lost.round.toLowerCase()], ' to ' + teamName(lost.won) + ', ' + score(lost.high) + ' to ' + score(lost.low) + (item.finish.get(mine) ? ', and finished ' + ordinal(item.finish.get(mine)) : '') + '.');
+    else say('This team ', ['missed the ' + state.season + ' playoffs'], ' at ' + ordinal(seed) + (item.finish.get(mine) ? ' and finished ' + ordinal(item.finish.get(mine)) + ' after the consolation games.' : '.'));
+  } else if (next) { const lead = item.title.slice().sort((a, b) => b[1] - a[1])[0]; say(...next.games.flatMap((game, i) => [i ? ' and ' : '', [teamName(game[0]) + ' vs ' + teamName(game[1])]]), (next.games.length > 1 ? ' are the ' : ' is the ') + next.name.toLowerCase() + ' in Week ' + next.week + '. On season scoring, ' + teamName(lead[0]) + ' have the best title chance, about ', [about(lead[1])], '.'); }
+  else say([teamName(champ)], ' won the ' + state.season + ' title from the ' + ordinal(item.seed.get(champ)) + ' seed, beating ' + teamName(item.final.lost) + ' ', [score(item.final.high) + ' to ' + score(item.final.low)], '.');
+
+  /* bracket */
+  const board = html('div', 'af-bracket'); const column = (name, week, ...content) => { const col = html('div', 'af-round'); const head = html('div', 'af-round-head'); head.append(html('h3', '', name), html('span', 'af-small', 'Week ' + week)); col.append(head, ...content); board.append(col); };
+  item.rounds.forEach((round) => { const byes = round.bye.length ? [html('p', 'af-small af-byes', 'Bye: ' + round.bye.map((owner) => teamName(owner) + ' (' + item.seed.get(owner) + ')').join(', '))] : []; column(round.name, round.week, ...round.games.map((game) => matchCard(item, game.a, game.b, [score(game.pa), score(game.pb)], game.won)), ...byes); });
+  if (next) { column(next.name, next.week, ...next.games.map((game) => matchCard(item, game[0], game[1], [about(game[2]), about(1 - game[2])]))); if (next.name !== 'Final') column('Final', next.week + 1, html('p', 'af-small af-byes', 'The two winners meet for the title.')); }
+  if (item.third) { const col = board.lastChild; col.append(html('p', 'af-small af-byes', 'Third place'), matchCard(item, item.third[0], item.third[2], [score(item.third[1]), score(item.third[3])], item.third[4])); }
+  out.push(panel(state.season + ' bracket', (champ ? 'Seeds on the left, scores on the right.' : 'Seeds on the left. Scores for finished games, rough win chances for the rest.') + ' Pick a team to follow it.', board));
+
+  /* what is coming */
+  if (next) {
+    out.push(panel('Title chances', 'From season scoring alone, to the nearest 5%. Since 2014 that has picked late-season winners only a little better than a coin flip, and it knows nothing about injuries or this week\u2019s lineups.', bars(item.title.slice().sort((a, b) => b[1] - a[1]).map(([owner, p]) => ({ label: M.byOwner.has(owner) ? teamCell(owner) : teamName(owner), value: p, text: about(p), cls: owner === state.team ? 'af-g2' : 'af-g4' })))));
+    const rows = t.rows.filter((row) => row.season === state.season); const previews = html('div', 'af-two');
+    next.games.slice().sort((x, y) => y.includes(state.team) - x.includes(state.team)).forEach(([a, b]) => {
+      const of = (owner) => rows.filter((row) => row.owner === owner && row.spots).sort((x, y) => x.week - y.week); const A = of(a); const Z = of(b); const list = html('div', 'af-edges'); const met = t.rows.filter((row) => row.owner === a && row.opp === b); const now = met.filter((row) => row.season === state.season); const wins = met.filter((row) => row.won).length;
+      const line = (label, x, y) => { const edge = html('div', 'af-edge'); const tie = Math.abs(x - y) < 0.05; const bar = html('div', 'af-edgebar'); const left = html('span', 'af-edge-a'); const rest = html('span', 'af-edge-b'); left.style.flexGrow = Math.max(0.01, x); rest.style.flexGrow = Math.max(0.01, y); bar.append(left, rest); edge.append(html('span', 'af-edge-n' + (x > y && !tie ? ' is-up' : ''), n1(x)), html('b', '', label), html('span', 'af-edge-n' + (y > x && !tie ? ' is-up' : ''), n1(y)), bar); list.append(edge); };
+      const names = html('div', 'af-edge af-edge-top'); names.append(html('b', 'af-edge-l', teamName(a)), html('span', 'af-small', 'vs'), html('b', 'af-edge-r', teamName(b))); list.append(names);
+      line('Points a week', avg(A.map((row) => row.pts)), avg(Z.map((row) => row.pts))); line('Last 4 weeks', avg(A.slice(-4).map((row) => row.pts)), avg(Z.slice(-4).map((row) => row.pts))); SPOTS.forEach((spot) => line(posName(spot), avg(A.map((row) => row.spots[spot])), avg(Z.map((row) => row.spots[spot]))));
+      const note = (now.length ? 'This season: ' + now.map((row) => 'Week ' + row.week + ', ' + teamName(row.won ? a : b) + ' won ' + score(Math.max(row.pts, row.opts)) + ' to ' + score(Math.min(row.pts, row.opts))).join('; ') + '. ' : 'They have not met this season. ') + (met.length ? 'Since 2014: ' + (wins * 2 === met.length ? 'level at ' + wins + '-' + wins : teamName(wins * 2 > met.length ? a : b) + ' lead ' + Math.max(wins, met.length - wins) + '-' + Math.min(wins, met.length - wins)) + '.' : '');
+      previews.append(panel(next.name === 'Final' ? 'The final' : 'Semifinal: ' + item.seed.get(a) + ' vs ' + item.seed.get(b), 'Average started points a week this season. ' + note, list));
+    });
+    out.push(previews);
+  }
+
+  /* seeds against finishes */
+  const alive = next ? new Set(next.games.flatMap((game) => [game[0], game[1]])) : new Set(); const season = t.rows.filter((row) => row.season === state.season); const reg = (owner) => avg(season.filter((row) => row.owner === owner && row.reg).map((row) => row.pts)); const post = (owner) => { const list = season.filter((row) => row.owner === owner && !row.reg).map((row) => row.pts); return list.length ? avg(list) : NaN; };
+  const table = item.seeds.map(([owner, seed, finish]) => ({ owner, seed, finish, reg: reg(owner), post: post(owner) })).sort((a, b) => (a.finish || a.seed) - (b.finish || b.seed));
+  const cols = [{ key: 'team', head: 'Team', left: true, cell: (r) => (M.byOwner.has(r.owner) ? teamCell(r.owner) : teamName(r.owner)) }, { key: 'seed', head: 'Seed', cell: (r) => String(r.seed) }, { key: 'finish', head: 'Finish', cell: (r) => (r.finish ? ordinal(r.finish) : alive.has(r.owner) ? 'Alive' : r.seed <= item.size ? 'Out' : 'Missed') }, { key: 'reg', head: 'Reg.', tip: 'Regular season points a week', cell: (r) => n1(r.reg) }, { key: 'post', head: 'Post', tip: 'Points a week after the regular season, consolation games included', cell: (r) => (Number.isFinite(r.post) ? n1(r.post) : 'Bye') }];
+  out.push(panel(champ ? 'Seed and finish' : 'Seeds', 'Points a week in the regular season and after it, consolation games included.', grid(cols, table, {}, null, { mark: (r) => r.owner === state.team })));
+  if (!mine || played.some((game) => game.a === mine || game.b === mine)) out.push(starsPanel('Playoff stars', 'Most points started in ' + state.season + ' bracket games.', played, 8));   /* a team on a bye or out of it has none */
+  $('playoffs-body').replaceChildren(...out);
+}
+function drawPlayoffHistory(po, t) {
+  const first = po.seasons[0].season; const done = po.seasons.filter((item) => item.final); const mine = !inLeague() && state.team; const out = [];
+  const reg = new Map(); t.rows.filter((row) => row.reg).forEach((row) => { const key = row.season + '|' + row.owner; if (!reg.has(key)) reg.set(key, []); reg.get(key).push(row.pts); });
+  const owners = [...new Set(po.seasons.flatMap((item) => item.seeds.map((row) => row[0])))];
+  const table = owners.map((owner) => {
+    const seasons = po.seasons.filter((item) => item.seed.has(owner)); const games = po.games.filter((game) => game.a === owner || game.b === owner); const lift = games.map((game) => (game.a === owner ? game.pa : game.pb) / avg(reg.get(game.season + '|' + owner)) - 1);
+    return { owner, seasons: seasons.length, trips: seasons.filter((item) => item.seed.get(owner) <= item.size).length, titles: done.filter((item) => item.final.won === owner).length, finals: done.filter((item) => item.final.won === owner || item.final.lost === owner).length, wins: games.filter((game) => game.won === owner).length, games: games.length, lift: lift.length ? avg(lift) : NaN };
+  }).sort((a, b) => b.titles - a.titles || b.finals - a.finals || b.wins - a.wins || b.trips - a.trips);
+  const best = table.filter((row) => row.titles === table[0].titles); const top = done.filter((item) => item.seed.get(item.final.won) === 1).length;
+  if (mine) { const row = table.find((item) => item.owner === mine); say('Since ' + first + ' this team has ', [plural(row.titles, 'title')], ', ', [plural(row.finals, 'final')], ' and a ', [row.wins + '-' + (row.games - row.wins)], ' playoff record in ' + plural(row.trips, 'trip') + ' over ' + plural(row.seasons, 'season') + '.'); }
+  else say(...(best.length > 1 ? [[best.map((row) => teamName(row.owner)).join(' and ')], ' share the most titles since ' + first + ', '] : [[teamName(best[0].owner)], ' have the most titles since ' + first + ', ']), [num(best[0].titles)], best.length > 1 ? ' each. The top seed has won ' : '. The top seed has won ', [top + ' of ' + done.length], '.');
+
+  if (mine) {
+    const games = po.games.filter((game) => game.a === mine || game.b === mine).reverse(); const cols = [{ key: 's', head: 'Season', cell: (g) => String(g.season) }, { key: 'r', head: 'Round', left: true, cell: (g) => g.round.replace('finals', 'final') }, { key: 'w', head: 'Result', cell: (g) => html('b', g.won === mine ? 'is-up' : 'is-down', (g.won === mine ? 'W ' : 'L ') + num(g.a === mine ? g.pa : g.pb) + '-' + num(g.a === mine ? g.pb : g.pa)) }, { key: 'o', head: 'Opponent', left: true, cell: (g) => teamName(g.a === mine ? g.b : g.a) }];
+    out.push(panel('Every playoff game', 'Winners bracket only, newest first.', games.length ? grid(cols, games, {}, null) : html('p', 'af-msg', 'No playoff games since ' + first + '.')));
+  }
+  const roll = html('div', 'af-board'); done.slice().reverse().forEach((item) => { const open = M.seasons.includes(item.season); const row = html(open ? 'button' : 'div', 'af-champ' + (item.final.won === state.team ? ' is-mine' : '')); if (open) { row.type = 'button'; row.addEventListener('click', () => { step(); state.season = item.season; redraw(); toTop(); }); }
+    const text = html('div'); text.append(html('span', 'af-teamname', teamName(item.final.won)), html('span', 'af-psub', ' ' + ordinal(item.seed.get(item.final.won)) + ' seed. Beat ' + teamName(item.final.lost) + ', ' + num(item.final.high, item.season > 2016 ? 1 : 0) + ' to ' + num(item.final.low, item.season > 2016 ? 1 : 0) + '.')); row.append(html('b', '', String(item.season)), ...(logoOf(item.final.won) ? [logoImg(item.final.won, 'af-logo-s')] : [html('span')]), text); roll.append(row); });
+  out.push(panel('Champions', 'Pick a season from ' + M.seasons[0] + ' on to open its bracket.', roll));
+
+  const cols = [{ key: 'team', head: 'Team', left: true, low: true, value: (r) => teamName(r.owner), cell: (r) => (M.byOwner.has(r.owner) ? teamCell(r.owner) : teamName(r.owner)) }, { key: 'titles', head: 'Titles', value: (r) => r.titles + r.finals / 100 + r.wins / 1e4, cell: (r) => num(r.titles) }, { key: 'finals', head: 'Finals', value: (r) => r.finals, cell: (r) => num(r.finals) }, { key: 'trips', head: 'Trips', tip: 'Seasons in the winners bracket', value: (r) => r.trips, cell: (r) => r.trips + ' of ' + r.seasons }, { key: 'rec', head: 'Record', tip: 'Winners bracket games', value: (r) => r.wins * 100 - (r.games - r.wins), cell: (r) => (r.games ? r.wins + '-' + (r.games - r.wins) : '\u2014') }, { key: 'lift', head: 'Lift', tip: 'Playoff scores against his own regular season average that year', value: (r) => r.lift, cell: (r) => (Number.isFinite(r.lift) ? plus(100 * r.lift, 0) + '%' : '\u2014') }];
+  out.push(panel('Playoff records', 'Winners bracket since ' + first + '. Lift compares a team\u2019s playoff scores with its own regular season average that year.', grid(cols, sorted(table, cols, playoffSort.now), playoffSort.now, (sort) => { playoffSort.now = sort; redraw(); }, { mark: (r) => r.owner === state.team })));
+
+  const six = done.filter((item) => item.size === 6); const seeds = [1, 2, 3, 4, 5, 6].map((seed) => { const list = six.map((item) => item.seeds[seed - 1][0]); return { seed, titles: six.filter((item, i) => item.final.won === list[i]).length, finals: six.filter((item, i) => [item.final.won, item.final.lost].includes(list[i])).length, semis: six.filter((item, i) => item.rounds[1].games.some((game) => game.a === list[i] || game.b === list[i])).length }; });
+  out.push(panel('Does the seed matter?', 'The ' + six.length + ' finished six-team brackets since ' + six[0].season + '. Seeds 1 and 2 skip the first round.', grid([{ key: 'seed', head: 'Seed', cell: (r) => String(r.seed) }, { key: 'semis', head: 'Semifinals', cell: (r) => num(r.semis) }, { key: 'finals', head: 'Finals', cell: (r) => num(r.finals) }, { key: 'titles', head: 'Titles', cell: (r) => html('b', '', num(r.titles)) }], seeds, {}, null)));
+
+  const recent = po.games.filter((game) => game.season >= 2017 && (!mine || game.a === mine || game.b === mine)); if (recent.length) {
+    const say2 = (game) => game.season + ' ' + game.round.toLowerCase().replace('finals', 'final') + ': ' + teamName(game.won) + ' ' + score(game.high) + ', ' + teamName(game.lost) + ' ' + score(game.low); const by = (value) => recent.slice().sort((x, y) => value(y) - value(x))[0]; const marks = [['Highest score', by((g) => g.high), (g) => score(g.high)], ['Closest game', by((g) => g.low - g.high), (g) => 'by ' + score(g.high - g.low)], ['Biggest win', by((g) => g.high - g.low), (g) => 'by ' + score(g.high - g.low)], ['Most points in a loss', by((g) => g.low), (g) => score(g.low)]];
+    const box = html('div', 'af-board'); marks.forEach(([label, game, text]) => { const row = html('div', 'af-mark'); row.append(html('span', 'af-teamname', label), html('b', '', text(game)), html('span', 'af-psub', say2(game))); box.append(row); }); out.push(panel('Playoff marks', 'Since 2017. Earlier seasons used a higher-scoring format.', box));
+  }
+  out.push(starsPanel('Playoff stars', 'Most points started in bracket games since 2018.', po.games.filter((game) => game.season >= M.seasons[0]), 12));
+  $('playoffs-body').replaceChildren(...out);
+}
+const playoffSort = { now: { key: 'titles', down: true } };
 
 /* ---------- Draft ---------- */
 const draft = { pos: null, dot: 'RB', by: 'team', sort: { key: 'value', down: true }, more: 20 };
@@ -739,7 +846,7 @@ function drawFinder() {
   $('finder-body').replaceChildren(...views, form, panel(players ? 'Player weeks' : 'Team weeks', null, hits.length ? grid(cols, hits.slice(0, find.more), {}, null) : html('p', 'af-msg', 'Nothing matches. Loosen a filter.'), ...(hits.length > find.more ? [more] : [])));
 }
 
-const PAGES = { draft: drawDraft, flow: drawFlow, season: drawSeason, rivalry: drawRivalry, players: drawPlayers, lab: drawLab, finder: drawFinder };
+const PAGES = { playoffs: drawPlayoffs, draft: drawDraft, flow: drawFlow, season: drawSeason, rivalry: drawRivalry, players: drawPlayers, lab: drawLab, finder: drawFinder };
 $('profile-close').addEventListener('click', () => $('profile').close());
 $('profile').addEventListener('click', (event) => { if (event.target === $('profile')) $('profile').close(); });
 $('profile').addEventListener('close', () => {

@@ -324,6 +324,19 @@ body { --pad: 2rem; margin: 0; padding: var(--pad); -webkit-text-size-adjust: 10
 .af-usual { fill: none; stroke: var(--color-fg); stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
 div.af-mixrow { cursor: default; } div.af-mixrow:hover { background: none; }
 
+/* playoffs */
+.af-bracket { display: grid; gap: 1.4rem; } .af-round { display: grid; gap: 0.7rem; align-content: center; }
+.af-round-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--color-border-line); padding-bottom: 0.3rem; } .af-round-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.af-match { border: 1px solid var(--color-border-line); border-radius: 10px; overflow: hidden; background: var(--color-bg); }
+.af-side2 { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0.8rem; min-height: 44px; font-variant-numeric: tabular-nums; } .af-side2 + .af-side2 { border-top: 1px solid color-mix(in srgb, var(--color-border-line) 55%, transparent); }
+.af-side2 .af-teamlink { min-width: 0; } .af-side2 .af-teamlink span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.af-seed { color: var(--color-fg-muted); font-weight: 700; text-align: right; } .af-side2.is-lost { color: var(--color-fg-muted); } .af-side2.is-lost .af-teamlink, .af-side2.is-lost b { font-weight: 500; } .af-side2.is-mine { box-shadow: inset 4px 0 0 var(--af-c2); }
+.af-byes { margin: 0; }
+.af-edge-top { padding-bottom: 0.3rem; } .af-edge-l { border-bottom: 4px solid var(--af-c1); justify-self: start; } .af-edge-r { border-bottom: 4px solid var(--af-c4); justify-self: end; text-align: right; }
+.af-champ { appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; width: 100%; display: grid; grid-template-columns: 2.9rem 26px minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.55rem 0.5rem; border-radius: 8px; font-variant-numeric: tabular-nums; } button.af-champ { cursor: pointer; } button.af-champ:hover, .af-champ.is-mine { background: color-mix(in srgb, var(--color-fg) 7%, transparent); } .af-champ:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; } .af-champ div { display: grid; }
+.af-mark { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; padding: 0.55rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 55%, transparent); font-variant-numeric: tabular-nums; } .af-mark:last-child { border-bottom: 0; } .af-mark .af-psub { grid-column: 1 / -1; }
+@container (min-width: 900px) { .af-bracket { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.75rem; } .af-round { align-content: start; } }
+
 /* phone: one-line tab strip that stays on top, menus instead of a row of years, the answer right under them */
 .af-short { display: none; }
 button, select, input, .af-row, .af-snode, .af-ribbon, .af-dot { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -342,7 +355,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   .af-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .af-tab { white-space: nowrap; min-height: 46px; }
   .af-pin .af-teamlink { min-height: 36px; }
   .af-chip { min-height: 42px; padding-inline: 0.68rem; } .af-roomy { display: none; } .af-sort { min-height: 40px; } .af-link { padding-block: 0.2rem; }
-  .af-panel { padding-inline: 1rem; } .af-scroll { margin-inline: -1rem; padding-inline: 1rem; overscroll-behavior-x: contain; } .af-heat .is-left { left: -1rem; padding-left: 1rem; } .af-pin .is-left:nth-child(-n+2) { left: -1rem; }
+  .af-panel { padding-inline: 1rem; } .af-scroll { margin-inline: -1rem; padding-inline: 1rem; overscroll-behavior-x: contain; } .af-heat .is-left { left: -1rem; padding-left: 1rem; } .af-pin .is-left:nth-child(-n+2) { left: -1rem; } .af-pin tr.is-on .is-left:nth-child(-n+2) { background: color-mix(in srgb, var(--color-fg) 7%, var(--color-panel)); }
 }
 @media (max-width: 620px) { .af-dialog { inset: 0; margin: 0; width: 100%; height: 100%; max-height: 100%; border: 0; border-radius: 0; } }
 :root[style*="zoom"] .af-dialog { inset: 0; margin: 0; width: 100%; height: 100%; max-height: 100%; border: 0; border-radius: 0; }
@@ -360,6 +373,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
     <button class="af-navb" type="button" data-go="wheel">Wheel</button>
     <button class="af-navb" type="button" data-go="flow">Points flow</button>
     <button class="af-navb" type="button" data-go="season">Season</button>
+    <button class="af-navb" type="button" data-go="playoffs">Playoffs</button>
     <button class="af-navb" type="button" data-go="draft">Draft</button>
     <button class="af-navb" type="button" data-go="rivalry">Rivalry</button>
     <button class="af-navb" type="button" data-go="players">Players</button>
@@ -424,6 +438,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   </div>
   <div class="af-page" data-page="flow" id="flow-body" hidden></div>
   <div class="af-page" data-page="season" id="season-body" hidden></div>
+  <div class="af-page" data-page="playoffs" id="playoffs-body" hidden></div>
   <div class="af-page" data-page="draft" id="draft-body" hidden></div>
   <div class="af-page" data-page="rivalry" id="rivalry-body" hidden></div>
   <div class="af-page" data-page="players" id="players-body" hidden></div>
@@ -441,6 +456,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
       <li>NFL usage counts only the weeks a player was in an AFFL lineup. Shares add up his chances and his NFL team&rsquo;s across those weeks, then divide. Success and EPA are nflverse&rsquo;s play-by-play measures.</li>
       <li>All seasons adds up every week since 2018, so teams with more seasons have bigger totals. Percentages divide the added-up counts, so a long season weighs more than a short one. Rivalry always covers every meeting since 2014.</li>
       <li>Points flow uses the latest way a team got each player: drafted, traded for, or picked up from waivers or free agency. A drafted player who is dropped and claimed again counts as a pickup from then on. In Week 17 of 2022, five team scores include 96 points that belong to no player, from the week the Bills and Bengals game was canceled; those are left out.</li>
+      <li>Playoffs cover the winners bracket only, unless a table says consolation games are included. Win chances compare the two teams&rsquo; average scores this season, scaled by how much such gaps have mattered in games from Week 8 on since 2014.</li>
       <li>Draft value counts every point a player scored in weeks the AFFL played, whoever had him by then. A freely available player is the 12th best quarterback, tight end, D/ST or kicker, or the 36th best back or receiver, that season; finishing below that counts as zero, since he could be replaced. The usual return for a price comes from all nine auctions since 2018, with similar prices counting most. Kickers and D/STs score only while on an AFFL roster.</li>
       <li>Power, luck and lineup scores follow the definitions Fantasy Genius publishes and match the rest of the AFFL site. Tied scores went to ESPN&rsquo;s tiebreak.</li>
       <li>One team has about 15 lineups a season, so one week moves a quarterback, tight end, flex, D/ST or kicker slice about 7 points. The league view is much steadier.</li>
@@ -456,8 +472,8 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js?v=afd530ce"></script>
-<script src="wheel.js?v=afd530ce"></script>
-<script src="league.js?v=afd530ce"></script>
+<script src="logos.js?v=775c8c93"></script>
+<script src="wheel.js?v=775c8c93"></script>
+<script src="league.js?v=775c8c93"></script>
 </body>
 </html>
