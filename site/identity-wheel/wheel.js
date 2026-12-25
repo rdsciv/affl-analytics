@@ -168,12 +168,15 @@ function drawPickers() {
     button.addEventListener('click', () => { state.season = season; redraw(); });
     return button;
   }));
+  const short = $('season-select'); [ALL, ...M.seasons.slice().reverse()].forEach((season) => short.append(new Option(season === ALL ? 'All seasons' : season, season)));
+  short.addEventListener('change', () => { state.season = short.value === ALL ? ALL : Number(short.value); redraw(); });
 }
 function setTeam(owner) {
+  if (owner !== state.team) step();
   state.team = owner;
   if (owner !== LEAGUE) { rival.a = owner; rival.b = null; }
   if (owner !== LEAGUE && !everySeason()) { const list = M.byOwner.get(owner); if (!list.some((row) => row.season === state.season)) state.season = list[list.length - 1].season; }
-  redraw();
+  redraw(); if (!$('controls').hidden) toTop();
 }
 
 function drawHeader() {
@@ -183,6 +186,7 @@ function drawHeader() {
     const season = button.dataset.season;
     button.setAttribute('aria-pressed', String(season === String(state.season))); button.disabled = Boolean(played && season !== ALL && !played.has(Number(season)));
   });
+  $('season-select').value = state.season; [...$('season-select').options].forEach((option) => { option.disabled = Boolean(played && option.value !== ALL && !played.has(Number(option.value))); });
   $('through').textContent = (everySeason() ? 'Everything since ' + M.seasons[0] + ' added together. ' : '') + M.latest + ' runs through Week ' + DATA.through[M.latest] + '.';
   const text = html('div');
   if (inLeague()) {
@@ -266,9 +270,9 @@ function drawWheel(slicesIn, chosen) {
     lines.push(html('div', 'af-tip-def', slice.def));
     tip.replaceChildren(...lines); tip.style.display = 'block';
     const box = el.getBoundingClientRect(); const tw = tip.offsetWidth; const th = tip.offsetHeight;
-    let left = x - box.left + 14; let top = y - box.top + 14;
-    if (left + tw > box.width - 4) left = Math.max(4, x - box.left - tw - 14);
-    if (top + th > box.height - 4) top = Math.max(4, y - box.top - th - 14);
+    const k = box.width / el.offsetWidth || 1; const wide = el.offsetWidth; const tall = el.offsetHeight; const px = (x - box.left) / k; const py = (y - box.top) / k; let left = px + 14; let top = py + 14;
+    if (left + tw > wide - 4) left = Math.max(4, px - tw - 14);
+    if (top + th > tall - 4) top = Math.max(4, py - th - 14);
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
   };
   const hideTip = () => { tip.style.display = 'none'; };
@@ -429,17 +433,25 @@ function drawWheelPage() {
 function redraw() {
   if (!M) return;
   document.querySelectorAll('[data-page]').forEach((el) => { el.hidden = el.dataset.page !== state.page; });
-  document.querySelectorAll('.af-navb').forEach((button) => { if (button.dataset.go === state.page) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
+  document.querySelectorAll('.af-navb').forEach((button) => { if (button.dataset.go === state.page) { button.setAttribute('aria-current', 'page'); const nav = button.parentElement; nav.scrollLeft = button.offsetLeft - nav.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2; } else button.removeAttribute('aria-current'); });
   $('controls').hidden = state.page === 'rivalry' || state.page === 'finder';
   $('who').hidden = $('controls').hidden;
   drawHeader();
+  setHash();
   if (state.page === 'wheel') drawWheelPage(); else PAGES[state.page]();
 }
 
 const tabs = [...document.querySelectorAll('.af-tab')];
-function setHash() { history.replaceState(null, '', '#' + (state.page === 'wheel' ? state.side : state.page)); }
-function openSide(side) { state.side = side; state.page = 'wheel'; setHash(); redraw(); }
-function openPage(page) { state.page = page; setHash(); redraw(); }
+/* the address always describes what is on screen, so a shared link opens the same view; step() leaves a Back stop first */
+function setHash() {
+  const ask = new URLSearchParams(); if (!inLeague()) ask.set('team', state.team); if (state.season !== M.latest) ask.set('season', state.season); if (profile.pid) ask.set('player', profile.pid);
+  const next = '#' + (state.page === 'wheel' ? state.side : state.page) + (String(ask) ? '?' + ask : ''); if (next !== location.hash) try { history.replaceState(null, '', next); } catch (error) { /* same cap */ }
+}
+function step() { try { history.pushState(null, '', location.href); } catch (error) { /* some phones cap how often this may run */ } }
+/* after a jump made from far down a page, bring the top of the new view into sight */
+function toTop() { const nav = document.querySelector('.af-nav'); const y = document.querySelector('.af-title').getBoundingClientRect().bottom + scrollY; if (getComputedStyle(nav).position === 'sticky' && scrollY > y) scrollTo(0, y); }
+function openSide(side) { state.side = side; state.page = 'wheel'; redraw(); }
+function openPage(page) { if (page !== state.page) step(); state.page = page; redraw(); toTop(); }
 document.querySelectorAll('.af-navb').forEach((button) => button.addEventListener('click', () => openPage(button.dataset.go)));
 tabs.forEach((tab, i) => {
   tab.addEventListener('click', () => openSide(tab.dataset.side));

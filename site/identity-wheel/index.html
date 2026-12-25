@@ -2,7 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
+<script>
+/* A phone browser set to "desktop site" ignores the viewport line above and lays the page out about 980px wide, then
+   shrinks it. Zooming by the same factor puts the phone layout back at full size. */
+function fitPhone() {
+  const root = document.documentElement; root.style.zoom = '';
+  const phone = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 600; const real = Math.min(screen.width, window.outerWidth || screen.width);
+  if (phone && real > 200 && root.clientWidth > real * 1.25) root.style.zoom = root.clientWidth / real;
+}
+fitPhone();
+</script>
 <title>AFFL Identity Wheel</title>
 <meta name="description" content="How every AFFL team scores, builds, wins and loses by position, with NFL usage behind every player.">
 <meta property="og:title" content="AFFL Identity Wheel">
@@ -20,7 +32,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); color: var(--color-fg); }
+body { --pad: 2rem; margin: 0; padding: var(--pad); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--color-bg); color: var(--color-fg); }
 .dash-select { font-family: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 0.5rem 0.7rem; }
 .dash-skeleton { border-radius: 8px; background: var(--color-panel); }
 </style>
@@ -253,7 +265,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-dot:hover, .af-dot:focus-visible { stroke: var(--color-fg); stroke-width: 2.5; }
 .af-dotname { fill: var(--color-fg); font-size: 12px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: var(--color-panel); stroke-width: 3; }
 
-.af-dialog { font-family: var(--font-anthropic-sans); width: min(880px, 100vw - 1.5rem); max-width: none; max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 12px; overflow-y: auto; }
+.af-dialog { font-family: var(--font-anthropic-sans); width: min(880px, 100% - 1.5rem); max-width: none; max-height: calc(100% - 1.5rem); margin: auto; padding: 0; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 12px; overflow-y: auto; }
 .af-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 .af-dialog .af { padding: 1.1rem; gap: 1.1rem; }
 .af-closebar { position: sticky; top: 0.7rem; height: 0; z-index: 6; text-align: right; padding-right: 0.7rem; }
@@ -296,8 +308,44 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
 .af-mix .af-s1, .af-mix .af-s2, .af-mix .af-s5, .af-mix .af-g3 { color: #16181b; }
 @container (max-width: 620px) { .af-snode text { font-size: 11.5px; } }
 @container (min-width: 621px) { .af-snode text { font-size: 13.5px; } }
-@container (max-width: 460px) { .af-navb { flex: 1 1 auto; padding-inline: 0.7rem; } }
 @media (prefers-reduced-motion: reduce) { .af-ribbon { transition: none; } }
+
+/* draft */
+.is-up { color: color-mix(in srgb, var(--af-c4) 82%, var(--color-fg)); } .is-down { color: color-mix(in srgb, var(--af-c3) 82%, var(--color-fg)); }
+.af-buy { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.4rem; gap: 0.9rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 55%, transparent); font-variant-numeric: tabular-nums; }
+.af-buy:last-child { border-bottom: 0; } .af-buy-who { display: grid; min-width: 0; } .af-buy-who > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.af-buy-cost { display: grid; text-align: right; } .af-buy-value { text-align: right; font-size: 1.2rem; }
+.af-result { appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 0.25rem 0.5rem; align-items: baseline; padding: 0.6rem 0.5rem; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.af-result:hover, .af-result[aria-pressed="true"] { background: color-mix(in srgb, var(--color-fg) 7%, transparent); } .af-result:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.af-result-n { color: var(--color-fg-muted); } .af-result > b { font-size: 1.15rem; } .af-result > .af-psub { grid-column: 2 / -1; }
+.af-par { grid-column: 2 / -1; position: relative; height: 0.7rem; border-radius: 4px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+.af-par::after { content: ""; position: absolute; left: calc(50% - 1px); top: -2px; bottom: -2px; width: 2px; background: var(--color-fg); }
+.af-par span { position: absolute; top: 0; bottom: 0; } .af-par .is-up { left: 50%; background: var(--af-c4); border-radius: 0 4px 4px 0; } .af-par .is-down { right: 50%; background: var(--af-c3); border-radius: 4px 0 0 4px; }
+.af-usual { fill: none; stroke: var(--color-fg); stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
+div.af-mixrow { cursor: default; } div.af-mixrow:hover { background: none; }
+
+/* phone: one-line tab strip that stays on top, menus instead of a row of years, the answer right under them */
+.af-short { display: none; }
+button, select, input, .af-row, .af-snode, .af-ribbon, .af-dot { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 1100px) { body { --pad: clamp(1rem, 3vw, 2rem); } }
+:root[style*="zoom"] body { --pad: 1rem; } :root[style*="zoom"] { overflow-x: clip; }
+body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
+@container (max-width: 620px) {
+  .af-head { display: contents; } .af-eyebrow { display: none; } .af-title { font-size: 1.6rem; }
+  .af-title, .af-nav { order: 0; } .af-controls { order: 1; } .af-who { order: 2; } .af-take { order: 3; } .af-page { order: 4; } .af-notes { order: 5; } .af-source { order: 6; }
+  .af-nav { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -0.9rem calc(-1 * var(--pad)) -0.4rem; padding: 0.55rem var(--pad); background: var(--color-bg); border-bottom: 1px solid var(--color-border-line); overscroll-behavior-x: contain; }
+  .af-nav::-webkit-scrollbar, .af-tabs::-webkit-scrollbar { display: none; }
+  .af-navb { padding-inline: 0.85rem; font-size: 1rem; }
+  .af-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 8.6rem); gap: 0.4rem 0.6rem; } .af-control { display: contents; }
+  .af-controls .af-label, .af-seasons { display: none; } .af-short { display: block; } .af-pick { width: 100%; min-height: 46px; font-size: 1rem; } #through { grid-column: 1 / -1; }
+  .af-who { min-height: 0; gap: 0.8rem; } .af-who-logo { width: 52px; height: 52px; } .af-who-sub { font-size: 0.97rem; }
+  .af-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .af-tab { white-space: nowrap; min-height: 46px; }
+  .af-pin .af-teamlink { min-height: 36px; }
+  .af-chip { min-height: 42px; padding-inline: 0.68rem; } .af-roomy { display: none; } .af-sort { min-height: 40px; } .af-link { padding-block: 0.2rem; }
+  .af-panel { padding-inline: 1rem; } .af-scroll { margin-inline: -1rem; padding-inline: 1rem; overscroll-behavior-x: contain; } .af-heat .is-left { left: -1rem; padding-left: 1rem; } .af-pin .is-left:nth-child(-n+2) { left: -1rem; }
+}
+@media (max-width: 620px) { .af-dialog { inset: 0; margin: 0; width: 100%; height: 100%; max-height: 100%; border: 0; border-radius: 0; } }
+:root[style*="zoom"] .af-dialog { inset: 0; margin: 0; width: 100%; height: 100%; max-height: 100%; border: 0; border-radius: 0; }
 </style>
 </head>
 <body>
@@ -312,6 +360,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
     <button class="af-navb" type="button" data-go="wheel">Wheel</button>
     <button class="af-navb" type="button" data-go="flow">Points flow</button>
     <button class="af-navb" type="button" data-go="season">Season</button>
+    <button class="af-navb" type="button" data-go="draft">Draft</button>
     <button class="af-navb" type="button" data-go="rivalry">Rivalry</button>
     <button class="af-navb" type="button" data-go="players">Players</button>
     <button class="af-navb" type="button" data-go="lab">Lab</button>
@@ -326,6 +375,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
     <div class="af-control">
       <span class="af-label" id="season-label">Season</span>
       <div class="af-seasons" id="season-picker" role="group" aria-labelledby="season-label"></div>
+      <select class="dash-select af-pick af-short" id="season-select" aria-label="Season"></select>
       <span class="af-small" id="through"></span>
     </div>
   </div>
@@ -374,6 +424,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
   </div>
   <div class="af-page" data-page="flow" id="flow-body" hidden></div>
   <div class="af-page" data-page="season" id="season-body" hidden></div>
+  <div class="af-page" data-page="draft" id="draft-body" hidden></div>
   <div class="af-page" data-page="rivalry" id="rivalry-body" hidden></div>
   <div class="af-page" data-page="players" id="players-body" hidden></div>
   <div class="af-page" data-page="lab" id="lab-body" hidden></div>
@@ -390,6 +441,7 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
       <li>NFL usage counts only the weeks a player was in an AFFL lineup. Shares add up his chances and his NFL team&rsquo;s across those weeks, then divide. Success and EPA are nflverse&rsquo;s play-by-play measures.</li>
       <li>All seasons adds up every week since 2018, so teams with more seasons have bigger totals. Percentages divide the added-up counts, so a long season weighs more than a short one. Rivalry always covers every meeting since 2014.</li>
       <li>Points flow uses the latest way a team got each player: drafted, traded for, or picked up from waivers or free agency. A drafted player who is dropped and claimed again counts as a pickup from then on. In Week 17 of 2022, five team scores include 96 points that belong to no player, from the week the Bills and Bengals game was canceled; those are left out.</li>
+      <li>Draft value counts every point a player scored in weeks the AFFL played, whoever had him by then. A freely available player is the 12th best quarterback, tight end, D/ST or kicker, or the 36th best back or receiver, that season; finishing below that counts as zero, since he could be replaced. The usual return for a price comes from all nine auctions since 2018, with similar prices counting most. Kickers and D/STs score only while on an AFFL roster.</li>
       <li>Power, luck and lineup scores follow the definitions Fantasy Genius publishes and match the rest of the AFFL site. Tied scores went to ESPN&rsquo;s tiebreak.</li>
       <li>One team has about 15 lineups a season, so one week moves a quarterback, tight end, flex, D/ST or kicker slice about 7 points. The league view is much steadier.</li>
       <li>Teams follow the manager and carry their current name in every season.</li>
@@ -404,8 +456,8 @@ body { margin: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--color-bg); 
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js?v=6f36c959"></script>
-<script src="wheel.js?v=6f36c959"></script>
-<script src="league.js?v=6f36c959"></script>
+<script src="logos.js?v=afd530ce"></script>
+<script src="wheel.js?v=afd530ce"></script>
+<script src="league.js?v=afd530ce"></script>
 </body>
 </html>

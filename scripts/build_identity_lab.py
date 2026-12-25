@@ -3,12 +3,14 @@
 
 teams.json         every team-week since 2014: score, opponent, best possible lineup, points by spot
 players.json       every AFFL roster week since 2018, and who each player is
+draft.json         every auction pick since 2018, its points, and what that price usually buys
 nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse)
 
 usage: python3 scripts/build_identity_lab.py [--refresh]     (run build_identity_wheel.py too)
 """
 import hashlib
 import json
+import math
 import re
 import sqlite3
 import sys
@@ -66,6 +68,25 @@ def acquisitions(season, year):
     return out
 
 
+DEMAND = {"QB": 12, "RB": 36, "WR": 36, "TE": 12, "K": 12, "DST": 12}    # the league's own replacement ranks
+
+
+def going_rate(picks):
+    """position -> function of price giving the points a week above replacement that price has bought.
+
+    A weighted average of every pick at the position since 2018, nearby prices counting most
+    (a bell curve on the ratio between prices). Picks who finished below replacement count as zero.
+    """
+    by = defaultdict(list)
+    for p in picks:
+        by[p["pos"]].append((math.log(p["bid"]), p["above"] / p["weeks"]))
+
+    def rate(pos, bid):
+        near = [(math.exp(-((x - math.log(bid)) / 0.35) ** 2 / 2), y) for x, y in by[pos]]
+        return sum(w * y for w, y in near) / sum(w for w, _ in near)
+    return rate
+
+
 def tidy(x, digits=1):
     x = round(x, digits)
     return int(x) if float(x).is_integer() else x
@@ -110,7 +131,7 @@ def main():
             gsis[str(r["player_id"])] = r["gsis_id"]
     tracking = nfl.tracking()
 
-    team_rows, roster_rows, players, order, tricks = [], [], {}, {}, {}
+    team_rows, roster_rows, players, order, tricks, picks = [], [], {}, {}, {}, []
 
     def index_of(key):
         return order.setdefault(key, len(order))
@@ -171,6 +192,36 @@ def main():
             continue
         tricks[season] = {me: {k: tidy(v) for k, v in t.items()} for me, t in totals.items()}
 
+        # auction: all his points in the weeks the AFFL played, whoever had him. Kickers and D/STs are
+        # only scored while on an AFFL roster, so theirs are roster points.
+        kept = defaultdict(float)
+        whole, seen = defaultdict(float), {}
+        for w, s, week, me, status, pts, _, _, _, got in roster_rows:
+            if s == season:
+                seen[(w, week)] = pts
+                if status == 1 and got == 0:
+                    kept[(players[w][0], me)] += pts
+        for (w, week), pts in seen.items():
+            whole[players[w][0]] += pts
+        last = max(int(w) for w in year["weeks"])
+        season_points = defaultdict(lambda: defaultdict(float))
+        for (g, w), u in usage.items():
+            if w <= last and u["pos"] in SKILL:
+                season_points[u["pos"]][g] += scored[(g, w)] if (g, w) in scored else nfl_points(u["raw"], season) if u["raw"] else 0
+        for who in players.values():
+            if who[2] not in SKILL and who[0] in whole:
+                season_points[who[2]][who[0]] = whole[who[0]]
+        spare = {pos: sorted(v.values(), reverse=True)[DEMAND[pos] - 1] for pos, v in season_points.items()}
+        for p in year["draft"]["board"]:
+            g = gsis.get(str(p["pid"]))
+            if p["pos"] in SKILL:
+                pts = sum(scored[(g, w)] if (g, w) in scored else nfl_points(u["raw"], season) if u["raw"] else 0
+                          for (k, w), u in usage.items() if k == g and w <= last)
+            else:
+                pts = whole[str(p["pid"])]
+            picks.append({"season": season, "owner": owner[p["tid"]], "pid": str(p["pid"]), "name": meta.get(str(p["pid"]), [p["name"]])[0], "pos": p["pos"], "club": CLUB.get(p["nfl"], p["nfl"]) or "",
+                          "order": p["overall"], "bid": p["bid"], "pts": pts, "above": max(0, pts - spare[p["pos"]]), "weeks": last, "kept": kept[(str(p["pid"]), owner[p["tid"]])]})
+
         # NFL file: anyone at a skill position who touched the ball, plus every rostered player
         rostered = {players[r[0]][3] for r in roster_rows if r[1] == season}
         listed = {v[3]: v[2] for v in players.values()}
@@ -191,6 +242,13 @@ def main():
                 vals = [i, week, u["opp"], tidy(pts, 1)] + [tidy(u.get(f, 0), 2) for f in nfl.FIELDS]
                 rows.append(vals)
         write(f"nfl/{season}.json", {"fields": ["who", "week", "opp", "pts", *nfl.FIELDS], "players": who, "rows": rows})
+
+    rate = going_rate(picks)
+    top = {pos: max(p["bid"] for p in picks if p["pos"] == pos) for pos in {p["pos"] for p in picks}}
+    write("draft.json", {"weeks": {p["season"]: p["weeks"] for p in picks},
+                         "rate": {pos: [round(rate(pos, b), 3) for b in range(1, high + 1)] for pos, high in sorted(top.items())},
+                         "rows": [[p["season"], p["owner"], p["pid"], p["name"], p["pos"], p["club"], p["order"], p["bid"], tidy(p["pts"]), tidy(p["above"]),
+                                   tidy(rate(p["pos"], p["bid"]) * p["weeks"]), tidy(p["kept"])] for p in picks]})
 
     cards = []
     for i in range(len(order)):

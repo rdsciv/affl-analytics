@@ -31,6 +31,7 @@ const SHAPE = {
     const log = new Map(); rows.forEach((row) => { if (!log.has(row.who)) log.set(row.who, []); log.get(row.who).push(row); });
     return { players, rows, byPid, byGsis, log };
   },
+  draft: (raw) => ({ weeks: raw.weeks, rate: raw.rate, rows: raw.rows.map(([season, owner, pid, name, pos, club, order, bid, pts, above, usual, kept]) => ({ season, owner, pid, name, pos, club, order, bid, pts, above, usual, kept, value: above - usual })) }),
   nfl: (raw) => {
     const players = raw.players.map(([gsis, name, pos, club, ngs]) => ({ gsis, name, pos, club, ngs, weeks: [], sum: {} }));
     raw.rows.forEach((values) => {
@@ -45,7 +46,7 @@ const SHAPE = {
 };
 const SKILLS = ['QB', 'RB', 'WR', 'TE'];
 const rankAll = (players) => SKILLS.forEach((pos) => players.filter((player) => player.pos === pos).sort((a, b) => b.sum.pts - a.sum.pts).forEach((player, i) => { player.rank = i + 1; }));
-const T = () => need('teams'); const R = () => need('players'); const N = (span) => (span === ALL ? career() : need('nfl/' + span));
+const T = () => need('teams'); const D = () => need('draft'); const R = () => need('players'); const N = (span) => (span === ALL ? career() : need('nfl/' + span));
 /* every season's NFL file added together, one row per player */
 let careers = null;
 function career() {
@@ -351,6 +352,87 @@ function drawFlow() {
   $('flow-body').replaceChildren(chart, mix);
 }
 
+/* ---------- Draft ---------- */
+const draft = { pos: null, dot: 'RB', by: 'team', sort: { key: 'value', down: true }, more: 20 };
+const gain = (v) => plus(Math.round(v), 0); const money = (v) => '$' + num(v);
+/* one pick: player, what it cost, what it returned */
+function buyRow(pick) {
+  const row = html('div', 'af-buy'); const who = html('div', 'af-buy-who'); who.append(playerButton(pick.pid, pick.name), html('span', 'af-psub', posName(pick.pos) + (inLeague() ? ' \u00b7 ' + teamName(pick.owner) : pick.club ? ' \u00b7 ' + pick.club : '') + (everySeason() ? ' \u00b7 ' + pick.season : '')));
+  const cost = html('div', 'af-buy-cost'); cost.append(html('b', '', money(pick.bid)), html('span', 'af-psub', num(pick.pts) + ' pts')); row.append(who, cost, html('b', 'af-buy-value ' + (pick.value < 0 ? 'is-down' : 'is-up'), gain(pick.value))); return row;
+}
+function drawDraft() {
+  const d = D(); if (waiting('draft-body', d)) { $('take').textContent = '\u2014'; return; }
+  const all = d.rows.filter((row) => inSpan(row.season)); const mine = all.filter((row) => inLeague() || row.owner === state.team); const whole = everySeason();
+  const table = teamsIn(state.season).map((owner) => {
+    const picks = all.filter((row) => row.owner === owner); const years = [...new Set(picks.map((row) => row.season))].map((season) => ({ season, value: total(picks.filter((row) => row.season === season), (row) => row.value) })).sort((a, b) => b.value - a.value);
+    return { owner, picks, years, value: total(picks, (row) => row.value) / years.length, ranked: picks.slice().sort((a, b) => b.value - a.value) };
+  }).filter((row) => row.picks.length).sort((a, b) => b.value - a.value);
+  const best = mine.slice().sort((a, b) => b.value - a.value); const worst = best.slice().reverse();
+  const own = table.find((row) => row.owner === state.team); const lead = whole ? table.find((row) => row.years.length > 2) : table[0];
+  if (inLeague()) say([best[0].name], whole ? ' is the best buy since 2018: ' : ' was the steal of the ' + state.season + ' auction: ' + teamName(best[0].owner) + ' paid ', [money(best[0].bid)], (whole ? ' in ' + best[0].season : '') + ' for ', [num(best[0].pts) + ' points'], '. ', [teamName(lead.owner)], whole ? ' have drafted best among teams with three or more auctions.' : ' had the best draft overall.');
+  else say(whole ? 'This team\u2019s auctions have returned ' : 'This auction returned ', [gain(own.value) + ' points'], (whole ? ' a year' : '') + ' against their prices, ', [ordinal(1 + table.indexOf(own)) + ' of ' + table.length], '. Best buy: ', [best[0].name], ' at ' + money(best[0].bid) + (whole ? ' in ' + best[0].season : '') + '. Worst: ', [worst[0].name], ' at ' + money(worst[0].bid) + (whole ? ' in ' + worst[0].season : '') + '.');
+
+  /* results by team, bars left or right of par */
+  const peak = Math.max(...table.map((row) => Math.abs(row.value)), 1); const list = html('div', 'af-board');
+  table.forEach((row, i) => {
+    const line = html('button', 'af-result'); line.type = 'button'; line.setAttribute('aria-pressed', String(row.owner === state.team)); const bar = html('span', 'af-par'); const fill = html('span', row.value < 0 ? 'is-down' : 'is-up'); fill.style.width = 50 * Math.abs(row.value) / peak + '%'; bar.append(fill);
+    const last = row.years[row.years.length - 1]; const note = whole ? plural(row.years.length, 'auction') + '. Best ' + row.years[0].season + ' (' + gain(row.years[0].value) + ')' + (row.years.length > 1 ? ', worst ' + last.season + ' (' + gain(last.value) + ')' : '') : 'Best: ' + row.ranked[0].name + ', ' + money(row.ranked[0].bid) + '. Worst: ' + row.ranked[row.ranked.length - 1].name + ', ' + money(row.ranked[row.ranked.length - 1].bid) + '.';
+    line.append(html('span', 'af-result-n', String(i + 1)), html('span', 'af-teamname', teamName(row.owner)), html('b', '', gain(row.value)), bar, html('span', 'af-psub', note)); line.addEventListener('click', () => setTeam(row.owner === state.team ? LEAGUE : row.owner)); list.append(line);
+  });
+  const results = panel(whole ? 'Who drafts best' : 'Draft results', 'Value counts a player\u2019s points above a freely available one, then subtracts what his price has usually bought. Zero is par.' + (whole ? ' Average per auction.' : state.season === M.latest ? ' Through Week ' + d.weeks[state.season] + '.' : ''), list);
+
+  const top = html('div', 'af-two'); const show = inLeague() ? 8 : 5;
+  top.append(panel(inLeague() ? 'Steals' : 'Best buys', 'Price, points and value.', ...best.slice(0, show).map(buyRow)), panel(inLeague() ? 'Busts' : 'Worst buys', 'Price, points and value.', ...worst.slice(0, show).map(buyRow)));
+
+  /* price against points above a free player */
+  const pos = draft.dot; const per = (row) => (whole ? row.above / d.weeks[row.season] * 17 : row.above); const weeks = whole ? 17 : d.weeks[state.season]; const dots = all.filter((row) => row.pos === pos); const curve = d.rate[pos];
+  const W = Math.max(280, Math.min(1240, document.querySelector('.af').clientWidth - 44)); const H = Math.min(440, Math.max(300, W * 0.46)); const L = 40; const B = 40; const edge = 14; const x1 = Math.max(...dots.map((row) => row.bid), 5); const y1 = Math.max(...dots.map(per), 10) * 1.06;
+  const X = (v) => L + (W - L - edge) * Math.sqrt(v / x1); const Y = (v) => H - B - (H - B - edge) * v / y1;   /* square-root scale: most picks are cheap */
+  const root = svg('svg', { class: 'af-hsvg ' + (TONE[pos] || 'af-g4'), viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'Price against points for ' + posName(pos) }); const line = html('p', 'af-small af-heatline', 'Tap a dot for the pick, again for his profile. Above the line beat the price.'); line.setAttribute('aria-live', 'polite');
+  [0, 0.25, 0.5, 0.75, 1].forEach((k) => { svg('line', { class: 'af-rring', x1: L, x2: W - edge, y1: Y(y1 * k), y2: Y(y1 * k) }, root); svg('text', { class: 'af-hyear', x: L - 8, y: Y(y1 * k) + 4, style: 'text-anchor:end' }, root).textContent = num(y1 * k); });
+  [1, 5, 10, 20, 30, 45, 60, 80].filter((v) => v <= x1).forEach((v) => { svg('text', { class: 'af-hyear', x: X(v), y: H - 22 }, root).textContent = money(v); }); svg('text', { class: 'af-hyear', x: (L + W) / 2, y: H - 4 }, root).textContent = 'Price';
+  let chosen = null; const named = [];
+  dots.slice().sort((a, b) => (a.owner === state.team) - (b.owner === state.team)).forEach((row) => {
+    const text = row.name + (whole ? ', ' + row.season : '') + ': ' + money(row.bid) + ' to ' + teamName(row.owner) + ', ' + num(row.pts) + ' points. ' + num(row.above) + ' above a free player, where that price usually buys ' + num(row.usual) + '.'; const on = inLeague() || row.owner === state.team;
+    const dot = svg('circle', { class: 'af-dot' + (on ? '' : ' is-dim'), cx: X(row.bid), cy: Y(per(row)), r: whole ? 4.5 : inLeague() || !on ? 6 : 8, tabindex: '0', role: 'button', 'aria-label': text }, root);
+    ['pointerenter', 'focus'].forEach((type) => dot.addEventListener(type, () => { line.textContent = text; })); pressable(dot, () => { line.textContent = text; if (chosen === row) openProfile(row.pid); chosen = row; });
+  });
+  svg('path', { class: 'af-usual', d: curve.slice(0, x1).map((v, i) => (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ',' + Y(v * weeks).toFixed(1)).join('') }, root);
+  dots.filter((row) => inLeague() || row.owner === state.team).sort((a, b) => per(b) - b.usual - per(a) + a.usual).slice(0, W > 700 ? 14 : 6).forEach((row) => { const x = X(row.bid); const y = Y(per(row)); const end = x > W * 0.62; const wide = 11 + 7 * row.name.length; const from = end ? x - wide : x - 7; const to = end ? x + 7 : x + wide; if (from < L || to > W || named.some(([left, right, ny]) => from < right && to > left && Math.abs(ny - y) < 14)) return; named.push([from, to, y]); svg('text', { class: 'af-dotname', x: x + (end ? -11 : 11), y: y + 4, 'text-anchor': end ? 'end' : 'start' }, root).textContent = row.name; });
+  const chart = panel('Price against points', 'Points above a freely available player (up) by price (across). The line is what each price has usually bought since 2018.' + (whole ? ' Shorter seasons are scaled to 17 weeks.' : '') + (inLeague() ? '' : ' Bright dots are this team\u2019s.'), chips('Position', LINEUP.map((key) => [key, posName(key)]), pos, (key) => { draft.dot = key; redraw(); }), root, line);
+
+  /* spending mix */
+  const bySeason = whole && draft.by === 'season'; const rowsOf = bySeason ? M.seasons.slice().reverse().map((season) => ({ name: String(season), picks: mine.filter((row) => row.season === season) })) : table.map((row) => ({ name: teamName(row.owner), owner: row.owner, picks: row.picks }));
+  const legend = html('div', 'af-legend'); LINEUP.forEach((key, i) => { const item = html('span', 'af-s' + i); item.append(html('i'), posName(key)); legend.append(item); }); const mixes = html('div', 'af-board');
+  rowsOf.filter((row) => row.picks.length).map((row) => { const sum = total(row.picks, (pick) => pick.bid); return { ...row, sum, parts: LINEUP.map((key) => total(row.picks.filter((pick) => pick.pos === key), (pick) => pick.bid) / sum) }; }).sort((a, b) => (bySeason ? 0 : b.parts[1] - a.parts[1])).forEach((row) => {
+    const line2 = html(row.owner ? 'button' : 'div', 'af-mixrow'); if (row.owner) { line2.type = 'button'; line2.setAttribute('aria-pressed', String(row.owner === state.team)); line2.addEventListener('click', () => setTeam(row.owner === state.team ? LEAGUE : row.owner)); }
+    line2.setAttribute('aria-label', row.name + ': ' + LINEUP.map((key, i) => posName(key) + ' ' + p0(row.parts[i])).join(', ')); const big = row.picks.slice().sort((a, b) => b.bid - a.bid)[0]; const bar = html('span', 'af-mix'); LINEUP.forEach((key, i) => { if (!row.parts[i]) return; const part = html('span', 'af-s' + i, row.parts[i] >= 0.09 ? (whole ? p0(row.parts[i]) : money(row.parts[i] * row.sum)) : ''); part.style.flexGrow = row.parts[i]; bar.append(part); });
+    line2.append(html('span', 'af-teamname', row.name), html('span', 'af-small af-roomy', 'Top: ' + big.name + ', ' + money(big.bid)), bar); mixes.append(line2);
+  });
+  const spend = panel('Where the money went', (whole ? 'Share of auction dollars by position.' : 'Auction dollars by position.') + (bySeason ? (inLeague() ? '' : ' This team only.') : ' Biggest spender on running backs first.'), ...(whole ? [chips('Split by', [['team', 'By team'], ['season', 'By season']], draft.by, (key) => { draft.by = key; redraw(); })] : []), legend, mixes);
+
+  /* every pick */
+  const picks = mine.filter((row) => draft.pos === null || row.pos === draft.pos);
+  const cols = [
+    { key: 'name', head: 'Player', left: true, low: true, value: (r) => r.name, cell: (r) => { const box = html('div', 'af-who2'); box.append(playerButton(r.pid, r.name), html('span', 'af-psub', posName(r.pos) + (whole ? ' \u2019' + String(r.season).slice(2) : '') + (inLeague() ? ' \u00b7 ' + teamName(r.owner) : r.club ? ' \u00b7 ' + r.club : ''))); return box; } },
+    { key: 'bid', head: 'Price', value: (r) => r.bid + r.pts / 1e4, cell: (r) => money(r.bid) }, { key: 'pts', head: 'Points', tip: 'AFFL points in the weeks the AFFL played, whoever had him', value: (r) => r.pts, cell: (r) => num(r.pts) },
+    { key: 'value', head: 'Value', tip: 'Points above a free player, less what the price usually buys', value: (r) => r.value, cell: (r) => html('b', r.value < 0 ? 'is-down' : 'is-up', gain(r.value)) },
+    { key: 'kept', head: 'For them', tip: 'Points he scored in the drafting team\u2019s lineup before leaving', value: (r) => r.kept, cell: (r) => num(r.kept) }, ...(whole ? [] : [{ key: 'order', head: 'Pick', tip: 'Order the player was nominated', low: true, value: (r) => r.order, cell: (r) => num(r.order) }]),
+  ];
+  if (!cols.some((col) => col.key === draft.sort.key)) draft.sort = { key: 'value', down: true };
+  const more = html('button', 'af-view', 'Show more'); more.type = 'button'; more.addEventListener('click', () => { draft.more += 60; redraw(); });
+  const every = panel('Every pick', plural(picks.length, 'pick') + '. Pick a heading to sort. \u201cFor them\u201d is what he scored in the drafting team\u2019s lineup.', chips('Position', [[null, 'All'], ...LINEUP.map((key) => [key, posName(key)])], draft.pos, (key) => { draft.pos = key; draft.more = 20; redraw(); }), grid(cols, sorted(picks, cols, draft.sort).slice(0, draft.more), draft.sort, (sort) => { draft.sort = sort; redraw(); }), ...(picks.length > draft.more ? [more] : []));
+
+  /* all seasons: each team's value in each auction */
+  const extra = [];
+  if (whole) {
+    const flat = table.flatMap((row) => row.years.map((year) => Math.abs(year.value))); const far = Math.max(...flat, 1); const wrap = html('div', 'af-scroll'); const heat = html('table', 'af-table af-heat'); const hr = html('tr'); hr.append(html('th', 'is-left', 'Team'), ...M.seasons.map((season) => html('th', '', String(season)))); const thead = html('thead'); thead.append(hr); const body = html('tbody');
+    table.forEach((row) => { const tr = html('tr', row.owner === state.team ? 'is-on' : ''); const th = html('th', 'is-left'); th.scope = 'row'; th.append(teamCell(row.owner)); tr.append(th); M.seasons.forEach((season) => { const year = row.years.find((item) => item.season === season); const td = html('td'); if (year) { const cell = html('button', 'af-cell ' + (year.value < 0 ? 'af-g3' : 'af-g4'), gain(year.value)); cell.type = 'button'; cell.title = 'Open this draft'; cell.setAttribute('aria-label', teamName(row.owner) + ' ' + season + ': ' + gain(year.value) + '. Open this draft.'); cell.style.setProperty('--k', Math.round(4 + 62 * Math.abs(year.value) / far) + '%'); cell.addEventListener('click', () => { state.season = season; setTeam(row.owner); }); td.append(cell); } else td.textContent = '\u2014'; tr.append(td); }); body.append(tr); });
+    heat.append(thead, body); wrap.append(heat); extra.push(panel('Every auction', 'Draft value by team and season. Pick a number to open that draft.', wrap));
+  }
+  $('draft-body').replaceChildren(...(inLeague() ? [results, ...extra, top] : [top, results, ...extra]), chart, spend, every);
+}
+
 /* ---------- Rivalry ---------- */
 const rival = { a: null, b: null };
 function streak(games, side) { let best = 0; let run = 0; games.forEach((game) => { run = game.won === side ? run + 1 : 0; best = Math.max(best, run); }); return best; }
@@ -491,8 +573,8 @@ function drawPlayers() {
 }
 
 /* ---------- player profile ---------- */
-const profile = { pid: null, season: null };
-function openProfile(pid) { profile.pid = pid; profile.season = null; const box = $('profile'); if (!box.open) box.showModal(); drawProfile(); box.scrollTop = 0; }
+const profile = { pid: null, season: null, back: false };   // back: opening it added a step to the browser's history
+function openProfile(pid, quiet) { const box = $('profile'); if (!box.open && !quiet) { step(); profile.back = true; } profile.pid = pid; profile.season = null; if (!box.open) box.showModal(); setHash(); drawProfile(); box.scrollTop = 0; }
 function drawProfile() {
   const roster = R(); if (waiting('profile-body', roster, T())) return;
   const outside = profile.pid.startsWith('nfl:'); let me = outside ? null : roster.byPid.get(profile.pid); const gsis = outside ? profile.pid.slice(4) : me && me.gsis; const log = me ? roster.log.get(me) || [] : [];
@@ -543,6 +625,8 @@ function drawProfile() {
   if (log.length) {
     const stints = []; log.slice().sort((a, b) => a.season - b.season || a.week - b.week).forEach((row) => { const old = stints[stints.length - 1]; if (old && old.season === row.season && old.owner === row.owner) { old.to = row.week; old.rows.push(row); } else stints.push({ season: row.season, owner: row.owner, from: row.week, to: row.week, rows: [row] }); });
     const cols = [{ key: 's', head: 'Season', cell: (x) => String(x.season) }, { key: 't', head: 'AFFL team', left: true, cell: (x) => teamName(x.owner) }, { key: 'w', head: 'Weeks', cell: (x) => (x.from === x.to ? String(x.from) : x.from + '\u2013' + x.to) }, { key: 'n', head: 'Starts', cell: (x) => num(x.rows.filter((row) => row.status === STARTED).length) }, { key: 'p', head: 'Points started', cell: (x) => num(total(x.rows.filter((row) => row.status === STARTED), (row) => row.pts), 1) }];
+    const sold = D(); const deals = sold && !sold.failed ? sold.rows.filter((row) => row.pid === me.pid).reverse() : [];
+    if (deals.length) out.push(panel('Auction prices', null, grid([{ key: 's', head: 'Season', cell: (x) => String(x.season) }, { key: 't', head: 'AFFL team', left: true, cell: (x) => teamName(x.owner) }, { key: 'b', head: 'Price', cell: (x) => money(x.bid) }, { key: 'p', head: 'Points', cell: (x) => num(x.pts) }, { key: 'v', head: 'Value', cell: (x) => gain(x.value) }], deals, {}, null)));
     out.push(panel('AFFL journey', plural(new Set(log.map((row) => row.owner)).size, 'team') + ' since 2018.', grid(cols, stints.reverse(), {}, null)));
   } else out.push(html('p', 'af-small', 'Never on an AFFL roster since 2018.'));
   $('profile-body').replaceChildren(...out);
@@ -655,15 +739,27 @@ function drawFinder() {
   $('finder-body').replaceChildren(...views, form, panel(players ? 'Player weeks' : 'Team weeks', null, hits.length ? grid(cols, hits.slice(0, find.more), {}, null) : html('p', 'af-msg', 'Nothing matches. Loosen a filter.'), ...(hits.length > find.more ? [more] : [])));
 }
 
-const PAGES = { flow: drawFlow, season: drawSeason, rivalry: drawRivalry, players: drawPlayers, lab: drawLab, finder: drawFinder };
+const PAGES = { draft: drawDraft, flow: drawFlow, season: drawSeason, rivalry: drawRivalry, players: drawPlayers, lab: drawLab, finder: drawFinder };
 $('profile-close').addEventListener('click', () => $('profile').close());
 $('profile').addEventListener('click', (event) => { if (event.target === $('profile')) $('profile').close(); });
-$('profile').addEventListener('close', () => { profile.pid = null; });
+$('profile').addEventListener('close', () => {
+  if (!profile.pid) return;   /* closed by the Back button */
+  profile.pid = null; if (profile.back) history.back(); else setHash(); profile.back = false;
+});
 
-const route = location.hash.slice(1).split('/');
-if (SIDES[route[0]]) state.side = route[0]; else if (PAGES[route[0]]) state.page = route[0];
+function readHash() {
+  const [path, query] = location.hash.slice(1).split('?'); const [page, pid] = path.split('/'); const ask = new URLSearchParams(query || '');
+  if (SIDES[page]) { state.side = page; state.page = 'wheel'; } else state.page = PAGES[page] ? page : 'wheel';
+  const span = ask.get('season'); state.season = span === ALL ? ALL : M.seasons.includes(Number(span)) ? Number(span) : M.latest;
+  const team = ask.get('team'); state.team = M.byOwner.has(team) ? team : LEAGUE; if (!inLeague()) { rival.a = team; rival.b = null; if (!everySeason() && !teamsIn(state.season).includes(team)) state.season = M.byOwner.get(team)[M.byOwner.get(team).length - 1].season; }
+  return ask.get('player') || pid || null;
+}
+window.addEventListener('popstate', () => {
+  if (!M) return; const pid = readHash(); const box = $('profile'); profile.pid = pid; redraw();
+  if (pid) openProfile(pid, true); else if (box.open) { profile.back = false; box.close(); }
+});
 let width = document.documentElement.clientWidth;
-window.addEventListener('resize', () => { const now = document.documentElement.clientWidth; if (now !== width) { width = now; redraw(); } });
+window.addEventListener('resize', () => { fitPhone(); const now = document.documentElement.clientWidth; if (now !== width) { width = now; redraw(); if (profile.pid) drawProfile(); } });
 fetch('identity.json' + STAMP).then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })
-  .then((data) => { load(data); drawPickers(); redraw(); if (route[0] === 'players' && route[1]) openProfile(route[1]); })
+  .then((data) => { load(data); drawPickers(); const pid = readHash(); if (pid) profile.pid = pid; redraw(); if (pid) openProfile(pid, true); })
   .catch((error) => { console.error(error); $('wheel').classList.remove('dash-skeleton'); $('wheel').replaceChildren(html('p', 'af-msg', 'Failed to load')); });
