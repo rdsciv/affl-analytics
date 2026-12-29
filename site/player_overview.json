@@ -1,4 +1,46 @@
 {
+  "3040151": {
+    "college": "Iowa",
+    "draft": "2017: Rd 5, Pk 146 (SF)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/3040151.png",
+    "name": "George Kittle",
+    "news": [
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      },
+      {
+        "headline": "What is Kyle Shanahan's impact on 49ers? 10 stories from his 10 years as coach",
+        "published": "2026-12-17T18:02:37.000+00:00"
+      },
+      {
+        "headline": "Do the 49ers have the best red zone offense ever? Here's what the numbers say",
+        "published": "2026-12-05T00:22:21.000+00:00"
+      },
+      {
+        "headline": "Fantasy football matchup ranks: Tyler Shough, Ashton Jeanty with prime matchups",
+        "published": "2026-11-25T15:46:44.000+00:00"
+      },
+      {
+        "headline": "Fantasy football confessional: Seven draft-day lessons to file away for 2027",
+        "published": "2026-10-28T13:28:54.000+00:00"
+      },
+      {
+        "headline": "Bets for National Tight Ends Day: Props and picks for Sunday's games",
+        "published": "2026-10-23T21:20:18.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-27T21:25:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Arrowhead Stadium",
+      "name": "San Francisco 49ers at Kansas City Chiefs",
+      "shortName": "SF @ KC",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Kittle caught two of four targets for 27 yards in Sunday's 20-9 loss to the Chiefs."
+  },
   "3043078": {
     "college": "Alabama",
     "draft": "2016: Rd 2, Pk 45 (TEN)",
@@ -6,40 +48,166 @@
     "name": "Derrick Henry",
     "news": [
       {
-        "headline": "Fantasy Football 'Do Draft' list: Derrick Henry, Patrick Mahomes among undervalued players to pick",
-        "published": "2026-08-15T15:37:59.000+00:00"
+        "headline": "Ravens' Henry, 32, 'not tripping' over age amid worst season in 9 years",
+        "published": "2026-12-29T02:08:21.000+00:00"
       },
       {
-        "headline": "Fantasy football sleepers, busts and breakouts for 2026",
-        "published": "2026-08-11T20:39:00.000+00:00"
+        "headline": "Fantasy winners and losers: Perine, Pickens, JSN lead the way; CMC, Purdy flop",
+        "published": "2026-12-28T15:26:17.000+00:00"
       },
       {
-        "headline": "Is Derrick Henry a fantasy RB1 or RB2?",
-        "published": "2026-08-06T15:24:45.000+00:00"
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
       },
       {
-        "headline": "Ravens' Henry, entering 11th year, not thinking about retirement",
-        "published": "2026-07-30T19:07:07.000+00:00"
+        "headline": "Patrick Mahomes, Josh Allen among NFL stars to never win a high school state title",
+        "published": "2026-12-19T16:10:46.000+00:00"
       },
       {
-        "headline": "Execs, coaches, scouts rank top NFL running backs for 2026",
-        "published": "2026-07-16T12:46:46.000+00:00"
+        "headline": "Ravens' Derrick Henry says slump is on him, but others call it 'collective effort'",
+        "published": "2026-12-19T11:00:13.000+00:00"
       },
       {
-        "headline": "Don't be surprised if ... Shough is a QB1 option, Achane tops fantasy scorers, Nacua flirts with 2,000 yards",
-        "published": "2026-06-05T10:57:16.000+00:00"
+        "headline": "Knockout league pickups: Go all-in on Jefferson, Walker, caution with Gibbs",
+        "published": "2026-12-16T13:57:36.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-15T23:00:00.000+00:00",
+      "date": "2026-12-27T18:00:00.000+00:00",
       "displayName": "Previous Game",
       "location": "M&T Bank Stadium",
-      "name": "Philadelphia Eagles at Baltimore Ravens",
-      "shortName": "PHI @ BAL",
+      "name": "Cleveland Browns at Baltimore Ravens",
+      "shortName": "CLE @ BAL",
       "status": "post",
-      "weekText": "Preseason Week 1"
+      "weekText": "Week 16"
     },
-    "rotowire": "Henry is expected to get his normal workload this season but will also be more involved in the passing game, Jeremy Fowler of ESPN.com reports."
+    "rotowire": "Henry rushed 17 times for 24 yards and lost a fumble that was returned for a touchdown in the Ravens' 23-20 overtime win over the Browns on Sunday."
+  },
+  "3117251": {
+    "college": "Stanford",
+    "draft": "2017: Rd 1, Pk 8 (CAR)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+    "name": "Christian McCaffrey",
+    "news": [
+      {
+        "headline": "Do the 49ers have the best red zone offense ever? Here's what the numbers say",
+        "published": "2026-12-05T00:22:21.000+00:00"
+      },
+      {
+        "headline": "Week 11 betting preview: Analysis, best bets, TD predictions for Sunday",
+        "published": "2026-11-22T20:08:45.000+00:00"
+      },
+      {
+        "headline": "Fantasy football matchup ranks: Upgrade Jonah Coleman, downgrade Brock Purdy",
+        "published": "2026-11-18T15:09:38.000+00:00"
+      },
+      {
+        "headline": "Week 10 winners and losers: McCaffrey, Gibbs and Mahomes dominate Sunday",
+        "published": "2026-11-16T05:17:59.000+00:00"
+      },
+      {
+        "headline": "49ers put up big numbers vs. Cowboys, tout 'incredibly dangerous' offense",
+        "published": "2026-11-16T05:29:59.000+00:00"
+      },
+      {
+        "headline": "Don't be surprised if Jordan Love makes history and Mendoza performs like a QB1",
+        "published": "2026-11-13T15:06:11.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-13T21:25:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Levi's Stadium",
+      "name": "Los Angeles Rams at San Francisco 49ers",
+      "shortName": "LAR @ SF",
+      "status": "post",
+      "weekText": "Week 14"
+    },
+    "rotowire": "McCaffrey rushed 16 times for 69 yards and brought in three of four targets for 37 yards in the 49ers' 27-12 win over the Rams on Sunday."
+  },
+  "3915511": {
+    "college": "LSU",
+    "draft": "2020: Rd 1, Pk 1 (CIN)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
+    "name": "Joe Burrow",
+    "news": [
+      {
+        "headline": "Joe Burrow details pregame run-in with giant American flag before Bengals-Colts",
+        "published": "2026-12-29T02:33:34.000+00:00"
+      },
+      {
+        "headline": "Star QBs face looming questions as NFL braces for potentially historic offseason",
+        "published": "2026-12-27T16:48:56.000+00:00"
+      },
+      {
+        "headline": "Best bets and top prop plays for Saturday's Bengals-Colts game",
+        "published": "2026-12-26T14:04:01.000+00:00"
+      },
+      {
+        "headline": "Joe Burrow gives Christmas gift to offensive linemen centuries in the making",
+        "published": "2026-12-24T00:01:00.000+00:00"
+      },
+      {
+        "headline": "Taylor defends leaving Bengals starters in blowout despite RB Brown's injury",
+        "published": "2026-12-23T11:48:07.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-26T21:30:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Lucas Oil Stadium",
+      "name": "Cincinnati Bengals at Indianapolis Colts",
+      "shortName": "CIN @ IND",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Burrow completed 17 of 23 passes for 117 yards and four touchdowns in Saturday's 41-23 win over the Colts. He added eight yards on his only carry."
+  },
+  "3918298": {
+    "college": "Wyoming",
+    "draft": "2018: Rd 1, Pk 7 (BUF)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
+    "name": "Josh Allen",
+    "news": [
+      {
+        "headline": "Fantasy football buzz: Gibbs continues MVP-level season and other MNF takeaways",
+        "published": "2026-12-29T12:33:56.000+00:00"
+      },
+      {
+        "headline": "Michael Irvin: Nobody's beating Josh Allen and the Bills",
+        "published": "2026-12-28T16:43:40.000+00:00"
+      },
+      {
+        "headline": "Bills' DJ Moore returns from injury scare to catch game-winning TD",
+        "published": "2026-12-26T03:57:54.000+00:00"
+      },
+      {
+        "headline": "Bills clear path to No. 1 seed with thrilling win over Broncos",
+        "published": "2026-12-26T03:20:01.000+00:00"
+      },
+      {
+        "headline": "Best bets and top prop plays for Bills-Broncos on Christmas Day",
+        "published": "2026-12-24T19:20:46.000+00:00"
+      },
+      {
+        "headline": "Revenge game? No. 1 seed? Bills aren't feeding into Broncos hype",
+        "published": "2026-12-23T11:00:12.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-25T21:30:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Empower Field at Mile High",
+      "name": "Buffalo Bills at Denver Broncos",
+      "shortName": "BUF @ DEN",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Allen completed 26 of 39 passes for 291 yards and three touchdowns in Friday's 24-20 win over the Broncos. He added 25 yards on four carries."
   },
   "3929630": {
     "college": "Penn State",
@@ -90,40 +258,40 @@
     "name": "Jalen Hurts",
     "news": [
       {
-        "headline": "'You can overcome this': Students of Jalen Hurts' mom wrote get-well cards for QB",
-        "published": "2026-10-27T16:20:24.000+00:00"
+        "headline": "Schefter: This could be a 'potentially historic quarterback offseason'",
+        "published": "2026-12-27T16:52:28.000+00:00"
       },
       {
-        "headline": "Breaking down Cowboys-Eagles MNF matchup in wide-open NFC East",
-        "published": "2026-10-26T14:33:51.000+00:00"
+        "headline": "Star QBs face looming questions as NFL braces for potentially historic offseason",
+        "published": "2026-12-27T16:48:56.000+00:00"
       },
       {
-        "headline": "NFL, NFLPA handling joint review of Jalen Hurts' blood clot diagnosis",
-        "published": "2026-10-25T14:14:37.000+00:00"
+        "headline": "Source: Eagles' chief medical officer takes leave amid Hurts investigation",
+        "published": "2026-12-15T13:30:32.000+00:00"
       },
       {
-        "headline": "David Andrews' blood clot diagnosis illuminates what's going on with Jalen Hurts",
-        "published": "2026-10-23T17:41:35.000+00:00"
+        "headline": "Sources: Jalen Hurts visits Eagles' facility again, takes part in some meetings",
+        "published": "2026-12-10T01:20:20.000+00:00"
       },
       {
-        "headline": "Goodell says NFL welcomes investigation into Eagles QB Hurts' medical care",
-        "published": "2026-10-21T22:12:14.000+00:00"
+        "headline": "Eagles QB Jalen Hurts FAQ: Recovery, contract, NFLPA review and more",
+        "published": "2026-12-11T19:29:59.000+00:00"
       },
       {
-        "headline": "Stephen A. demands Howie Roseman answer for Jalen Hurts medical controversy",
-        "published": "2026-10-21T15:13:25.000+00:00"
+        "headline": "Testing shows Eagles QB Jalen Hurts' blood clots have decreased, agent says",
+        "published": "2026-12-08T03:12:26.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-11-02T01:20:00.000+00:00",
-      "displayName": "Next Game",
-      "location": "Northwest Stadium",
-      "name": "Philadelphia Eagles at Washington Commanders",
-      "shortName": "PHI @ WSH",
-      "status": "pre",
-      "weekText": "Week 8"
+      "date": "2026-12-25T01:15:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Lincoln Financial Field",
+      "name": "Houston Texans at Philadelphia Eagles",
+      "shortName": "HOU @ PHI",
+      "status": "post",
+      "weekText": "Week 16"
     },
-    "rotowire": "Hurts (calf) is expected to be held out of football activities for multiple months and miss the rest of the season after new imaging over the weekend revealed several blood clots in his lungs, Tom Pelissero of Netflix reports."
+    "rotowire": "Hurts' agent, Nicole Lynn, announced Monday via social media that the quarterback underwent additional routine testing last week that showed \"positive progress in his recovery,\" including a decrease in his number of blood clots."
   },
   "4241389": {
     "college": "Oklahoma",
@@ -132,40 +300,124 @@
     "name": "CeeDee Lamb",
     "news": [
       {
-        "headline": "How to bet Cowboys-Eagles: Analysis, tips and top prop plays",
-        "published": "2026-10-26T13:56:31.000+00:00"
+        "headline": "Cowboys' CeeDee Lamb upset he has been fined 'well over' $200K",
+        "published": "2026-12-24T21:49:13.000+00:00"
       },
       {
-        "headline": "Cowboys say still time to turn things around after 2-4 start",
-        "published": "2026-10-24T00:10:08.000+00:00"
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
       },
       {
-        "headline": "Knockout league pickups: Walker, Lamb, McMillan among big names available",
-        "published": "2026-10-13T18:17:51.000+00:00"
+        "headline": "Fantasy winners and losers: Panthers deliver in big way; Taylor, Warren go quiet",
+        "published": "2026-12-21T01:46:23.000+00:00"
       },
       {
-        "headline": "NFL Week 4: CeeDee Lamb, Joe Burrow and more fuel best quotes",
-        "published": "2026-10-05T23:50:50.000+00:00"
+        "headline": "Jaxon Smith-Njigba is the most common player on fantasy football playoff teams",
+        "published": "2026-12-16T00:49:53.000+00:00"
       },
       {
-        "headline": "Cowboys flip script after Rio loss with key win over Texans",
-        "published": "2026-10-05T10:00:11.000+00:00"
+        "headline": "How Cowboys' CeeDee Lamb 'upped the ante' to stay healthy",
+        "published": "2026-12-07T11:00:03.000+00:00"
       },
       {
-        "headline": "Week 4 winners and losers: Tetairoa McMillan, CeeDee Lamb dominate; Jaxon Smith-Njigba struggles",
-        "published": "2026-10-05T05:04:18.000+00:00"
+        "headline": "Joe Milton has huge game as Eagles shock Cowboys",
+        "published": "2026-11-27T02:43:27.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-11-01T18:00:00.000+00:00",
-      "displayName": "Next Game",
+      "date": "2026-12-28T01:20:00.000+00:00",
+      "displayName": "Previous Game",
       "location": "AT&T Stadium",
-      "name": "Arizona Cardinals at Dallas Cowboys",
-      "shortName": "ARI @ DAL",
-      "status": "pre",
-      "weekText": "Week 8"
+      "name": "Jacksonville Jaguars at Dallas Cowboys",
+      "shortName": "JAX @ DAL",
+      "status": "post",
+      "weekText": "Week 16"
     },
-    "rotowire": "Lamb brought in five of 12 targets for 74 yards and two touchdowns in the Cowboys' 38-21 win over the Eagles on Monday night."
+    "rotowire": "Lamb has been diagnosed with a concussion and placed in the protocol for head injuries following Sunday's 30-24 loss to the Jaguars, per head coach Brian Schottenheimer, Tommy Yarrish of the Cowboys' official site reports."
+  },
+  "4241416": {
+    "college": "Oklahoma State",
+    "draft": "2021: Rd 4, Pk 126 (CAR)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4241416.png",
+    "name": "Chuba Hubbard",
+    "news": [
+      {
+        "headline": "Panthers players face tough fantasy matchup with Seahawks in Week 17",
+        "published": "2026-12-28T07:29:27.000+00:00"
+      },
+      {
+        "headline": "Carolina Panthers vs. Pittsburgh Steelers Game Highlights",
+        "published": "2026-12-27T22:18:21.000+00:00"
+      },
+      {
+        "headline": "Chuba Hubbard scores his 20th TD of the season for Panthers",
+        "published": "2026-12-27T21:15:47.000+00:00"
+      },
+      {
+        "headline": "Who will find the end zone? Top predicted TD scorers for Week 16",
+        "published": "2026-12-24T18:31:21.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      },
+      {
+        "headline": "Panthers' potent offense leaves defenses picking their poison",
+        "published": "2026-12-22T15:39:39.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-27T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Acrisure Stadium",
+      "name": "Carolina Panthers at Pittsburgh Steelers",
+      "shortName": "CAR @ PIT",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Hubbard carried the ball 27 times for 124 yards and a touchdown and caught two of four targets for 13 yards in Sunday's 16-6 win over the Steelers. He also lost two fumbles."
+  },
+  "4242335": {
+    "college": "Wisconsin",
+    "draft": "2020: Rd 2, Pk 41 (IND)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4242335.png",
+    "name": "Jonathan Taylor",
+    "news": [
+      {
+        "headline": "Facts vs. Feelings: Six players who can help you win this week and two that won't",
+        "published": "2026-12-10T22:12:22.000+00:00"
+      },
+      {
+        "headline": "Cook, Smith-Njigba, Hubbard and more Knockout league pickups for Week 14",
+        "published": "2026-12-08T17:04:22.000+00:00"
+      },
+      {
+        "headline": "Rest-of-season rankings: Brock Purdy, Christian McCaffrey rise while Josh Allen falls",
+        "published": "2026-12-09T03:58:36.000+00:00"
+      },
+      {
+        "headline": "How QB Richardson can parlay his (final?) shot with Colts",
+        "published": "2026-12-08T17:39:34.000+00:00"
+      },
+      {
+        "headline": "Week 12 winners and losers: Taylor, Robinson deliver while Chase, Allen struggle",
+        "published": "2026-11-30T15:26:16.000+00:00"
+      },
+      {
+        "headline": "Fantasy football matchup ranks: Tyler Shough, Ashton Jeanty with prime matchups",
+        "published": "2026-11-25T15:46:44.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-13T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Lincoln Financial Field",
+      "name": "Indianapolis Colts at Philadelphia Eagles",
+      "shortName": "IND @ PHI",
+      "status": "post",
+      "weekText": "Week 14"
+    },
+    "rotowire": "Taylor carried the ball 31 times for 107 yards and caught all four of his targets for 28 yards and a touchdown in Sunday's 27-0 win over the Eagles."
   },
   "4244732": {
     "college": "Ball State",
@@ -199,15 +451,57 @@
       }
     ],
     "nextGame": {
-      "date": "2026-11-01T18:00:00.000+00:00",
-      "displayName": "Next Game",
-      "location": "Raymond James Stadium",
-      "name": "Atlanta Falcons at Tampa Bay Buccaneers",
-      "shortName": "ATL @ TB",
-      "status": "pre",
-      "weekText": "Week 8"
+      "date": "2026-12-27T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Mercedes-Benz Stadium",
+      "name": "Tampa Bay Buccaneers at Atlanta Falcons",
+      "shortName": "TB @ ATL",
+      "status": "post",
+      "weekText": "Week 16"
     },
     "rotowire": "Huntley (Achilles) had a tryout with the Ravens on Tuesday, Aaron Wilson of KPRC 2 Houston reports."
+  },
+  "4259545": {
+    "college": "Georgia",
+    "draft": "2020: Rd 2, Pk 35 (DET)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4259545.png",
+    "name": "D'Andre Swift",
+    "news": [
+      {
+        "headline": "Fantasy football: Which players can you trust from these backfields-by-committee?",
+        "published": "2026-11-12T11:43:17.000+00:00"
+      },
+      {
+        "headline": "'That ain't me': Bears' D'Andre Swift laments early fumble issues",
+        "published": "2026-10-09T04:33:14.000+00:00"
+      },
+      {
+        "headline": "Fantasy football matchup rankings: Upgrade D'Andre Swift, fade James Cook III",
+        "published": "2026-10-07T21:01:32.000+00:00"
+      },
+      {
+        "headline": "Week 4 winners and losers: Tetairoa McMillan, CeeDee Lamb dominate; Jaxon Smith-Njigba struggles",
+        "published": "2026-10-05T05:04:18.000+00:00"
+      },
+      {
+        "headline": "Fantasy football Week 4 inactives: Coker ruled out for Sunday Night Football",
+        "published": "2026-10-04T23:20:36.000+00:00"
+      },
+      {
+        "headline": "Touchdowns galore, awards market moves and a great Sunday for NFL bettors",
+        "published": "2026-09-14T16:28:29.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-11-22T18:00:00.000+00:00",
+      "displayName": "Next Game",
+      "location": "Soldier Field",
+      "name": "New Orleans Saints at Chicago Bears",
+      "shortName": "NO @ CHI",
+      "status": "pre",
+      "weekText": "Week 11"
+    },
+    "rotowire": "Swift rushed 12 times for 31 yards and didn't catch his lone target in Sunday's 27-24 win over the Buccaneers."
   },
   "4262921": {
     "college": "LSU",
@@ -258,40 +552,124 @@
     "name": "Trey McBride",
     "news": [
       {
-        "headline": "Highest-paid NFL players: Most guaranteed money at every position",
-        "published": "2026-08-15T16:06:28.000+00:00"
+        "headline": "Which of these 15 pass catchers should you trust going forward?",
+        "published": "2026-11-19T14:13:16.000+00:00"
       },
       {
-        "headline": "2026 Arizona Cardinals training camp: Latest intel, updates",
-        "published": "2026-08-13T15:09:23.000+00:00"
+        "headline": "Irving, Walker III, Bowers and more Knockout league pickups for Week 11",
+        "published": "2026-11-17T20:33:17.000+00:00"
       },
       {
-        "headline": "Fantasy football sleepers, busts and breakouts for 2026",
-        "published": "2026-08-11T20:39:00.000+00:00"
+        "headline": "Week 10 winners and losers: McCaffrey, Gibbs and Mahomes dominate Sunday",
+        "published": "2026-11-16T05:17:59.000+00:00"
       },
       {
-        "headline": "Cardinals TE Trey McBride walks back dig at Arizona fanbase",
-        "published": "2026-07-26T13:54:36.000+00:00"
+        "headline": "Week 7 winners and losers: Pollard, Burrow lead the way; Walker III, Purdy struggle",
+        "published": "2026-10-26T05:18:09.000+00:00"
       },
       {
-        "headline": "Execs, coaches, scouts rank top NFL tight ends for 2026",
-        "published": "2026-07-16T12:42:38.000+00:00"
+        "headline": "National Tight Ends Day 2026: Davis Allen, Mason Taylor put on a show during holiday",
+        "published": "2026-10-26T12:11:59.000+00:00"
       },
       {
-        "headline": "Why Trey McBride stands alone among fantasy TEs",
-        "published": "2026-07-01T05:04:14.000+00:00"
+        "headline": "NFL Referees Association to challenge officials' suspensions",
+        "published": "2026-10-07T10:35:57.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-14T00:00:00.000+00:00",
-      "displayName": "Previous Game",
-      "location": "Allegiant Stadium",
-      "name": "Arizona Cardinals at Las Vegas Raiders",
-      "shortName": "ARI @ LV",
-      "status": "post",
-      "weekText": "Preseason Week 1"
+      "date": "2026-12-20T21:05:00.000+00:00",
+      "displayName": "Next Game",
+      "location": "State Farm Stadium",
+      "name": "New York Jets at Arizona Cardinals",
+      "shortName": "NYJ @ ARI",
+      "status": "pre",
+      "weekText": "Week 15"
     },
-    "rotowire": "McBride played one snap in Thursday's 27-14 preseason win over the Raiders."
+    "rotowire": "McBride brought in three of four targets for 64 yards and a touchdown in the Cardinals' 39-38 win over the Eagles on Sunday. He also was charged with a lost fumble, but the ball ultimately remained with Arizona due to Philadelphia's fumble on the return."
+  },
+  "4361370": {
+    "college": "Ohio State",
+    "draft": "2022: Rd 1, Pk 11 (NO)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4361370.png",
+    "name": "Chris Olave",
+    "news": [
+      {
+        "headline": "Chris Olave vs. Parker Washington: Yates and Clay debate the WRs",
+        "published": "2026-12-29T16:57:53.000+00:00"
+      },
+      {
+        "headline": "Saints contract incentives: Who could cash in, who could miss out?",
+        "published": "2026-12-29T13:25:11.000+00:00"
+      },
+      {
+        "headline": "Saints win big over the Cardinals at home",
+        "published": "2026-12-27T21:27:07.000+00:00"
+      },
+      {
+        "headline": "Spencer Rattler finds Chris Olave for 6-yard TD to extend Saints' lead",
+        "published": "2026-12-27T21:15:45.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      },
+      {
+        "headline": "Fantasy winners and losers: JSN, Hubbard come up big; Walker III, Smith flop",
+        "published": "2026-12-14T17:31:25.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-27T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Caesars Superdome",
+      "name": "Arizona Cardinals at New Orleans Saints",
+      "shortName": "ARI @ NO",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Olave caught three of five targets for 79 yards and a touchdown in Sunday's 41-16 win over the Cardinals."
+  },
+  "4361579": {
+    "college": "North Carolina",
+    "draft": "2021: Rd 2, Pk 35 (DEN)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4361579.png",
+    "name": "Javonte Williams",
+    "news": [
+      {
+        "headline": "Who will find the end zone? Top predicted TD scorers for Week 16",
+        "published": "2026-12-24T18:31:21.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      },
+      {
+        "headline": "Fantasy winners and losers: Panthers deliver in big way; Taylor, Warren go quiet",
+        "published": "2026-12-21T01:46:23.000+00:00"
+      },
+      {
+        "headline": "Fantasy football: Players to trade for, trade away in dynasty leagues",
+        "published": "2026-12-17T23:00:57.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups: Go all-in on Jefferson, Walker, caution with Gibbs",
+        "published": "2026-12-16T13:57:36.000+00:00"
+      },
+      {
+        "headline": "Cook, Smith-Njigba, Hubbard and more Knockout league pickups for Week 14",
+        "published": "2026-12-08T17:04:22.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-28T01:20:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "AT&T Stadium",
+      "name": "Jacksonville Jaguars at Dallas Cowboys",
+      "shortName": "JAX @ DAL",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Williams rushed 11 times for 42 yards while catching one of two targets for seven yards in Sunday's 30-24 loss to the Jaguars."
   },
   "4361741": {
     "college": "Iowa State",
@@ -335,6 +713,48 @@
     },
     "rotowire": "Purdy completed 27 of 40 passes for 288 yards with one touchdown and two interceptions and added two carries for five yards in the 49ers' 29-20 loss to the Falcons on Sunday."
   },
+  "4362628": {
+    "college": "LSU",
+    "draft": "2021: Rd 1, Pk 5 (CIN)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4362628.png",
+    "name": "Ja'Marr Chase",
+    "news": [
+      {
+        "headline": "Field Yates lays out concerning stats for Ja'Marr Chase and Tee Higgins",
+        "published": "2026-12-29T16:51:43.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      },
+      {
+        "headline": "Stephen A.: Biggest threat to Bills in AFC is the Bengals",
+        "published": "2026-12-17T18:21:51.000+00:00"
+      },
+      {
+        "headline": "Kansas City Chiefs lament penalty disparity in loss to Cincinnati Bengals",
+        "published": "2026-12-15T00:40:12.000+00:00"
+      },
+      {
+        "headline": "Allen, Chase, Likely and more Knockout league pickups for Week 13",
+        "published": "2026-12-01T17:40:49.000+00:00"
+      },
+      {
+        "headline": "Week 12 winners and losers: Taylor, Robinson deliver while Chase, Allen struggle",
+        "published": "2026-11-30T15:26:16.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-26T21:30:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Lucas Oil Stadium",
+      "name": "Cincinnati Bengals at Indianapolis Colts",
+      "shortName": "CIN @ IND",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "Chase caught all five of his targets for 30 yards and a touchdown in Saturday's 41-23 win over the Colts."
+  },
   "4374302": {
     "college": "USC",
     "draft": "2021: Rd 4, Pk 112 (DET)",
@@ -342,40 +762,40 @@
     "name": "Amon-Ra St. Brown",
     "news": [
       {
-        "headline": "2026 Detroit Lions training camp: Latest intel, updates",
-        "published": "2026-08-13T20:28:09.000+00:00"
+        "headline": "Amon-Ra St. Brown talks about playing through a broken rib in Lions' win",
+        "published": "2026-12-29T14:10:24.000+00:00"
       },
       {
-        "headline": "Execs, coaches, scouts rank top NFL wide receivers for 2026",
-        "published": "2026-07-16T10:38:03.000+00:00"
+        "headline": "Lions' Amon-Ra St. Brown has 104 receiving yards despite playing with broken rib",
+        "published": "2026-12-29T14:10:27.000+00:00"
       },
       {
-        "headline": "Amon-Ra St. Brown, longtime girlfriend Brooklyn Adams announce engagement",
-        "published": "2026-07-08T03:03:26.000+00:00"
+        "headline": "Lions WR Amon-Ra St. Brown active for MNF despite broken rib",
+        "published": "2026-12-28T23:59:35.000+00:00"
       },
       {
-        "headline": "New Lions OC Drew Petzing leaving strong first impression",
-        "published": "2026-06-03T10:00:01.000+00:00"
+        "headline": "This young fan is stoked to get an Amon-Ra St. Brown jersey for Christmas",
+        "published": "2026-12-26T16:04:49.000+00:00"
       },
       {
-        "headline": "Amon-Ra St. Brown, with full offseason, bullish on Lions' 2026",
-        "published": "2026-05-09T10:00:02.000+00:00"
+        "headline": "Lions' Amon-Ra St. Brown hopes to play through broken rib against Giants",
+        "published": "2026-12-25T01:35:30.000+00:00"
       },
       {
-        "headline": "Amon-Ra St. Brown: Lions game in Germany dream come true",
-        "published": "2026-04-01T00:56:05.000+00:00"
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-13T23:00:00.000+00:00",
+      "date": "2026-12-29T01:15:00.000+00:00",
       "displayName": "Previous Game",
-      "location": "Paycor Stadium",
-      "name": "Detroit Lions at Cincinnati Bengals",
-      "shortName": "DET @ CIN",
+      "location": "Ford Field",
+      "name": "New York Giants at Detroit Lions",
+      "shortName": "NYG @ DET",
       "status": "post",
-      "weekText": "Preseason Week 1"
+      "weekText": "Week 16"
     },
-    "rotowire": "St. Brown is the top option in a wide receiver room that Lions' head coach Dan Campbell described as the \"best it's ever been\" in camp since Campbell's arrival in 2021, Dharya Sharma of Athlon Sports reports."
+    "rotowire": "St. Brown brought in five of nine targets for 104 yards in the Lions' 17-10 win over the Giants on Monday night."
   },
   "4379399": {
     "college": "Georgia",
@@ -384,40 +804,82 @@
     "name": "James Cook III",
     "news": [
       {
-        "headline": "Fantasy Football 'Do Draft' list: Derrick Henry, Patrick Mahomes among undervalued players to pick",
-        "published": "2026-08-15T15:37:59.000+00:00"
+        "headline": "Josh Allen, Bills erase 17-point deficit to stun Packers",
+        "published": "2026-12-14T04:57:23.000+00:00"
       },
       {
-        "headline": "Fantasy football superlatives: The best in the fantasy game in 30 categories",
-        "published": "2026-07-29T10:46:28.000+00:00"
+        "headline": "James Cook III scampers in for 34-yard score to pull Bills closer",
+        "published": "2026-12-14T04:51:55.000+00:00"
       },
       {
-        "headline": "Fantasy football: Dobbins, Montgomery among players to upgrade, downgrade due to O-line",
-        "published": "2026-07-10T13:31:29.000+00:00"
+        "headline": "Cook, Smith-Njigba, Hubbard and more Knockout league pickups for Week 14",
+        "published": "2026-12-08T17:04:22.000+00:00"
       },
       {
-        "headline": "Execs, coaches, scouts rank top NFL running backs for 2026",
-        "published": "2026-07-16T12:46:46.000+00:00"
+        "headline": "James Cook's TD gives Bills first lead of the game",
+        "published": "2026-12-07T01:26:46.000+00:00"
       },
       {
-        "headline": "Jeremy Fowler's takeaways from the top 10 NFL RBs",
-        "published": "2026-07-09T14:22:12.000+00:00"
+        "headline": "Best bets and top prop plays for Bears-Lions, Eagles-Cowboys and Chiefs-Bills",
+        "published": "2026-11-26T01:02:11.000+00:00"
       },
       {
-        "headline": "Fantasy football: Twelve players who will score fewer TDs in 2026",
-        "published": "2026-07-10T19:39:14.000+00:00"
+        "headline": "As the 'Peanut Punch' takes over NFL, how do teams counter it?",
+        "published": "2026-11-09T16:55:50.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-15T17:00:00.000+00:00",
+      "date": "2026-12-14T01:20:00.000+00:00",
       "displayName": "Previous Game",
-      "location": "Highmark Stadium",
-      "name": "Carolina Panthers at Buffalo Bills",
-      "shortName": "CAR @ BUF",
+      "location": "Lambeau Field",
+      "name": "Buffalo Bills at Green Bay Packers",
+      "shortName": "BUF @ GB",
       "status": "post",
-      "weekText": "Preseason Week 1"
+      "weekText": "Week 14"
     },
-    "rotowire": "Cook carried the ball five times for 21 yards in Saturday's 29-14 preseason win over the Panthers."
+    "rotowire": "Cook rushed 14 times for 96 yards and a touchdown while catching all three of his targets for 21 yards and a touchdown in Sunday's 40-37 win over the Packers."
+  },
+  "4426502": {
+    "college": "USC",
+    "draft": "2022: Rd 1, Pk 8 (ATL)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4426502.png",
+    "name": "Drake London",
+    "news": [
+      {
+        "headline": "Fantasy buzz: Week 11's leading fantasy scorers through \"Sunday Night Football\"",
+        "published": "2026-11-23T04:53:26.000+00:00"
+      },
+      {
+        "headline": "Falcons WR Drake London cleared after being checked for concussion",
+        "published": "2026-11-16T19:03:09.000+00:00"
+      },
+      {
+        "headline": "What to know to set your lineup: Cousins' Vikings return elevates Jefferson",
+        "published": "2026-11-13T11:45:02.000+00:00"
+      },
+      {
+        "headline": "Fantasy football matchup ranks: Upgrade Ollie Gordon II, downgrade Jordan Love",
+        "published": "2026-11-13T15:00:07.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups: Bijan Robinson, Parker Washington lead players to add",
+        "published": "2026-11-03T18:13:34.000+00:00"
+      },
+      {
+        "headline": "Week 8 winners and losers: Burrow, Higgins, Chase steal the show; Falcons falter",
+        "published": "2026-11-02T14:55:58.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-11-29T18:00:00.000+00:00",
+      "displayName": "Next Game",
+      "location": "U.S. Bank Stadium",
+      "name": "Atlanta Falcons at Minnesota Vikings",
+      "shortName": "ATL @ MIN",
+      "status": "pre",
+      "weekText": "Week 12"
+    },
+    "rotowire": "Head coach Kevin Stefanski said Monday that London was cleared of a concussion near the end of Sunday's 35-13 loss to the Chiefs, Will McFadden of the Falcons' official site reports."
   },
   "4429160": {
     "college": "Texas A&M",
@@ -510,40 +972,40 @@
     "name": "Jahmyr Gibbs",
     "news": [
       {
-        "headline": "Highest-paid NFL players: Most guaranteed money at every position",
-        "published": "2026-08-15T16:06:28.000+00:00"
+        "headline": "Fantasy football Week 14 inactives: Who's in and who's out?",
+        "published": "2026-12-14T02:05:05.000+00:00"
       },
       {
-        "headline": "2026 Detroit Lions training camp: Latest intel, updates",
-        "published": "2026-08-13T20:28:09.000+00:00"
+        "headline": "Lions star RB Jahmyr Gibbs inactive against Titans due to ankle injury",
+        "published": "2026-12-13T16:44:17.000+00:00"
       },
       {
-        "headline": "Why Mike Clay is taking Jahmyr Gibbs over Bijan Robinson",
-        "published": "2026-08-10T15:37:48.000+00:00"
+        "headline": "Lions RB Jahmyr Gibbs (ankle) returns to practice, feels 'really good'",
+        "published": "2026-12-11T22:02:48.000+00:00"
       },
       {
-        "headline": "Tracking 2026 NFL hold-ins: Vea sitting after trade request",
-        "published": "2026-08-14T11:05:40.000+00:00"
+        "headline": "2026 NFL awards tracker: Odds for MVP, Rookie of the Year and more",
+        "published": "2026-12-08T19:33:36.000+00:00"
       },
       {
-        "headline": "Lions' Gibbs relieved with deal done, moves focus to field",
-        "published": "2026-08-07T19:21:44.000+00:00"
+        "headline": "Lions OT Sewell (knee) has 'chance' to return in 6 weeks; RB Gibbs (ankle) 'sore'",
+        "published": "2026-12-07T20:06:05.000+00:00"
       },
       {
-        "headline": "Ranking 10 most interesting recent NFL contract extensions",
-        "published": "2026-08-07T10:42:54.000+00:00"
+        "headline": "Fantasy winners and losers: Jefferson, Tate, Odunze shine; Gibbs injury scare",
+        "published": "2026-12-07T15:58:51.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-13T23:00:00.000+00:00",
+      "date": "2026-12-13T18:00:00.000+00:00",
       "displayName": "Previous Game",
-      "location": "Paycor Stadium",
-      "name": "Detroit Lions at Cincinnati Bengals",
-      "shortName": "DET @ CIN",
+      "location": "Ford Field",
+      "name": "Tennessee Titans at Detroit Lions",
+      "shortName": "TEN @ DET",
       "status": "post",
-      "weekText": "Preseason Week 1"
+      "weekText": "Week 14"
     },
-    "rotowire": "Gibbs was held out of Thursday's preseason opener against the Bengals."
+    "rotowire": "Nolan Bianchi of the Detroit News notes that Gibbs (ankle) didn't play Sunday against the Titans because his ankle \"did not feel as good\" after he practiced on Friday."
   },
   "4430737": {
     "college": "Notre Dame",
@@ -552,40 +1014,40 @@
     "name": "Kyren Williams",
     "news": [
       {
-        "headline": "2026 Los Angeles Rams training camp: Latest intel, updates",
-        "published": "2026-08-14T13:33:08.000+00:00"
+        "headline": "What to know to set your lineup: Cousins' Vikings return elevates Jefferson",
+        "published": "2026-11-13T11:45:02.000+00:00"
       },
       {
-        "headline": "Fantasy Football 'Do Not Draft' list: Giants' young trio among players being overvalued",
-        "published": "2026-08-06T15:19:36.000+00:00"
+        "headline": "Fantasy football: Which players can you trust from these backfields-by-committee?",
+        "published": "2026-11-12T11:43:17.000+00:00"
       },
       {
-        "headline": "Fantasy football superlatives: The best in the fantasy game in 30 categories",
-        "published": "2026-07-29T10:46:28.000+00:00"
+        "headline": "Week 9 winners and losers: Lamb, Walker come up big, Gibbs, Taylor disappoint",
+        "published": "2026-11-09T15:53:13.000+00:00"
       },
       {
-        "headline": "Fantasy football: Dobbins, Montgomery among players to upgrade, downgrade due to O-line",
-        "published": "2026-07-10T13:31:29.000+00:00"
+        "headline": "Don't be surprised if ... Nix gets hot, both Rams RBs star, Higgins outdoes Chase",
+        "published": "2026-11-06T12:16:46.000+00:00"
       },
       {
-        "headline": "Trust the process: 25 trends to know before your fantasy football draft",
-        "published": "2026-03-26T11:11:10.000+00:00"
+        "headline": "With Davante Adams out, Rams leaning on the run game",
+        "published": "2026-10-28T16:00:01.000+00:00"
       },
       {
-        "headline": "Did Rams know Stafford was coming back before MVP speech?",
-        "published": "2026-03-19T05:46:22.000+00:00"
+        "headline": "Kyren Williams says Rams' inconsistencies on offense 'probably' due to role",
+        "published": "2026-10-19T02:35:06.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-15T20:00:00.000+00:00",
-      "displayName": "Previous Game",
-      "location": "GEHA Field at Arrowhead Stadium",
-      "name": "Los Angeles Rams at Kansas City Chiefs",
-      "shortName": "LAR @ KC",
-      "status": "post",
-      "weekText": "Preseason Week 1"
+      "date": "2026-11-26T01:00:00.000+00:00",
+      "displayName": "Next Game",
+      "location": "SoFi Stadium",
+      "name": "Green Bay Packers at Los Angeles Rams",
+      "shortName": "GB @ LAR",
+      "status": "pre",
+      "weekText": "Week 12"
     },
-    "rotowire": "Williams has been consistently finding holes through the defense at training camp, Brock Vierra of Rams Wire reports."
+    "rotowire": "Williams (toe) was a limited practice participant Sunday, Adam Caplan of SiriusXM NFL Radio reports."
   },
   "4430807": {
     "college": "Texas",
@@ -594,40 +1056,40 @@
     "name": "Bijan Robinson",
     "news": [
       {
-        "headline": "How the Falcons' two biggest stars bond off the field",
-        "published": "2026-10-28T10:00:05.000+00:00"
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
       },
       {
-        "headline": "NFL Week 7 betting guide: the value bets to make on lines, props and anytime TDs",
-        "published": "2026-10-25T03:11:57.000+00:00"
+        "headline": "Falcons RB Bijan Robinson has no structural damage in knee",
+        "published": "2026-12-21T19:17:22.000+00:00"
       },
       {
-        "headline": "Will Niners have edge with ex-Falcons coach facing Penix?",
-        "published": "2026-10-24T10:00:21.000+00:00"
+        "headline": "Falcons stun Commanders despite London, Robinson being sidelined with injuries",
+        "published": "2026-12-20T23:00:14.000+00:00"
       },
       {
-        "headline": "Week 6 winners and losers: Lawrence, Walker III impress; Robinson, Henry disappoint",
-        "published": "2026-10-19T00:38:41.000+00:00"
+        "headline": "Knockout league pickups: Go all-in on Jefferson, Walker, caution with Gibbs",
+        "published": "2026-12-16T13:57:36.000+00:00"
       },
       {
-        "headline": "NFL Week 6 betting guide: Analysis, best bets and TD predictions",
-        "published": "2026-10-18T06:43:04.000+00:00"
+        "headline": "Facts vs. Feelings: Six players who can help you win this week and two that won't",
+        "published": "2026-12-10T22:12:22.000+00:00"
       },
       {
-        "headline": "How to bet Ravens-Falcons on SNF: Analysis, tips and top prop plays",
-        "published": "2026-10-11T10:31:04.000+00:00"
+        "headline": "Week 13 betting preview: Analysis, best bets, TD predictions for Sunday",
+        "published": "2026-12-06T14:29:20.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-11-01T18:00:00.000+00:00",
-      "displayName": "Next Game",
-      "location": "Raymond James Stadium",
-      "name": "Atlanta Falcons at Tampa Bay Buccaneers",
-      "shortName": "ATL @ TB",
-      "status": "pre",
-      "weekText": "Week 8"
+      "date": "2026-12-20T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Northwest Stadium",
+      "name": "Atlanta Falcons at Washington Commanders",
+      "shortName": "ATL @ WSH",
+      "status": "post",
+      "weekText": "Week 15"
     },
-    "rotowire": "Robinson rushed 20 times for 63 yards and brought in all five targets for 59 yards in the Falcons' 29-20 win over the 49ers on Sunday."
+    "rotowire": "Head coach Kevin Stefanski said Monday that \"there is nothing structurally wrong, nothing torn\" after Robinson left Sunday's win against the Commanders due to a knee injury, and the running back is considered \"day-to-day,\" Tori McElhaney of the Falcons' official site reports."
   },
   "4430878": {
     "college": "Ohio State",
@@ -636,40 +1098,40 @@
     "name": "Jaxon Smith-Njigba",
     "news": [
       {
-        "headline": "Highest-paid NFL players: Most guaranteed money at every position",
-        "published": "2026-08-15T16:06:28.000+00:00"
+        "headline": "Fantasy football buzz: Gibbs continues MVP-level season and other MNF takeaways",
+        "published": "2026-12-29T12:33:56.000+00:00"
       },
       {
-        "headline": "Matt Bowen's favorite fantasy football draft targets of 2026",
-        "published": "2026-08-13T10:46:10.000+00:00"
+        "headline": "Jaxon Smith-Njigba's Week 16 fantasy recap",
+        "published": "2026-12-28T15:28:06.000+00:00"
       },
       {
-        "headline": "What to expect from Seahawks on 'Hard Knocks' debut",
-        "published": "2026-08-02T10:00:12.000+00:00"
+        "headline": "Fantasy winners and losers: Perine, Pickens, JSN lead the way; CMC, Purdy flop",
+        "published": "2026-12-28T15:26:17.000+00:00"
       },
       {
-        "headline": "Fantasy football superlatives: The best in the fantasy game in 30 categories",
-        "published": "2026-07-29T10:46:28.000+00:00"
+        "headline": "Smith-Njigba keeps pace for single-season receiving record with 121 yards",
+        "published": "2026-12-26T13:01:59.000+00:00"
       },
       {
-        "headline": "Myles Garrett, Josh Allen and more earn spots in 'Madden 27' 99 Club",
-        "published": "2026-07-28T16:12:50.000+00:00"
+        "headline": "JSN's performance helps lift Seahawks to win, hurting Rams' playoff hopes",
+        "published": "2026-12-26T20:44:31.000+00:00"
       },
       {
-        "headline": "Execs, coaches, scouts rank top NFL wide receivers for 2026",
-        "published": "2026-07-16T10:38:03.000+00:00"
+        "headline": "Jaxon Smith-Njigba's pace to break NFL receiving record: First WR to 2,000 yards?",
+        "published": "2026-12-26T04:39:03.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-08-16T00:00:00.000+00:00",
+      "date": "2026-12-26T01:15:00.000+00:00",
       "displayName": "Previous Game",
       "location": "Lumen Field",
-      "name": "Dallas Cowboys at Seattle Seahawks",
-      "shortName": "DAL @ SEA",
+      "name": "Los Angeles Rams at Seattle Seahawks",
+      "shortName": "LAR @ SEA",
       "status": "post",
-      "weekText": "Preseason Week 1"
+      "weekText": "Week 16"
     },
-    "rotowire": "Smith-Njigba is always willing to be coached up in an attempt to be a better player, Anthony Moeglin of Roundtable Sports reports."
+    "rotowire": "Smith-Njigba brought in nine of 11 targets for 121 yards and rushed once for one yard in the Seahawks' 20-13 win over the Rams on Friday."
   },
   "4567048": {
     "college": "Michigan State",
@@ -713,6 +1175,90 @@
     },
     "rotowire": "Walker played one snap on offense during the Chiefs' 20-12 preseason loss to the Chiefs on Saturday."
   },
+  "4569173": {
+    "college": "Oklahoma",
+    "draft": "2021: Rd 4, Pk 120 (NE)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
+    "name": "Rhamondre Stevenson",
+    "news": [
+      {
+        "headline": "Week 10 winners and losers: McCaffrey, Gibbs and Mahomes dominate Sunday",
+        "published": "2026-11-16T05:17:59.000+00:00"
+      },
+      {
+        "headline": "Source: Pats' Rhamondre Stevenson expected to miss time with knee tendon issue",
+        "published": "2026-11-10T03:55:43.000+00:00"
+      },
+      {
+        "headline": "NFL Week 8 betting guide: The value bets to make on lines, props and anytime TDs",
+        "published": "2026-11-01T03:40:37.000+00:00"
+      },
+      {
+        "headline": "Things you don't know about Patriots running back Rhamondre Stevenson",
+        "published": "2026-10-22T12:34:10.000+00:00"
+      },
+      {
+        "headline": "Week 6 winners and losers: Lawrence, Walker III impress; Robinson, Henry disappoint",
+        "published": "2026-10-19T00:38:41.000+00:00"
+      },
+      {
+        "headline": "What will Patriots do if RB TreVeyon Henderson is out Week 1?",
+        "published": "2026-09-06T11:46:03.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-11-15T14:30:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "FC Bayern Munich Stadium",
+      "name": "New England Patriots at Detroit Lions",
+      "shortName": "NE VS DET",
+      "status": "post",
+      "weekText": "Week 10"
+    },
+    "rotowire": "Stevenson carried the ball six times for four yards and caught his only target for one yard in Sunday's 35-10 loss to the Lions in Munich."
+  },
+  "4569987": {
+    "college": "Oklahoma State",
+    "draft": "",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4569987.png",
+    "name": "Jaylen Warren",
+    "news": [
+      {
+        "headline": "NFL Week 8 betting guide: The value bets to make on lines, props and anytime TDs",
+        "published": "2026-11-01T03:40:37.000+00:00"
+      },
+      {
+        "headline": "Steelers' Warren having strong run while Dowdle is out",
+        "published": "2026-10-12T10:00:02.000+00:00"
+      },
+      {
+        "headline": "Week 5 winners and losers: Maye, Warren, Gibbs dominate; Taylor, Brown struggle",
+        "published": "2026-10-12T15:42:27.000+00:00"
+      },
+      {
+        "headline": "Week 3 winners and losers: Gibbs and JSN stay hot; St. Brown and Taylor go quiet",
+        "published": "2026-09-28T14:55:27.000+00:00"
+      },
+      {
+        "headline": "Steelers' Warren dominates Bengals with career-best 176 yards",
+        "published": "2026-09-28T17:38:09.000+00:00"
+      },
+      {
+        "headline": "Fantasy football: Answering one key preseason question for 25 NFL teams",
+        "published": "2026-08-26T11:08:55.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-11-16T01:20:00.000+00:00",
+      "displayName": "Next Game",
+      "location": "Paycor Stadium",
+      "name": "Pittsburgh Steelers at Cincinnati Bengals",
+      "shortName": "PIT @ CIN",
+      "status": "pre",
+      "weekText": "Week 10"
+    },
+    "rotowire": "Warren rushed 17 times for 143 yards and a touchdown and brought in one of two targets for no gain in the Steelers' 27-6 win over the Browns on Sunday. He also fumbled once but recovered."
+  },
   "4596448": {
     "college": "Oregon",
     "draft": "2024: Rd 4, Pk 125 (TB)",
@@ -720,40 +1266,82 @@
     "name": "Bucky Irving",
     "news": [
       {
-        "headline": "Fantasy football buzz: Week 8 streaming picks, Payton on Broncos running backs",
-        "published": "2026-10-29T23:43:56.000+00:00"
+        "headline": "Fantasy winners and losers: JSN, Hubbard come up big; Walker III, Smith flop",
+        "published": "2026-12-14T17:31:25.000+00:00"
       },
       {
-        "headline": "Dopp: It's time we put some respect on Bucky Irving's name",
-        "published": "2026-10-28T16:12:48.000+00:00"
+        "headline": "Panthers, Chuba Hubbard run over Bucs in NFC South showdown",
+        "published": "2026-12-01T06:24:12.000+00:00"
       },
       {
-        "headline": "Fantasy football matchup rankings: Upgrade Irving, downgrade Williams",
-        "published": "2026-10-29T14:38:45.000+00:00"
+        "headline": "Panthers-Buccaneers betting: Give edge to Tampa Bay defense in NFC South tilt?",
+        "published": "2026-12-01T01:06:53.000+00:00"
       },
       {
-        "headline": "Rest-of-season rankings: Brock Purdy dips; Omar Cooper Jr., KC Concepcion rise",
-        "published": "2026-10-27T15:36:23.000+00:00"
+        "headline": "Fantasy football trade deadline: 7 players to trade for, 5 to trade away",
+        "published": "2026-11-25T15:47:42.000+00:00"
       },
       {
-        "headline": "Week 7 winners and losers: Pollard, Burrow lead the way; Walker III, Purdy struggle",
-        "published": "2026-10-26T05:18:09.000+00:00"
+        "headline": "Irving, Walker III, Bowers and more Knockout league pickups for Week 11",
+        "published": "2026-11-17T20:33:17.000+00:00"
       },
       {
-        "headline": "Why Adam Rank is starting Bucky Irving every week",
-        "published": "2026-10-25T20:43:25.000+00:00"
+        "headline": "Fantasy football: Which players can you trust from these backfields-by-committee?",
+        "published": "2026-11-12T11:43:17.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-11-01T18:00:00.000+00:00",
-      "displayName": "Next Game",
-      "location": "Raymond James Stadium",
-      "name": "Atlanta Falcons at Tampa Bay Buccaneers",
-      "shortName": "ATL @ TB",
-      "status": "pre",
-      "weekText": "Week 8"
+      "date": "2026-12-13T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "M&T Bank Stadium",
+      "name": "Tampa Bay Buccaneers at Baltimore Ravens",
+      "shortName": "TB @ BAL",
+      "status": "post",
+      "weekText": "Week 14"
     },
-    "rotowire": "Irving rushed 24 times for 106 yards and two touchdowns while bringing in one of two targets for four yards in the Buccaneers' 43-13 win over the Panthers on Sunday. He also committed a fumble that stayed with Tampa Bay."
+    "rotowire": "Irving rushed 17 times for 48 yards and brought in all four targets for 10 yards in the Buccaneers' 33-32 win over the Ravens on Sunday."
+  },
+  "4685472": {
+    "college": "Arizona",
+    "draft": "2025: Rd 1, Pk 8 (CAR)",
+    "headshotFallback": "https://a.espncdn.com/i/headshots/nfl/players/full/4685472.png",
+    "name": "Tetairoa McMillan",
+    "news": [
+      {
+        "headline": "Panthers players face tough fantasy matchup with Seahawks in Week 17",
+        "published": "2026-12-28T07:29:27.000+00:00"
+      },
+      {
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
+      },
+      {
+        "headline": "Panthers' potent offense leaves defenses picking their poison",
+        "published": "2026-12-22T15:39:39.000+00:00"
+      },
+      {
+        "headline": "Panthers' Tetairoa McMillan: No way Dave Canales resting me down stretch",
+        "published": "2026-12-21T22:19:40.000+00:00"
+      },
+      {
+        "headline": "Fantasy winners and losers: Panthers deliver in big way; Taylor, Warren go quiet",
+        "published": "2026-12-21T01:46:23.000+00:00"
+      },
+      {
+        "headline": "Week 10 winners and losers: McCaffrey, Gibbs and Mahomes dominate Sunday",
+        "published": "2026-11-16T05:17:59.000+00:00"
+      }
+    ],
+    "nextGame": {
+      "date": "2026-12-27T18:00:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Acrisure Stadium",
+      "name": "Carolina Panthers at Pittsburgh Steelers",
+      "shortName": "CAR @ PIT",
+      "status": "post",
+      "weekText": "Week 16"
+    },
+    "rotowire": "McMillan caught 10 of 15 targets for 117 yards in Sunday's 16-6 win over the Steelers."
   },
   "4696981": {
     "college": "Arizona State",
@@ -762,8 +1350,8 @@
     "name": "Cam Skattebo",
     "news": [
       {
-        "headline": "Fantasy football buzz: Week 8 streaming picks, Payton on Broncos running backs",
-        "published": "2026-10-29T23:43:56.000+00:00"
+        "headline": "Fantasy football buzz: Week 8's leading scorers through Sunday's 4 p.m. ET games",
+        "published": "2026-11-02T00:42:53.000+00:00"
       },
       {
         "headline": "What has gone wrong for 2025 running backs? Ashton Jeanty, Omarion Hampton, more",
@@ -804,39 +1392,39 @@
     "name": "Ashton Jeanty",
     "news": [
       {
-        "headline": "Fantasy football buzz: Week 8 streaming picks, Payton on Broncos running backs",
-        "published": "2026-10-29T23:43:56.000+00:00"
+        "headline": "Fantasy football buzz: Gibbs continues MVP-level season and other MNF takeaways",
+        "published": "2026-12-29T12:33:56.000+00:00"
       },
       {
-        "headline": "What has gone wrong for 2025 running backs? Ashton Jeanty, Omarion Hampton, more",
-        "published": "2026-10-29T10:37:57.000+00:00"
+        "headline": "Why Eric Moody calls Ashton Jeanty a 'must start' ahead of fantasy championship week",
+        "published": "2026-12-28T07:28:58.000+00:00"
       },
       {
-        "headline": "Judging overreactions to NFL Week 7: McCarthy-led Giants are NFC East favorites?",
-        "published": "2026-10-26T11:01:42.000+00:00"
+        "headline": "Tennessee Titans vs. Las Vegas Raiders: Game Highlights",
+        "published": "2026-12-28T00:11:17.000+00:00"
       },
       {
-        "headline": "What to know for Week 7: Start Stroud, one WR to trade for and one to trade away",
-        "published": "2026-10-23T12:28:44.000+00:00"
+        "headline": "Mendoza all smiles after Jeanty scores opening TD for Raiders",
+        "published": "2026-12-28T00:09:57.000+00:00"
       },
       {
-        "headline": "Five takeaways from five weeks of the Raiders' season",
-        "published": "2026-10-16T10:00:00.000+00:00"
+        "headline": "Fantasy football matchup ranks: Tucker in favorable spot; Corum faces tough test",
+        "published": "2026-12-23T16:15:25.000+00:00"
       },
       {
-        "headline": "Raiders' Ashton Jeanty feels 'great' ahead of game vs. Bills",
-        "published": "2026-10-15T21:09:13.000+00:00"
+        "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
+        "published": "2026-12-22T19:15:45.000+00:00"
       }
     ],
     "nextGame": {
-      "date": "2026-11-01T18:00:00.000+00:00",
-      "displayName": "Next Game",
-      "location": "MetLife Stadium",
-      "name": "Las Vegas Raiders at New York Jets",
-      "shortName": "LV @ NYJ",
-      "status": "pre",
-      "weekText": "Week 8"
+      "date": "2026-12-27T21:05:00.000+00:00",
+      "displayName": "Previous Game",
+      "location": "Allegiant Stadium",
+      "name": "Tennessee Titans at Las Vegas Raiders",
+      "shortName": "TEN @ LV",
+      "status": "post",
+      "weekText": "Week 16"
     },
-    "rotowire": "Jeanty rushed eight times for 15 yards and brought in all eight targets for 61 yards and a touchdown in the Raiders' 35-21 loss to the Rams on Sunday."
+    "rotowire": "Jeanty rushed 19 times for 101 yards and a touchdown and brought in six of seven targets for 56 yards in the Raiders' 16-10 win over the Titans on Sunday. He also lost a fumble."
   }
 }

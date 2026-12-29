@@ -23,6 +23,18 @@
       2024
     ]
   },
+  "4685261": {
+    "college": "Washington / Michigan State / Alabama",
+    "line": "155-2203-13",
+    "name": "Germie Bernard",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4685261/stats",
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
   "4685382": {
     "college": "North Carolina",
     "line": "622-3565-36",
@@ -151,11 +163,68 @@
       2024
     ]
   },
+  "4723820": {
+    "college": "Indiana",
+    "line": "115-1798-22",
+    "name": "Omar Cooper Jr.",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4723820/stats",
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4832800": {
+    "college": "Washington",
+    "line": "132-1781-20",
+    "name": "Denzel Boston",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4832800/stats",
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
   "4832955": {
     "college": "Nebraska",
     "line": "458-2460-15",
     "name": "Emmett Johnson",
     "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4832955/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4837248": {
+    "college": "Indiana / California",
+    "line": "691-1008-8247-71",
+    "name": "Fernando Mendoza",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4837248/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4870653": {
+    "college": "Texas A&M / NC State",
+    "line": "185-2218-25",
+    "name": "KC Concepcion",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4870653/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4870795": {
+    "college": "USC",
+    "line": "137-2008-14",
+    "name": "Makai Lemon",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4870795/stats",
     "years": [
       2023,
       2024,
@@ -169,6 +238,28 @@
     "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4870808/stats",
     "years": [
       2023,
+      2024,
+      2025
+    ]
+  },
+  "4871023": {
+    "college": "Ohio State",
+    "line": "121-1872-14",
+    "name": "Carnell Tate",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4871023/stats",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "4880281": {
+    "college": "Colorado / Arizona State",
+    "line": "158-2282-22",
+    "name": "Jordyn Tyson",
+    "source": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4880281/stats",
+    "years": [
+      2022,
       2024,
       2025
     ]

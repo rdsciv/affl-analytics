@@ -149,13 +149,13 @@
       "hasRosters": true,
       "hasTx": true,
       "auctionDraft": true,
-      "players": 302,
-      "games": 89,
-      "trades": 34,
-      "tx": 527,
+      "players": 307,
+      "games": 95,
+      "trades": 35,
+      "tx": 550,
       "picks": 192,
       "unnamedPicks": [],
-      "kb": 1650.7
+      "kb": 1738.5
     }
   ]
 }

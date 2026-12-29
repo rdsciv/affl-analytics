@@ -52,7 +52,10 @@ for name in ('history.json','history-franchises.json'):
     franchises = load(name)['franchises']
     assert any(f['owner']=='m22' and 2026 in f['years'] for f in franchises)
 career = load('affl_career_starts.json')['players']
-assert sum(p.get('bySeason',{}).get('2026',{}).get('starts',0) for p in career.values()) == sum(len(games) * 2 * 9 for games in bundle['weeks'].values())
+expected_starts = sum(1 for games in bundle['weeks'].values() for game in games
+                      for side in ('home', 'away') for _, slot, _ in game[side]['roster']
+                      if slot not in ('BN', 'IR'))
+assert sum(p.get('bySeason',{}).get('2026',{}).get('starts',0) for p in career.values()) == expected_starts
 with sqlite3.connect(f'file:{ROOT / "affl.db"}?mode=ro',uri=True) as con:
     assert con.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
     missing = con.execute("SELECT COUNT(*) FROM fact_roster_week r JOIN dim_player p USING(player_id) LEFT JOIN fact_nfl_week n ON n.season=r.season AND n.week=r.week AND n.gsis_id=p.gsis_id WHERE r.season=2026 AND r.started=1 AND p.position IN ('QB','RB','WR','TE') AND r.points<>0 AND n.gsis_id IS NULL").fetchone()[0]
