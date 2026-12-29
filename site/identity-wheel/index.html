@@ -282,6 +282,12 @@ body { --pad: 2rem; margin: 0; padding: var(--pad); -webkit-text-size-adjust: 10
 @container (min-width: 620px) { .af-pct { grid-template-columns: 17rem 5.5rem minmax(0, 1fr) 3rem; } }
 .af-pct-head { margin: 1.4rem 0 0.7rem; font-size: 1.05rem; font-weight: 800; } .af-pct-head:first-child { margin-top: 0; }
 .af-facts { margin: 0.2rem 0 0; }
+.af-score { display: inline-block; min-width: 2.6rem; padding: 0.15rem 0.45rem; border-radius: 6px; text-align: center; font-weight: 600; background: color-mix(in srgb, var(--af-c4) var(--af-heat, 0%), transparent); }
+.af-score.is-none { background: none; color: var(--color-fg-muted); }
+.af-lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); } .af-lead:last-child { border-bottom: 0; } .af-lead b { text-align: right; font-variant-numeric: tabular-nums; } .af-lead > .af-link { justify-self: start; text-align: left; } .af-lead .af-teamlink { font-weight: 400; font-size: 0.95rem; } .af-lead .af-small { text-align: right; }
+.af-midline { stroke: var(--color-fg-muted); stroke-dasharray: 5 5; }
+.af-spot { cursor: pointer; outline: none; } .af-spot-back { fill: var(--color-panel); } .af-spot-ring { fill: none; stroke: var(--color-border-line); stroke-width: 2; } .af-spot.is-on .af-spot-ring { stroke: var(--af-c4); stroke-width: 4; } .af-spot:hover .af-spot-ring, .af-spot:focus-visible .af-spot-ring { stroke: var(--color-fg); stroke-width: 3; }
+.af-onestat > .dash-select { margin-bottom: 1rem; }
 .af-keys { margin: 1rem 0 0; display: grid; gap: 0.35rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); font-size: 0.9rem; } .af-keys div { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 0.5rem; } .af-keys dt { font-weight: 700; } .af-keys dd { margin: 0; color: var(--color-fg-muted); }
 .af-slide { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; } .af-slide input { width: 100%; accent-color: var(--af-c4); min-height: 28px; }
 .af-form { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -380,6 +386,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
     <button class="af-navb" type="button" data-go="draft">Draft</button>
     <button class="af-navb" type="button" data-go="rivalry">Rivalry</button>
     <button class="af-navb" type="button" data-go="players">Players</button>
+    <button class="af-navb" type="button" data-go="profiler">Profiler</button>
     <button class="af-navb" type="button" data-go="lab">Lab</button>
     <button class="af-navb" type="button" data-go="finder">Finder</button>
   </nav>
@@ -445,6 +452,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   <div class="af-page" data-page="draft" id="draft-body" hidden></div>
   <div class="af-page" data-page="rivalry" id="rivalry-body" hidden></div>
   <div class="af-page" data-page="players" id="players-body" hidden></div>
+  <div class="af-page" data-page="profiler" id="profiler-body" hidden></div>
   <div class="af-page" data-page="lab" id="lab-body" hidden></div>
   <div class="af-page" data-page="finder" id="finder-body" hidden></div>
 
@@ -459,6 +467,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
       <li>NFL usage counts only the weeks a player was in an AFFL lineup. Shares add up his chances and his NFL team&rsquo;s across those weeks, then divide. Success and EPA are nflverse&rsquo;s play-by-play measures.</li>
       <li>Opportunity, efficiency and workout stats follow the definitions PlayerProfiler publishes, counted here from open data and scored the AFFL way, so a number can differ from the one on its site. Its hand-charted stats, such as routes, separation and yards created, are not open and are not shown.</li>
       <li>Broken tackles, drops, pressures and yards after contact are charted by Pro Football Reference. Catchable targets and interception-worthy throws come from FTN Data and start in 2022; contested targets start in 2023, when the way they are charted changed. Total QBR is ESPN&rsquo;s. A rate needs a minimum number of chances, so a player with only a few shows a dash.</li>
+      <li>The Profiler adds up what players did in the weeks each team started them. Every opportunity and efficiency stat becomes a percentile among regular NFL players at the position, and the average of those is the team&rsquo;s score, with each position counted by its starts. Athleticism is a starter&rsquo;s average percentile on speed, burst and agility scores, using the drills he did; starters with none are left out.</li>
       <li>Speed score is 200 times weight over the 40 time to the fourth power, adjusted for height at receiver and tight end. Burst score joins the vertical and broad jumps; agility score adds the 3-cone and shuttle times. A player who skipped a drill shows a dash. The 2021 class had no combine, so its numbers are from college pro days, which run a little fast.</li>
       <li>College dominator is a player&rsquo;s share of his team&rsquo;s receiving yards and touchdowns (all yards and touchdowns for backs) in the games he played, in his best season. Breakout age is his age on September 1 of the first season that share reached 20%, or 15% for backs and tight ends. College play-by-play covers top-division teams since 2009 and misses the odd play.</li>
       <li>All seasons adds up every week since 2018, so teams with more seasons have bigger totals. Percentages divide the added-up counts, so a long season weighs more than a short one. Rivalry always covers every meeting since 2014.</li>
@@ -480,8 +489,8 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js?v=0cb52745"></script>
-<script src="wheel.js?v=0cb52745"></script>
-<script src="league.js?v=0cb52745"></script>
+<script src="logos.js?v=87174bc2"></script>
+<script src="wheel.js?v=87174bc2"></script>
+<script src="league.js?v=87174bc2"></script>
 </body>
 </html>

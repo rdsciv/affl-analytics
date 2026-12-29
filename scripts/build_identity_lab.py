@@ -8,6 +8,7 @@ playoffs.json      every winners bracket since 2014, round by round, and what is
 draft.json         every auction pick since 2018, its points, and what that price usually buys
 nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse), with the
                    season counts behind the advanced stats
+lineups.json       NFL counts from every start an AFFL team made since 2018, by season and position
 athletes.json      size, combine drills, draft slot and college production of everyone in those files
 
 usage: python3 scripts/build_identity_lab.py [--refresh]     (run build_identity_wheel.py too)
@@ -204,7 +205,7 @@ def main():
             gsis[str(r["player_id"])] = r["gsis_id"]
     tracking = nfl.tracking()
 
-    team_rows, doubles, roster_rows, players, order, tricks, picks, skilled = [], [], [], {}, {}, {}, [], {}
+    team_rows, doubles, roster_rows, players, order, tricks, picks, skilled, lineups = [], [], [], {}, {}, {}, [], {}, defaultdict(Counter)
 
     def index_of(key):
         return order.setdefault(key, len(order))
@@ -255,6 +256,11 @@ def main():
                             if pos in SKILL:
                                 scored[(g, week)] = pts
                             roster_rows.append([who, season, week, me, 1 if started else 2 if slot == "IR" else 0, tidy(pts, 2), int(pid in ideal), them, nfl_team, how.get((week, pid, side["tid"]), 2)])
+                            if started and pos in SKILL and season >= FIRST:
+                                line = lineups[(season, me, pos)]; line["starts"] += 1; line["pts"] += pts
+                                if u:       # none on a bye
+                                    line["games"] += u["snaps"] > 0 or u["tgt"] + u["car"] + u["att"] > 0
+                                    line.update({k: u[k] for k in (*nfl.FIELDS, *nfl.MORE[pos])})
                             if started:
                                 starters[slot if slot in UNIT else pos].append(pts)
                                 if u and week <= year["regWeeks"]:
@@ -322,6 +328,9 @@ def main():
                 rows.append(vals)
         skilled.update((w[0], w[2]) for w in who)
         write(f"nfl/{season}.json", {"fields": ["who", "week", "opp", "pts", *nfl.FIELDS], "players": who, "rows": rows})
+
+    cols = {pos: ["season", "owner", "starts", "games", "pts", *nfl.FIELDS, *nfl.MORE[pos]] for pos in SKILL}
+    write("lineups.json", {pos: {"cols": cols[pos], "rows": [[season, me, *(tidy(line[k], 2) for k in cols[pos][2:])] for (season, me, p), line in sorted(lineups.items()) if p == pos]} for pos in SKILL})
 
     college = json.loads((ROOT / "scripts" / "identity_college.json").read_text())      # built once a year by identity_college.py
     write("athletes.json", {g: [skilled[g], *row, *college.get(g, [None, None, None])] for g, row in sorted(nfl.athletes(skilled).items())})
