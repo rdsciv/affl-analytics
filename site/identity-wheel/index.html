@@ -280,6 +280,9 @@ body { --pad: 2rem; margin: 0; padding: var(--pad); -webkit-text-size-adjust: 10
 .af-pct { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: center; font-variant-numeric: tabular-nums; }
 .af-pct b { text-align: right; } .af-pct .af-small { min-width: 2.8rem; text-align: right; }
 @container (min-width: 620px) { .af-pct { grid-template-columns: 17rem 5.5rem minmax(0, 1fr) 3rem; } }
+.af-pct-head { margin: 1.4rem 0 0.7rem; font-size: 1.05rem; font-weight: 800; } .af-pct-head:first-child { margin-top: 0; }
+.af-facts { margin: 0.2rem 0 0; }
+.af-keys { margin: 1rem 0 0; display: grid; gap: 0.35rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); font-size: 0.9rem; } .af-keys div { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 0.5rem; } .af-keys dt { font-weight: 700; } .af-keys dd { margin: 0; color: var(--color-fg-muted); }
 .af-slide { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; } .af-slide input { width: 100%; accent-color: var(--af-c4); min-height: 28px; }
 .af-form { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .af-field { display: grid; gap: 0.3rem; min-width: 0; } .af-field .dash-select { width: 100%; }
@@ -454,6 +457,10 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
       <li>Top-12 weeks rank a starter against every NFL player at his position that week, not just the ones on AFFL rosters.</li>
       <li>Start/sit calls compare the players started with the best the roster could have started in the same spots, with hindsight. Players on injured reserve are left out.</li>
       <li>NFL usage counts only the weeks a player was in an AFFL lineup. Shares add up his chances and his NFL team&rsquo;s across those weeks, then divide. Success and EPA are nflverse&rsquo;s play-by-play measures.</li>
+      <li>Opportunity, efficiency and workout stats follow the definitions PlayerProfiler publishes, counted here from open data and scored the AFFL way, so a number can differ from the one on its site. Its hand-charted stats, such as routes, separation and yards created, are not open and are not shown.</li>
+      <li>Broken tackles, drops, pressures and yards after contact are charted by Pro Football Reference. Catchable targets and interception-worthy throws come from FTN Data and start in 2022; contested targets start in 2023, when the way they are charted changed. Total QBR is ESPN&rsquo;s. A rate needs a minimum number of chances, so a player with only a few shows a dash.</li>
+      <li>Speed score is 200 times weight over the 40 time to the fourth power, adjusted for height at receiver and tight end. Burst score joins the vertical and broad jumps; agility score adds the 3-cone and shuttle times. A player who skipped a drill shows a dash. The 2021 class had no combine, so its numbers are from college pro days, which run a little fast.</li>
+      <li>College dominator is a player&rsquo;s share of his team&rsquo;s receiving yards and touchdowns (all yards and touchdowns for backs) in the games he played, in his best season. Breakout age is his age on September 1 of the first season that share reached 20%, or 15% for backs and tight ends. College play-by-play covers top-division teams since 2009 and misses the odd play.</li>
       <li>All seasons adds up every week since 2018, so teams with more seasons have bigger totals. Percentages divide the added-up counts, so a long season weighs more than a short one. Rivalry always covers every meeting since 2014.</li>
       <li>Points flow uses the latest way a team got each player: drafted, traded for, or picked up from waivers or free agency. A drafted player who is dropped and claimed again counts as a pickup from then on. In Week 17 of 2022, five team scores include 96 points that belong to no player, from the week the Bills and Bengals game was canceled; those are left out.</li>
       <li>Playoff rounds in 2014, 2015 and 2016 ran two weeks. Weekly counts, averages and bests use ESPN&rsquo;s score for each week on its own, and a round is still one win or one loss.</li>
@@ -465,7 +472,7 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
     </ul>
   </details>
 
-  <p class="af-source">AFFL lineups, benches and auction prices come from ESPN by way of the league database. NFL stats, snap counts, play-by-play and Next Gen Stats come from nflverse.</p>
+  <p class="af-source">AFFL lineups, benches and auction prices come from ESPN by way of the league database. NFL stats, snap counts, play-by-play, Next Gen Stats, combine results and charting by Pro Football Reference and FTN Data come from nflverse. QBR is ESPN&rsquo;s. College plays come from cfbfastR.</p>
 </div>
 
 <dialog class="af-dialog" id="profile" aria-label="Player profile">
@@ -473,8 +480,8 @@ body { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
   <div class="af" id="profile-body"></div>
 </dialog>
 
-<script src="logos.js?v=341c3cce"></script>
-<script src="wheel.js?v=341c3cce"></script>
-<script src="league.js?v=341c3cce"></script>
+<script src="logos.js?v=0cb52745"></script>
+<script src="wheel.js?v=0cb52745"></script>
+<script src="league.js?v=0cb52745"></script>
 </body>
 </html>

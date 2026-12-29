@@ -45,20 +45,24 @@ const SHAPE = {
     return { seasons, games, bySeason: new Map(seasons.map((item) => [item.season, item])) };
   },
   nfl: (raw) => {
-    const players = raw.players.map(([gsis, name, pos, club, ngs]) => ({ gsis, name, pos, club, ngs, weeks: [], sum: {} }));
+    const players = raw.players.map(([gsis, name, pos, club, ngs, more]) => ({ gsis, name, pos, club, ngs, weeks: [], sum: { sq: 0, ...more } }));
     raw.rows.forEach((values) => {
       const player = players[values[0]]; const week = {};
       raw.fields.forEach((field, i) => { week[field] = values[i]; }); player.weeks.push(week);
-      raw.fields.slice(3).forEach((field) => { player.sum[field] = (player.sum[field] || 0) + week[field]; });
+      raw.fields.slice(3).forEach((field) => { player.sum[field] = (player.sum[field] || 0) + week[field]; }); player.sum.sq += week.pts * week.pts;
     });
     players.forEach((player) => { player.games = player.weeks.filter((week) => week.snaps > 0 || week.tgt + week.car + week.att > 0).length; });
     rankAll(players);
     return { players, byGsis: new Map(players.map((player) => [player.gsis, player])), weeks: Math.max(...players.flatMap((player) => player.weeks.map((week) => week.week))) };
   },
+  athletes: (raw) => {
+    const all = new Map(Object.entries(raw).map(([gsis, [pos, ht, wt, forty, jump, broad, cone, shuttle, year, round, pick, born, page, share, shareYear, broke]]) => [gsis, { pos, ht, wt, forty, jump, broad, cone, shuttle, year, round, pick, born, page, share, shareYear, broke }]));
+    return { all, at: (pos) => [...all.values()].filter((body) => body.pos === pos) };
+  },
 };
 const SKILLS = ['QB', 'RB', 'WR', 'TE'];
 const rankAll = (players) => SKILLS.forEach((pos) => players.filter((player) => player.pos === pos).sort((a, b) => b.sum.pts - a.sum.pts).forEach((player, i) => { player.rank = i + 1; }));
-const T = () => need('teams'); const D = () => need('draft'); const B = () => need('playoffs'); const R = () => need('players'); const N = (span) => (span === ALL ? career() : need('nfl/' + span));
+const T = () => need('teams'); const D = () => need('draft'); const B = () => need('playoffs'); const R = () => need('players'); const A = () => need('athletes'); const N = (span) => (span === ALL ? career() : need('nfl/' + span));
 /* every season's NFL file added together, one row per player */
 let careers = null;
 function career() {
@@ -603,6 +607,10 @@ function drawRivalry() {
 
 /* ---------- Players ---------- */
 /* s = season sums, p = player. Shares divide by his NFL team's total in the weeks he appeared. */
+const n2 = (value) => n1(value, 2); const p1 = (value) => (Number.isFinite(value) ? num(100 * value, 1) + '%' : '\u2014');
+const per = (hits, chances, fewest) => (chances >= fewest ? (hits || 0) / chances : NaN);   // counts of zero are not in the file
+const catchPoints = (yards, scores) => yards / 10 + 6 * scores;
+function passer(cmp, att, yards, td, int) { const part = (v) => Math.max(0, Math.min(2.375, v)); return 100 * (part((cmp / att - 0.3) * 5) + part((yards / att - 3) / 4) + part(20 * td / att) + part(2.375 - 25 * int / att)) / 6; }
 const NFL = {
   ppg: { head: 'Pts/G', name: 'Points a game', tip: 'AFFL points per NFL game', f: (s, p) => ratio(s.pts, p.games), show: n1 },
   snap: { head: 'Snap', name: 'Snap share', tip: 'Share of team offensive snaps', f: (s) => ratio(s.snaps, s.tsnaps), show: p0 },
@@ -625,6 +633,62 @@ const NFL = {
   epap: { head: 'EPA/Pass', name: 'EPA per pass play', tip: 'Expected points added per attempt or sack', f: (s) => ratio(s.epa_pa, s.att + s.sacks), show: (v) => plus(v, 2) },
   cpoe: { head: 'CPOE', name: 'Completion rate over expected', tip: 'Completion rate against what his throws usually yield, in points', f: (s) => ratio(s.cp, s.cpn), show: plus },
   rush: { head: 'Rush/G', name: 'Rushing yards a game', tip: 'Rushing yards per game', f: (s, p) => ratio(s.ruyd, p.games), show: n1 },
+  /* PlayerProfiler's stats, counted from open data. fewer: a small number is the good one. The last part of f is the fewest chances worth a rate */
+  opps: { head: 'Opp Share', name: 'Opportunity share', tip: 'Share of his team\u2019s running back carries and targets', f: (s) => ratio(s.car + s.tgt, s.trb), show: p0 },
+  oppg: { head: 'Opp/G', name: 'Carries and targets a game', tip: 'Carries plus targets per game', f: (s, p) => ratio(s.car + s.tgt, p.games), show: n1 },
+  rzg: { head: 'RZ/G', name: 'Red zone chances a game', tip: 'Carries and targets inside the 20 per game', f: (s, p) => ratio(s.rzc + s.rzt, p.games), show: n1 },
+  hog: { head: 'Hog', name: 'Hog rate', tip: 'Targets per snap', f: (s) => per(s.tgt, s.snaps, 50), show: p1 },
+  deep: { head: 'Deep/G', name: 'Deep targets a game', tip: 'Targets 20 or more yards downfield, per game', f: (s, p) => ratio(s.dt || 0, p.games), show: n1 },
+  drop: { head: 'Drop/G', name: 'Dropbacks a game', tip: 'Dropbacks per game', f: (s, p) => ratio(s.db, p.games), show: n1 },
+  qdeep: { head: 'Deep/G', name: 'Deep throws a game', tip: 'Throws 20 or more yards downfield, per game', f: (s, p) => ratio(s.da || 0, p.games), show: n1 },
+  qadot: { head: 'aDOT', name: 'Average depth of throw', tip: 'Air yards per attempt', f: (s) => per(s.pair, s.att, 20), show: n1 },
+  qrz: { head: 'RZ/G', name: 'Red zone throws a game', tip: 'Throws inside the 20 per game', f: (s, p) => ratio(s.rza || 0, p.games), show: n1 },
+  carg: { head: 'Car/G', name: 'Carries a game', tip: 'Carries per game', f: (s, p) => ratio(s.car, p.games), show: n1 },
+  ppo: { head: 'Pts/Opp', name: 'Points per opportunity', tip: 'AFFL points per carry or target', f: (s) => per(s.pts, s.car + s.tgt, 20), show: n2 },
+  ppt: { head: 'Pts/Tgt', name: 'Points per target', tip: 'Receiving points per target', f: (s) => per(catchPoints(s.recyd, s.rectd), s.tgt, 10), show: n2 },
+  ppa: { head: 'Pts/Att', name: 'Points per attempt', tip: 'AFFL points per pass attempt', f: (s) => per(s.pts, s.att, 20), show: n2 },
+  big: { head: 'Big', name: 'Explosive plays', tip: 'Runs of 10 or more yards, catches and completions of 20 or more', f: (s) => (s.xr || 0) + (s.xc || 0) + (s.xp || 0), show: (v) => num(v) },
+  swing: { head: 'Swing', name: 'Weekly volatility', tip: 'How many points a typical week lands from his average', f: (s, p) => (p.games > 2 ? Math.sqrt(Math.max(0, (s.sq - s.pts * s.pts / p.games) / (p.games - 1))) : NaN), show: n1 },
+  typc: { head: 'True YPC', name: 'True yards per carry', tip: 'Yards per carry with every run capped at 10', f: (s) => per(s.cap, s.car, 20), show: n1 },
+  after: { head: 'Contact', name: 'Yards after contact per carry', tip: 'Yards after contact per carry', f: (s) => per(s.yco, s.pcar, 20), show: n1 },
+  broken: { head: 'Broken', name: 'Broken tackles per touch', tip: 'Broken tackles per carry or catch', f: (s) => per(s.bt, s.btt, 20), show: p1 },
+  away: { head: '15+', name: 'Breakaway run rate', tip: 'Share of carries that gained 15 or more yards', f: (s) => per(s.brk, s.car, 20), show: p1 },
+  stuff: { head: 'Stuffed', name: 'Stuffed run rate', tip: 'Share of carries that gained nothing or lost yards', fewer: true, f: (s) => per(s.stf, s.car, 20), show: p0 },
+  caught: { head: 'Catch', name: 'Catch rate', tip: 'Catches per target', f: (s) => per(s.rec, s.tgt, 10), show: p0 },
+  sure: { head: 'True Catch', name: 'True catch rate', tip: 'Catches per catchable target, 2022 on', f: (s) => per(s.catt, s.cat, 10), show: p0 },
+  fight: { head: 'Contested', name: 'Contested catch rate', tip: 'Catches per contested target, 2023 on', f: (s) => per(s.cnr, s.cn, 5), show: p0 },
+  drops: { head: 'Drops', name: 'Drop rate', tip: 'Drops per target', fewer: true, f: (s) => per(s.drp, s.ptg, 10), show: p1 },
+  premium: { head: 'Premium', name: 'Target premium', tip: 'Receiving points per target against his NFL teammates\u2019 targets', f: (s) => (s.tgt >= 10 ? ratio(catchPoints(s.recyd, s.rectd) / s.tgt, catchPoints(s.tryd - s.recyd, (s.trtd || 0) - s.rectd) / (s.ttgt - s.tgt)) - 1 : NaN), show: (v) => (Number.isFinite(v) ? plus(100 * v, 0) + '%' : '\u2014') },
+  rating: { head: 'Rating', name: 'Passer rating on his targets', tip: 'Passer rating when he is the target', f: (s) => (s.tgt >= 10 ? passer(s.rec, s.tgt, s.recyd, s.rectd, s.tint || 0) : NaN), show: n1 },
+  qbr: { head: 'QBR', name: 'Total QBR', tip: 'ESPN\u2019s rating from 0 to 100, for regular starters', f: (s, p) => (p.ngs.qbr === undefined ? NaN : p.ngs.qbr), show: n1 },
+  aya: { head: 'AY/A', name: 'Adjusted yards per attempt', tip: 'Passing yards, plus 20 a touchdown, minus 45 an interception, per attempt', f: (s) => per(s.payd + 20 * s.patd - 45 * s.int, s.att, 20), show: n1 },
+  long: { head: 'Deep', name: 'Deep completion rate', tip: 'Completions on throws 20 or more yards downfield', f: (s) => per(s.dc, s.da, 10), show: p0 },
+  close: { head: 'RZ Comp', name: 'Red zone completion rate', tip: 'Completions per throw inside the 20', f: (s) => per(s.rzcm, s.rza, 10), show: p0 },
+  heat: { head: 'Pressured', name: 'Pressured rate', tip: 'Share of dropbacks under pressure', fewer: true, f: (s) => per(s.prs, s.pdb, 20), show: p0 },
+  risky: { head: 'Risky', name: 'Interception-worthy throws', tip: 'Share of throws that deserved to be picked off, 2022 on', fewer: true, f: (s) => per(s.iw, s.fatt, 20), show: p1 },
+};
+/* Size, speed and college. f takes the athlete, and gives nothing when a drill was skipped */
+const MADE = { QB: [1.75, 0], RB: [1.7, 0], WR: [1.7, 73], TE: [1.75, 76.4] };   // jump weight in burst score, and the average height speed score is adjusted by
+const BODY = {
+  pick: { head: 'Pick', name: 'Draft pick', tip: 'Overall draft pick, or a dash if undrafted', fewer: true, f: (a) => a.pick, show: (v) => n1(v, 0) },
+  forty: { head: '40', name: '40-yard dash', tip: '40-yard dash in seconds', fewer: true, f: (a) => a.forty, show: n2 },
+  speed: { head: 'Speed', name: 'Speed score', tip: '40 time for his weight, adjusted for height at receiver and tight end', f: (a) => (a.forty && a.wt ? 200 * a.wt / a.forty ** 4 * (MADE[a.pos][1] ? a.ht / MADE[a.pos][1] : 1) : null), show: n1 },
+  burst: { head: 'Burst', name: 'Burst score', tip: 'Vertical and broad jumps together', f: (a) => (a.jump && a.broad ? MADE[a.pos][0] * a.jump + a.broad / 2 : null), show: n1 },
+  agility: { head: 'Agility', name: 'Agility score', tip: '3-cone and shuttle times added, in seconds', fewer: true, f: (a) => (a.cone && a.shuttle ? a.cone + a.shuttle : null), show: n2 },
+  bmi: { head: 'BMI', name: 'Body mass index', tip: 'Weight for his height', f: (a) => (a.wt && a.ht ? 703 * a.wt / a.ht ** 2 : null), show: n1 },
+  share: { head: 'College', name: 'College dominator', tip: 'Share of his college team\u2019s yards and touchdowns, best season', f: (a) => a.share, show: (v) => (Number.isFinite(v) ? num(v) + '%' : '\u2014') },
+  broke: { head: 'Breakout', name: 'Breakout age', tip: 'Age the first college season his share reached 20%, or 15% for backs and tight ends', fewer: true, f: (a) => a.broke, show: n1 },
+};
+const body = (key, athlete) => { const value = athlete ? BODY[key].f(athlete) : null; return value === null || value === undefined ? NaN : value; };
+const BODIES = { QB: ['pick', 'forty', 'speed', 'burst', 'agility', 'bmi'], RB: ['pick', 'forty', 'speed', 'burst', 'agility', 'bmi', 'share', 'broke'] }; BODIES.WR = BODIES.RB; BODIES.TE = BODIES.RB;
+const WIDE = { chance: ['snap', 'target', 'hog', 'air', 'wopr', 'deep', 'adot', 'rztgt'], yield: ['ppt', 'premium', 'caught', 'sure', 'fight', 'drops', 'rating', 'big', 'swing'] };
+const DEEP = { QB: { chance: ['drop', 'qdeep', 'qadot', 'qrz', 'carg'], yield: ['ppa', 'qbr', 'aya', 'long', 'close', 'heat', 'risky', 'big', 'swing'] }, RB: { chance: ['snap', 'opps', 'oppg', 'carry', 'target', 'rzg', 'rzall'], yield: ['ppo', 'typc', 'after', 'broken', 'away', 'stuff', 'big', 'swing'] }, WR: WIDE, TE: WIDE };
+/* the profile's groups: chances he gets, what they become, how well he plays them */
+const CATCHER = [['Opportunity', ['snap', 'target', 'hog', 'air', 'wopr', 'deep', 'adot', 'rztgt']], ['Production', ['ppg', 'ppt', 'ypt', 'big', 'swing']], ['Efficiency', ['caught', 'sure', 'fight', 'drops', 'premium', 'rating', 'tsucc', 'epat']]];
+const GROUPS = {
+  QB: [['Opportunity', ['drop', 'qdeep', 'qadot', 'qrz', 'carg', 'rush']], ['Production', ['ppg', 'ppa', 'big', 'swing']], ['Efficiency', ['qbr', 'comp', 'ypa', 'aya', 'cpoe', 'long', 'close', 'dsucc', 'epap', 'heat', 'risky']]],
+  RB: [['Opportunity', ['snap', 'opps', 'oppg', 'carry', 'target', 'rzg', 'rzall']], ['Production', ['ppg', 'ppo', 'big', 'swing']], ['Efficiency', ['ypc', 'typc', 'after', 'broken', 'away', 'stuff', 'rsucc', 'epac']]],
+  WR: CATCHER, TE: CATCHER,
 };
 const VIEWS = { QB: ['ppg', 'comp', 'ypa', 'dsucc', 'epap', 'cpoe', 'rush'], RB: ['ppg', 'snap', 'carry', 'target', 'rzall', 'ypc', 'rsucc', 'epac'], WR: ['ppg', 'snap', 'target', 'air', 'wopr', 'rztgt', 'adot', 'ypt', 'epat'], TE: ['ppg', 'snap', 'target', 'air', 'wopr', 'rztgt', 'adot', 'ypt', 'epat'] };
 const SUMS = { pts: ['Points', 'AFFL points'], payd: ['Pass Yds', 'Passing yards'], patd: ['Pass TD', 'Passing touchdowns'], int: ['INT', 'Interceptions'], car: ['Car', 'Carries'], ruyd: ['Rush Yds', 'Rushing yards'], rutd: ['Rush TD', 'Rushing touchdowns'], tgt: ['Tgt', 'Targets'], rec: ['Rec', 'Catches'], recyd: ['Rec Yds', 'Receiving yards'], rectd: ['Rec TD', 'Receiving touchdowns'], yac: ['YAC', 'Yards after the catch'], att: ['Att', 'Pass attempts'], cmp: ['Cmp', 'Completions'] };
@@ -638,13 +702,17 @@ function rosteredBy(span) {   /* last AFFL roster each player was on; now = stil
   rows.forEach((row) => { const key = row.who.gsis || row.who.pid; const old = out.get(key); if (!old || at(row) >= old.at) out.set(key, { owner: row.owner, at: at(row), now: row.season === last && at(row) === ends.get(row.owner) }); });
   return out;
 }
+function meanings(cols) {   /* what each heading stands for, since a phone never shows the pop-up tips */
+  const list = html('dl', 'af-keys'); cols.forEach((col) => { const item = html('div'); item.append(html('dt', '', col.head), html('dd', '', col.tip)); list.append(item); }); return list;
+}
 function drawPlayers() {
   const nfl = N(state.season); const roster = R();
   if (waiting('players-body', nfl, roster)) { $('take').textContent = '\u2014'; return; }
   const held = rosteredBy(state.season); const pos = who.pos; const list = nfl.players.filter((player) => player.pos === pos);
   const started = new Map(); roster.rows.forEach((row) => { if (inSpan(row.season) && row.status === STARTED && (inLeague() || row.owner === state.team)) started.set(row.who.gsis, (started.get(row.who.gsis) || 0) + 1); });
   const mine = (player) => !inLeague() && held.get(player.gsis) && held.get(player.gsis).owner === state.team && held.get(player.gsis).now;
-  const floors = everySeason() ? { 1: 1, 4: 16, 8: 48 } : { 1: 1, 4: 4, 8: 8 }; const minGames = Math.min(floors[who.games], Math.ceil(nfl.weeks / 2)); const sums = who.view === null ? everySeason() : who.view === 'sums';
+  const floors = everySeason() ? { 1: 1, 4: 16, 8: 48 } : { 1: 1, 4: 4, 8: 8 }; const minGames = Math.min(floors[who.games], Math.ceil(nfl.weeks / 2)); const view = who.view || (everySeason() ? 'sums' : 'rates'); const bodies = view === 'body' ? A() : null;
+  if (view === 'body' && waiting('players-body', bodies)) return;
   const shown = list.filter((player) => player.games >= minGames && (who.scope === 'all' || (who.scope === 'started' ? started.has(player.gsis) : !(held.get(player.gsis) || {}).now)) && player.name.toLowerCase().includes(who.text.toLowerCase()));
   const top = list.slice().sort((x, y) => x.rank - y.rank)[0]; const [workName, work, workShow] = WORK[pos];
   if (inLeague()) { const h = held.get(top.gsis); say([top.name], ' leads every NFL ' + P[pos].one + ' with ', [num(top.sum.pts)], ' AFFL points ' + spanIn() + (h && (h.now || !everySeason()) ? (everySeason() ? ', and is now rostered by ' : ', rostered by ') : '.'), ...(h && (h.now || !everySeason()) ? [[teamName(h.owner)], '.'] : [])); }
@@ -654,18 +722,20 @@ function drawPlayers() {
   search.addEventListener('input', () => { who.text = search.value; const at = search.selectionStart; redraw(); const again = $('player-search'); again.focus(); again.setSelectionRange(at, at); });
   const gamesPick = html('select', 'dash-select'); gamesPick.setAttribute('aria-label', 'Minimum games'); [1, 4, 8].map((key) => [key, key === 1 ? 'Any games' : floors[key] + '+ games']).forEach(([value, text]) => gamesPick.append(new Option(text, value))); gamesPick.value = who.games; gamesPick.addEventListener('change', () => { who.games = Number(gamesPick.value); redraw(); });
   tools.append(chips('Position', SKILLS.map((key) => [key, key]), pos, (key) => { who.pos = key; who.sort = { key: 'pts', down: true }; who.more = 25; redraw(); }),
-    chips('Players', [['all', 'Every NFL player'], ['started', inLeague() ? 'Started in AFFL' : 'Started by this team'], ['free', 'Unrostered']], who.scope, (key) => { who.scope = key; who.more = 25; redraw(); }), chips('Stats', [['rates', 'Rates'], ['sums', 'Totals']], sums ? 'sums' : 'rates', (key) => { who.view = key; who.sort = { key: 'pts', down: true }; redraw(); }), gamesPick, search);
+    chips('Players', [['all', 'Every NFL player'], ['started', inLeague() ? 'Started in AFFL' : 'Started by this team'], ['free', 'Unrostered']], who.scope, (key) => { who.scope = key; who.more = 25; redraw(); }), chips('Stats', [['rates', 'Rates'], ['sums', 'Totals'], ['chance', 'Opportunity'], ['yield', 'Efficiency'], ['body', 'Workout']], view, (key) => { who.view = key; who.sort = { key: 'pts', down: true }; redraw(); }), gamesPick, search);
 
   const cols = [
     { key: 'pts', head: 'Rank', tip: 'Position rank on total AFFL points', value: (p) => p.sum.pts, cell: (p) => pos + p.rank },
     { key: 'name', head: 'Player', left: true, low: true, value: (p) => p.name, cell: (p) => { const box = html('div', 'af-who2'); const known = roster.byGsis.get(p.gsis); box.append(playerButton(known ? known.pid : 'nfl:' + p.gsis, p.name), html('span', 'af-psub', p.club + (held.get(p.gsis) ? ' \u00b7 ' + (held.get(p.gsis).now ? teamName(held.get(p.gsis).owner) : 'Unrostered') : ' \u00b7 Unrostered'))); return box; } },
     { key: 'games', head: 'G', tip: 'NFL games played', value: (p) => p.games, cell: (p) => num(p.games) },
-    ...(sums ? TOTALS[pos].map((key) => ({ key: 'sum_' + key, head: SUMS[key][0], tip: SUMS[key][1], value: (p) => p.sum[key], cell: (p) => num(p.sum[key]) })) : VIEWS[pos]).map((key) => (typeof key === 'object' ? key : { key, head: NFL[key].head, tip: NFL[key].tip, value: (p) => stat(key, p), cell: (p) => NFL[key].show(stat(key, p)) })),
+    ...(view === 'sums' ? TOTALS[pos].map((key) => ({ key: 'sum_' + key, head: SUMS[key][0], tip: SUMS[key][1], value: (p) => p.sum[key], cell: (p) => num(p.sum[key]) }))
+      : view === 'body' ? BODIES[pos].map((key) => ({ key: 'body_' + key, head: BODY[key].head, tip: BODY[key].tip, low: BODY[key].fewer, value: (p) => body(key, bodies.all.get(p.gsis)), cell: (p) => BODY[key].show(body(key, bodies.all.get(p.gsis))) }))
+        : (DEEP[pos][view] || VIEWS[pos]).filter((key) => key !== 'qbr' || !everySeason()).map((key) => ({ key, head: NFL[key].head, tip: NFL[key].tip, low: NFL[key].fewer, value: (p) => stat(key, p), cell: (p) => NFL[key].show(stat(key, p)) }))),
   ];
   if (!cols.some((col) => col.key === who.sort.key)) who.sort = { key: 'pts', down: true };
   const ordered = sorted(shown, cols, who.sort); const tableBox = grid(cols, ordered.slice(0, who.more), who.sort, (sort) => { who.sort = sort; redraw(); }, { mark: mine });
   const more = html('button', 'af-view', 'Show more'); more.type = 'button'; more.addEventListener('click', () => { who.more += 60; redraw(); });
-  const board = panel(cap(P[pos].many) + ' ' + spanIn(), plural(ordered.length, 'player') + '. Pick a heading to sort, or a name for his full profile.' + (inLeague() ? '' : ' Highlighted players are on this roster now.'), ordered.length ? tableBox : html('p', 'af-msg', 'No player matches.'), ...(ordered.length > who.more ? [more] : []));
+  const board = panel(cap(P[pos].many) + ' ' + spanIn(), plural(ordered.length, 'player') + '. Pick a heading to sort, or a name for his full profile.' + (inLeague() ? '' : ' Highlighted players are on this roster now.'), ordered.length ? tableBox : html('p', 'af-msg', 'No player matches.'), ...(ordered.length > who.more ? [more] : []), ...(['chance', 'yield', 'body'].includes(view) ? [meanings(cols.slice(3))] : []));
 
   /* work against points */
   const dots = list.filter((player) => player.games >= minGames && player.rank <= 72 && Number.isFinite(work(player))); const W = Math.max(280, Math.min(1240, document.querySelector('.af').clientWidth - 44)); const H = Math.min(440, Math.max(300, W * 0.46)); const L = 40; const B = 40; const tr = 14;
@@ -701,9 +771,12 @@ function drawProfile() {
   const head = html('div', 'af-phead'); if (me.photo) { const img = html('img', 'af-photo'); img.alt = ''; img.src = me.photo; img.addEventListener('error', () => img.remove()); head.append(img); }
   const text = html('div'); const club = pro ? pro.club : rows.length ? rows[rows.length - 1].club : '';
   text.append(html('h2', 'af-who-name', me.name), html('p', 'af-who-sub', [posName(me.pos), club, me.college].filter(Boolean).join(' \u00b7 ')));
+  const bodies = skill ? A() : null; const athlete = bodies && !bodies.failed ? bodies.all.get(gsis) : null;
+  if (athlete) { const year = whole ? null : season; const age = year && athlete.born ? Math.floor((new Date(year + '-09-01') - new Date(athlete.born)) / 31557600000) : null; const facts = [athlete.ht && athlete.wt ? Math.floor(athlete.ht / 12) + '\u2032' + (athlete.ht % 12) + '\u2033, ' + athlete.wt + ' lb' : '', age ? 'Age ' + age + ' in ' + year : '', athlete.pick ? 'Pick ' + athlete.pick + ' (round ' + athlete.round + ') in ' + athlete.year : athlete.year ? '' : 'Undrafted']; text.append(html('p', 'af-small af-facts', facts.filter(Boolean).join(' \u00b7 '))); }
   const links = html('p', 'af-links'); const link = (label, href) => { const a = html('a', '', label); a.href = href; if (!href.startsWith('..')) { a.target = '_blank'; a.rel = 'noopener'; } links.append(a); };
   if (log.length) link('AFFL player page', '../players.html?year=' + (seasonsIn.includes(season) ? season : seasonsIn[seasonsIn.length - 1]) + '&pid=' + encodeURIComponent(me.pid));
   if (me.pid && me.pos !== 'DST') link('ESPN', 'https://www.espn.com/nfl/player/_/id/' + encodeURIComponent(me.pid)); if (me.pfr) link('Pro Football Reference', 'https://www.pro-football-reference.com/players/' + me.pfr[0] + '/' + encodeURIComponent(me.pfr) + '.htm');
+  if (athlete && athlete.page) link('PlayerProfiler', 'https://www.playerprofiler.com/nfl/' + athlete.page + '/');
   text.append(links); head.append(text); out.push(head);
   if (seasonsIn.length > 1) out.push(chips('Season', [...seasonsIn.map((y) => [y, String(y)]), [ALL, 'All seasons']], season, (key) => { profile.season = key; drawProfile(); }));
 
@@ -730,10 +803,14 @@ function drawProfile() {
   }
   if (pro) {
     const floor = whole ? 24 : Math.ceil(nfl.weeks / 3); const peers = nfl.players.filter((player) => player.pos === pro.pos && player.games >= floor && player.rank <= { QB: 40, RB: 80, WR: 110, TE: 50 }[pro.pos]);
-    const ranks = html('div', 'af-pcts'); const add = (label, value, shown, field) => { if (!Number.isFinite(value) || field.length < 8) return; const below = field.filter((x) => x < value).length; const level = field.filter((x) => x === value).length; const share = Math.max(1, Math.min(99, Math.round(100 * (below + level / 2) / field.length))); const row = html('div', 'af-pct ' + TONE[pro.pos]); const track = html('span', 'af-track'); const fill = html('span', 'af-fill'); fill.style.width = share + '%'; const tick = html('span', 'af-tick'); tick.style.left = '50%'; track.append(fill, tick); row.append(html('span', 'af-pct-name', label), html('b', '', shown), track, html('span', 'af-small', ordinal(share))); ranks.append(row); };
-    VIEWS[pro.pos].forEach((key) => add(NFL[key].name, stat(key, pro), NFL[key].show(stat(key, pro)), peers.map((player) => stat(key, player)).filter(Number.isFinite)));
-    TRACK[pro.pos].forEach(([key, label, unit, digits]) => add(label, pro.ngs[key], num(pro.ngs[key] || 0, digits) + unit, peers.map((player) => player.ngs[key]).filter(Number.isFinite)));
-    out.push(panel('NFL profile ' + spanIn(season), 'Percentile among the ' + peers.length + ' regular NFL ' + P[pro.pos].many + ', from nflverse' + (whole ? '. Next Gen Stats show for single seasons only.' : ' and Next Gen Stats.') + ' A longer bar means a bigger number, not always a better one.', ranks));
+    const field = (pick) => peers.map(pick).filter(Number.isFinite); const box = html('div', 'af-pctgroups');
+    GROUPS[pro.pos].forEach(([title, keys]) => box.append(...percentiles(title, pro.pos, keys.map((key) => [NFL[key].name, stat(key, pro), NFL[key].show, field((player) => stat(key, player)), NFL[key].fewer]))));
+    box.append(...percentiles('Next Gen Stats', pro.pos, TRACK[pro.pos].map(([key, label, unit, digits]) => [label, pro.ngs[key], (v) => num(v, digits) + unit, field((player) => player.ngs[key])])));
+    out.push(panel('NFL profile ' + spanIn(season), 'Percentile among the ' + peers.length + ' regular NFL ' + P[pro.pos].many + '. A longer bar means a bigger number, except for ' + FEWER[pro.pos] + ', where it means fewer.' + (whole ? ' Next Gen Stats' + (pro.pos === 'QB' ? ' and QBR' : '') + ' show for single seasons only.' : ''), box));
+  }
+  if (athlete) {
+    const field = bodies.at(athlete.pos); const rows2 = percentiles('', athlete.pos, BODIES[athlete.pos].slice(1).map((key) => [BODY[key].name, body(key, athlete), (v) => BODY[key].show(v) + ({ forty: ' s', agility: ' s' }[key] || ''), field.map((other) => body(key, other)).filter(Number.isFinite), BODY[key].fewer]));
+    if (rows2.length) out.push(panel('Workout' + (Number.isFinite(body('share', athlete)) ? ' and college' : ''), 'Percentile among NFL ' + P[athlete.pos].many + ' since 2018. A longer bar is faster, bigger or younger.' + (Number.isFinite(body('share', athlete)) ? ' His best college season was ' + athlete.shareYear + '.' : ''), ...rows2));
   }
   if (log.length) {
     const stints = []; log.slice().sort((a, b) => a.season - b.season || a.week - b.week).forEach((row) => { const old = stints[stints.length - 1]; if (old && old.season === row.season && old.owner === row.owner) { old.to = row.week; old.rows.push(row); } else stints.push({ season: row.season, owner: row.owner, from: row.week, to: row.week, rows: [row] }); });
@@ -743,6 +820,18 @@ function drawProfile() {
     out.push(panel('AFFL journey', plural(new Set(log.map((row) => row.owner)).size, 'team') + ' since 2018.', grid(cols, stints.reverse(), {}, null)));
   } else out.push(html('p', 'af-small', 'Never on an AFFL roster since 2018.'));
   $('profile-body').replaceChildren(...out);
+}
+/* percentile bars under a heading: [label, value, show, the field to rank him in, whether fewer is better]. Nothing when he has no value to rank */
+const FEWER = { QB: 'pressures and interception-worthy throws', RB: 'stuffed runs', WR: 'drops', TE: 'drops' };
+function percentiles(title, pos, items) {
+  const box = html('div', 'af-pcts');
+  items.forEach(([label, value, show, field, fewer]) => {
+    if (!Number.isFinite(value) || field.length < 8) return;
+    const below = field.filter((x) => (fewer ? x > value : x < value)).length; const level = field.filter((x) => x === value).length; const share = Math.max(1, Math.min(99, Math.round(100 * (below + level / 2) / field.length)));
+    const row = html('div', 'af-pct ' + TONE[pos]); const track = html('span', 'af-track'); const fill = html('span', 'af-fill'); fill.style.width = share + '%'; const tick = html('span', 'af-tick'); tick.style.left = '50%'; track.append(fill, tick);
+    row.append(html('span', 'af-pct-name', label), html('b', '', show(value)), track, html('span', 'af-small', ordinal(share))); box.append(row);
+  });
+  return box.children.length ? [...(title ? [html('h3', 'af-pct-head', title)] : []), box] : [];
 }
 /* one bar a season: all his points, with the part scored in AFFL lineups filled in */
 function yearChart(me, pro, rows) {

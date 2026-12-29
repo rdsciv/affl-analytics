@@ -6,7 +6,9 @@ players.json       every AFFL roster week since 2018, and who each player is
 playoffs.json      every winners bracket since 2014, round by round, and what is still to play
                    (playoff rounds ran two weeks in 2014-2016; both files keep the round and say so)
 draft.json         every auction pick since 2018, its points, and what that price usually buys
-nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse)
+nfl/<season>.json  every NFL quarterback, back, receiver and tight end, week by week (nflverse), with the
+                   season counts behind the advanced stats
+athletes.json      size, combine drills, draft slot and college production of everyone in those files
 
 usage: python3 scripts/build_identity_lab.py [--refresh]     (run build_identity_wheel.py too)
 """
@@ -202,7 +204,7 @@ def main():
             gsis[str(r["player_id"])] = r["gsis_id"]
     tracking = nfl.tracking()
 
-    team_rows, doubles, roster_rows, players, order, tricks, picks = [], [], [], {}, {}, {}, []
+    team_rows, doubles, roster_rows, players, order, tricks, picks, skilled = [], [], [], {}, {}, {}, [], {}
 
     def index_of(key):
         return order.setdefault(key, len(order))
@@ -310,13 +312,19 @@ def main():
                 continue
             i = len(who)
             who.append([g, bio.get(g, {}).get("display_name") or weeks[0][1]["raw"]["player_display_name"], pos, Counter(u["team"] for _, u in weeks).most_common(1)[0][0], tracking.get((g, season), {})])
+            more = {k: tidy(sum(u[k] for _, u in weeks)) for k in nfl.MORE[pos]}
+            who[-1].append({k: v for k, v in more.items() if v})
             for week, u in sorted(weeks, key=lambda w: w[0]):
                 pts = scored.get((g, week))
                 if pts is None:
                     pts = nfl_points(u["raw"], season) if u["raw"] else 0
                 vals = [i, week, u["opp"], tidy(pts, 1)] + [tidy(u.get(f, 0), 2) for f in nfl.FIELDS]
                 rows.append(vals)
+        skilled.update((w[0], w[2]) for w in who)
         write(f"nfl/{season}.json", {"fields": ["who", "week", "opp", "pts", *nfl.FIELDS], "players": who, "rows": rows})
+
+    college = json.loads((ROOT / "scripts" / "identity_college.json").read_text())      # built once a year by identity_college.py
+    write("athletes.json", {g: [skilled[g], *row, *college.get(g, [None, None, None])] for g, row in sorted(nfl.athletes(skilled).items())})
 
     rate = going_rate(picks)
     top = {pos: max(p["bid"] for p in picks if p["pos"] == pos) for pos in {p["pos"] for p in picks}}
